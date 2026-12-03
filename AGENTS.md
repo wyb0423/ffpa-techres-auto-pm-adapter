@@ -5,7 +5,7 @@
 本文件适用于本 Mod 根目录及全部子目录。
 
 - Mod ID：`com.wyb.ffpa-techres-auto-pm-adapter`
-- Victoria 3：`1.13.*`
+- Victoria 3：`1.15.*`
 - metadata 硬依赖：`tech.res`
 - 必要运行前置：Auto-Apply PMs `3353797125`、Auto-Apply Automation PMs `3344726320`
 - 生成器输入：原版、Tech & Res `3472248460` 和上述两个 Workshop Mod
@@ -52,6 +52,7 @@
 - 已完整覆盖的实例委托给本适配器；未覆盖实例必须继续由上游管理。
 - 普通生产、自动化和运输分类以“上游实际引用 + 最终建筑挂载”为准，不能按名称猜测。
 - Tech & Res 与上游版本更新后，逐一核对 40 个 `REPLACE:` 目标及其原始逻辑。
+- 1.15 的完整覆盖以 Firefall 后加载的生产方式数据库为准。单独启用新版 Tech & Res 时，部分建筑的 PMG 挂载和 PM 成员已有变化。
 
 ## 5. 存档接口
 
@@ -106,7 +107,7 @@ $WorkshopRoot = '<Steam>/steamapps/workshop/content/529340'
 
 1. 连续运行生成器两次并比较四个结果哈希；
 2. 确认报告继续覆盖全部 automation building/PM 对和炸药厂完整双向链；
-3. 检查每条升级边都有降级边，设置 gate 正确，未覆盖实例仍归上游；
+3. 检查普通生产的降级边都有对应升级边，自动化与运输只有升级边，设置 gate 正确，未覆盖实例仍归上游；
 4. 游戏内从 `FFPA_PM|` 区分调度、候选、试运行、验收、保留、回滚和外部取消。
 
 无法运行 PowerShell或游戏时，必须分别列出静态确认、生成器断言、日志证据和仍待验证项目，不得把定义存在描述成运行时生效。

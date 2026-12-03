@@ -1,10 +1,10 @@
 # FFPA — Tech & Res Auto PM Adapter
 
-为 Tech & Res 与两个通用 Auto-Apply Mod 提供完整的双向生产方式适配。该 Mod 已从旧版 `2050 Firefall — Personal Preferences Adapter`（现 `FFPA — Firefall Flavor Pack`）独立迁出，不依赖风味合集、Firefall、Core Balance 或 Building Pruning。
+为 Tech & Res 与两个通用 Auto-Apply Mod 适配普通生产方式的双向切换，以及自动化和运输的升级。该 Mod 已从旧版 `2050 Firefall — Personal Preferences Adapter`（现 `FFPA — Firefall Flavor Pack`）独立迁出，不依赖风味合集、Firefall、Core Balance 或 Building Pruning。
 
 ## 必要前置与加载顺序
 
-- `[1.13] Tech & Res`，Workshop ID `3472248460`；
+- `[1.15] Tech & Res`，Workshop ID `3472248460`；
 - `Auto-Apply PMs`，Workshop ID `3353797125`；
 - `Auto-Apply Automation PMs`，Workshop ID `3344726320`。
 
@@ -19,7 +19,9 @@ Tech & Res
 → FFPA Tech & Res Auto PM Adapter
 ```
 
-关键约束是本适配器最后加载。
+使用 Firefall 组合时，将 `2050: The Fire Falls` 及其 1.15 兼容包放在两个 Auto-Apply Mod 之后、本适配器之前。
+
+1.15 的完整生产方式覆盖依赖上述 Firefall 加载顺序。仅使用 Tech & Res 时，矿业数据优化、部分工业建筑及民航航天等生产方式的挂载已调整，相关自动切换覆盖会不同。
 
 ## 功能
 
