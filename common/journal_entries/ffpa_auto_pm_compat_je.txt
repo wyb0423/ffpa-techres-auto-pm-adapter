@@ -1,5 +1,5 @@
 ﻿je_ffpa_auto_pm_compat = {
-	icon = "gfx/interface/icons/map_mode_icons/production.dds"
+	icon = "gfx/interface/icons/ffap_icons/ffap_icon_auto_pm.dds"
 	group = je_group_historical_content
 
 	scripted_button = ffpa_auto_pm_resources_button
