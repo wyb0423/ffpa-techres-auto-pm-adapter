@@ -37,7 +37,7 @@
 
 生成接口：
 
-- 唯一源：`tools/generate_ffpa_auto_pm_compat.ps1`
+- 生成入口为 `tools/generate_ffpa_auto_pm_compat.ps1`。`auto_pm_sources.ps1` 解析输入，`auto_pm_ids.ps1` 管理编号，`auto_pm_recovery.ps1` 负责州内恢复，`auto_pm_prices.ps1` 处理在途价格条件。
 - 生成：`common/scripted_effects/ffpa_generated_auto_pm_effects.txt`
 - 生成：`common/scripted_effects/ffpa_generated_auto_pm_trials.txt`
 - 生成：`common/scripted_triggers/ffpa_generated_auto_pm_triggers.txt`
@@ -68,13 +68,21 @@
 
 ## 6. 生成器约束
 
-按 [README 的生成器步骤](README.md#生成器)先生成两份临时产物。省略 `-OutputRoot` 会直接写入仓库。
+按 [README 的生成器步骤](README.md#生成器)先生成两份临时产物。必须指定 `-OutputRoot`。`-LoadOrderFile` 与 `-Standalone` 二选一。当前仓库发布播放集产物。
 
 - 生成器、三个运行时文件和覆盖报告必须同次提交。
 - 连续运行两次必须得到相同 SHA-256。
 - 不得静默纳入报告中记录的两个孤立 PMG。
 - 排序重构不得改变生成 ID。
 - 不把游戏、Workshop、日志或存档绝对路径提交到 Mod。
+
+### 维护已发布编号与经济条件
+
+- `tools/auto_pm_ids.csv` 是两个组合共用的编号表。最初 2,006 行来自历史版 `fd3b7ee`，其中 554 条自动化或运输降级已于 `e25043c` 退役。前 2,231 行有固定摘要。后续只允许追加。每次发布前复核历史前缀，再将新增行纳入保护。禁止按排序重编号，禁止让新含义占用旧号。
+- 转换身份由方向、建筑、组、起点和目标共同确定。独立检查分类、是否允许回滚以及候选优先级。新增建筑和组使用未用过的编号。移除项保留原行，只允许清理，不能指向新方式。
+- `tools/auto_pm_legacy_prices.csv` 保存上一版在途条件。比较新旧候选、保持门槛和紧急回滚品种。新任务的 `pricing_v2` 标记与该建筑任务同时清理。未来再次变更时需给下一代任务单独标识并保留旧分支，不能只替换规则摘要。
+- 恢复按州和建筑执行。先剥离退役标记，再检查总标记与唯一现役转换是否一致。不能把合法零基线当作缺失，不能清理其他建筑的计数、玩家开关或组历史。首次读入、切换组合和每年一月检查无总标记的残留，常规月只对有总标记的建筑深入核查。
+- 按 README 运行 `tests/check_auto_pm.py` 和 `tests/check_auto_pm_stack.py`。前者核对实际生成的恢复分支和历史样本，后者独立验证合并后的挂载、方式顺序、商品及上游管理器。新增回归样本只保留最小字段。
 
 ### 防止生成结果与实际挂载脱节
 

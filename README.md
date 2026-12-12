@@ -43,6 +43,16 @@ Tech & Res
 
 低频普通生产继续使用上游的半年频率和错开月份；自动化、运输可按上游设置每月或每年两次扫描，但扫描只会寻找向上候选。候选与试运行始终每月推进；收益验收、紧急回滚、失败回滚和主动降级仅适用于普通生产。旧存档中尚未结束的自动化/运输降级候选会被清理，已切换的当前方式保持不变。
 
+## 升级与存档兼容
+
+从 1.3.0 已发布的脚本升级时，完整退出并重启游戏即可。用原档副本继续观察，不需要重置开关、清空变量或等待所有试用结束。
+
+- 建筑、生产方式组和转换使用固定编号。同一州内的铁路、工厂和其他建筑各自保留月份、收益档位及保护期限。两个生成组合共用同一份编号表。
+- 切换后仍存在的任务继续执行。价格条件变化的旧任务按接单时的条件完成，修复后新建的候选使用当前组合的条件。当前播放集有 22 条转换需要这项处理，独立 Tech & Res 有 107 条。
+- 已退出当前组合的转换只清理旧标记。原来的 `t1079` 至 `t1082` 不再产生新候选，未完结时保留实际生产方式。当前组合新增的 11 条使用 `t2007` 至 `t2017`。
+- 建筑消失、多个转换争用同一任务、总标记失去对应转换或经济试用缺少收益基线时，放弃异常任务并保留实际方式。缺少月份时从零恢复。正常调度仍可选择下一项合格任务。
+- 这套映射以已发布的原始编号为准。若存档曾由自行重排过编号的实验脚本写入，应先核对当时的脚本或恢复重排前副本。
+
 ## 诊断
 
 在 Victoria 3 用户日志目录中搜索 `FFPA_PM|`。主要阶段包括：
@@ -56,7 +66,9 @@ Tech & Res
 - `RETIRED_AUTOMATION_DOWN_CANCEL`：旧存档中的自动化/运输降级工作流已清理，当前方式不变；
 - `EXTERNAL_CANCEL`、`COUNTER_REPAIR`、`OSCILLATION_LOCK`：异常修复和保护。
 
-完整机械覆盖结果见 `TECHRES_AUTO_PM_COVERAGE.md`。报告中的两个孤立自动化组是有意排除项。
+`RETIRED_SLOT_CANCEL` 记录当前组合不再提供的转换。`INVALID_WORKFLOW_CANCEL` 记录无法安全继续的任务。两类记录包含建筑编号和建筑类型。检查时请同时记录州和当月实际方式。
+
+完整覆盖结果见 [生成报告](TECHRES_AUTO_PM_COVERAGE.md)。报告中的两个孤立自动化组是有意排除项。
 
 ### 如何追踪一次生产方式切换
 
@@ -73,21 +85,40 @@ Tech & Res
 
 ## 生成器
 
-不要直接编辑三个 `ffpa_generated_*` 文件或覆盖报告。在仓库根目录填入本机的前置路径，每次运行下面的命令都会新建一个临时目录。
+运行入口在仓库根目录。请显式指定临时输出目录，生成器会创建所需子目录。当前仓库产物对应 Firefall 播放集。若只安装 Tech & Res 和两个 Auto-Apply，使用下面的独立组合命令。
 
 ```powershell
 $GameRoot = '<Victoria 3>/game'
 $WorkshopRoot = '<Steam>/steamapps/workshop/content/529340'
-$Preview = Join-Path ([System.IO.Path]::GetTempPath()) ('ffpa-auto-pm-' + [guid]::NewGuid().ToString('N'))
-foreach ($RelativePath in @('common\scripted_effects', 'common\scripted_triggers')) {
-  New-Item -ItemType Directory -Path (Join-Path $Preview $RelativePath) -Force | Out-Null
-}
+$LoadOrder = '<Victoria 3 用户目录>/content_load.json'
+$Preview = Join-Path ([IO.Path]::GetTempPath()) ('ffpa-auto-pm-' + [guid]::NewGuid().ToString('N'))
+$Params = @{ GameRoot = $GameRoot; WorkshopRoot = $WorkshopRoot }
+$Playset = Join-Path $Preview 'playset'
+$Standalone = Join-Path $Preview 'standalone'
 
-./tools/generate_ffpa_auto_pm_compat.ps1 `
-  -GameRoot $GameRoot `
-  -WorkshopRoot $WorkshopRoot `
-  -OutputRoot $Preview
-Get-ChildItem -LiteralPath $Preview -Recurse -File | Get-FileHash -Algorithm SHA256
+# 当前播放集
+./tools/generate_ffpa_auto_pm_compat.ps1 @Params -LoadOrderFile $LoadOrder -OutputRoot $Playset
+py -3.11 tests/check_auto_pm.py --root $Playset
+py -3.11 tests/check_auto_pm_stack.py --root $Playset --game-root $GameRoot --load-order $LoadOrder
+
+# 独立组合
+./tools/generate_ffpa_auto_pm_compat.ps1 @Params -Standalone -OutputRoot $Standalone
+py -3.11 tests/check_auto_pm.py --root $Standalone
+py -3.11 tests/check_auto_pm_stack.py --root $Standalone --game-root $GameRoot --standalone-workshop $WorkshopRoot
 ```
 
-用同一套输入执行两次，按相对路径比较三个脚本和一份报告的 SHA-256。两次一致说明结果可重复。再按 [生成器约束](AGENTS.md#6-生成器约束) 对照仓库旧产物，逐项检查同一转换编号是否仍指向相同的建筑、生产方式组、方向和起止方式。确认存档中正在试用的转换和已退役编号均可安全处理后，才更新正式产物。
+发布前，以相同输入在两个独立目录生成，按相对路径比较三个脚本和覆盖报告的 SHA-256。运行对应的两项检查，核对报告列出的实际文件来源和挂载关系。只同步选中组合通过验证的四份文件。禁止直接编辑生成物。
+
+### 回归与实机验收
+
+`tests/auto_pm_cases.jsonl` 由 11 份旧档提取，保留同州并行关系、任务编号、计数、建筑是否存在、实际方式是否匹配及组标记，省去国家、州名、存档路径和个人信息。`check_auto_pm.py` 解释执行生成脚本中负责恢复的条件与效果，覆盖 397 条任务、3,269 条组标志以及人工构造的异常分支。价格、收益和游戏引擎的进度结算需要实机复核。
+
+用副本完整重启后，至少观察六次月度结算并另存重读。重点检查以下场景。
+
+| 场景 | 预期 |
+|---|---|
+| 安卡拉铁路 `t1571` | 原试用继续计月，沿用 `b059_g0208`。收益与利润连续达标后保留，连续不达标时只回滚该州的铁路方式。 |
+| 同州食品厂 `t0802` 与家具厂 `t0852` | 各自复查候选条件，不能互相推进或取消。 |
+| 玩家在试用中手动切换 | 记录 `EXTERNAL_CANCEL`，当前方式保留并进入手动保护。 |
+| 旧退役标记与正常任务并存 | 只清理退役标记，保留有效任务以及已有冷却、反转和震荡锁。 |
+| 先后两次读档或连续月度刷新 | 已恢复的有效任务保持进度。异常任务清理后没有重复日志。 |
