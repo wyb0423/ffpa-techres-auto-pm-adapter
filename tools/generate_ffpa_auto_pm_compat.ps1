@@ -636,7 +636,9 @@ foreach ($building in ($transitions.Building | Sort-Object -Unique)) {
                 Add-Line $effects 3 "set_variable = ffpa_ap_${workflowKey}_pricing_v2"
             }
             Add-Line $effects 2 '}'
-            Add-Line $effects 2 ('debug_log = "FFPA_PM|{0}_CANDIDATE|{1}|{2}|{3}|{4}->{5}"' -f $transition.Direction.ToUpperInvariant(), $transition.VarKey, $building, $transition.Pmg, $transition.Previous, $transition.Candidate)
+            # The railway candidate message resolved to unrelated localization in 1.15.3.
+            $tracePrefix = if ($transition.VarKey -eq 't0388') { 'trace ' } else { '' }
+            Add-Line $effects 2 ('debug_log = "{6}FFPA_PM|{0}_CANDIDATE|{1}|{2}|{3}|{4}->{5}"' -f $transition.Direction.ToUpperInvariant(), $transition.VarKey, $building, $transition.Pmg, $transition.Previous, $transition.Candidate, $tracePrefix)
             Add-Line $effects 1 '}'
             $branch = 'else_if'
         }
@@ -1091,7 +1093,9 @@ foreach ($building in ($transitions.Building | Sort-Object -Unique)) {
             Add-Line $trials 10 '}'
             Add-Line $trials 9 '}'
             Add-Line $trials 8 '}'
-            Add-Line $trials 8 ('debug_log = "FFPA_PM|EVAL_FAIL|{0}|{1}|{2}|{3}|EARNINGS"' -f $transition.VarKey, $building, $transition.Pmg, $transition.Direction.ToUpperInvariant())
+            # The hydroelectric earnings message resolved to unrelated localization in 1.15.3.
+            $tracePrefix = if ($transition.VarKey -eq 't0456') { 'trace ' } else { '' }
+            Add-Line $trials 8 ('debug_log = "{4}FFPA_PM|EVAL_FAIL|{0}|{1}|{2}|{3}|EARNINGS"' -f $transition.VarKey, $building, $transition.Pmg, $transition.Direction.ToUpperInvariant(), $tracePrefix)
             Add-Line $trials 7 '}'
             Add-Line $trials 7 'else = {'
             Add-Line $trials 8 ('debug_log = "FFPA_PM|EVAL_FAIL|{0}|{1}|{2}|{3}|WEEKLY_PROFIT"' -f $transition.VarKey, $building, $transition.Pmg, $transition.Direction.ToUpperInvariant())

@@ -35970,7 +35970,7 @@ ffpa_try_building_railway_automation_transition = {
 			set_variable = { name = ffpa_ap_b059_pending_months value = 0 }
 			set_variable = ffpa_pending_t0388
 		}
-		debug_log = "FFPA_PM|UP_CANDIDATE|t0388|building_railway|pmg_transport_infrastructure_building_railway|pm_basic_roads_building_railway->pm_highways_building_railway"
+		debug_log = "trace FFPA_PM|UP_CANDIDATE|t0388|building_railway|pmg_transport_infrastructure_building_railway|pm_basic_roads_building_railway->pm_highways_building_railway"
 	}
 	else_if = {
 		limit = {

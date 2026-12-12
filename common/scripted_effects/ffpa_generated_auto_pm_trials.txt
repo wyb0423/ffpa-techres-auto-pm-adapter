@@ -110358,7 +110358,7 @@ ffpa_update_auto_pm_trials = {
 										}
 									}
 								}
-								debug_log = "FFPA_PM|EVAL_FAIL|t0456|building_hydroelectric_power_plant|pmg_base_building_hydroelectric_power_plant|UP|EARNINGS"
+								debug_log = "trace FFPA_PM|EVAL_FAIL|t0456|building_hydroelectric_power_plant|pmg_base_building_hydroelectric_power_plant|UP|EARNINGS"
 							}
 							else = {
 								debug_log = "FFPA_PM|EVAL_FAIL|t0456|building_hydroelectric_power_plant|pmg_base_building_hydroelectric_power_plant|UP|WEEKLY_PROFIT"

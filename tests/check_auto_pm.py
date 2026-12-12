@@ -202,6 +202,16 @@ def verify(root):
         matches = re.findall(r"limit = \{ state = \{ has_variable = ffpa_" + phase + r"_(t\d+) \} \}", trials)
         assert len(matches) == len(active) and set(matches) == active
     assert trials.count("FFPA_PM|TRIAL_START|") == len(active)
+    # These two exact log payloads were interpreted as localization in 1.15.3.
+    # Keep the machine-readable part intact, including the PM pair and reason.
+    for slot, data, stage, tail in (
+        ("t0388", effects, "UP_CANDIDATE", "{Previous}->{Candidate}"),
+        ("t0456", trials, "EVAL_FAIL", "UP|EARNINGS"),
+    ):
+        row = registry[slot]
+        message = f"FFPA_PM|{stage}|{slot}|{row['Building']}|{row['Pmg']}|" + tail.format(**row)
+        assert f'debug_log = "{message}"' not in data
+        assert data.count(f'debug_log = "trace {message}"') == int(slot in active)
     repair, monthly = trials.split("\nffpa_update_auto_pm_trials = {")
     assert monthly.index("every_scope_state = { ffpa_reconcile_auto_pm_state = yes }") < monthly.index("every_scope_building")
     # Every inactive and retired slot is cleanup-only. No other building may clear it.
