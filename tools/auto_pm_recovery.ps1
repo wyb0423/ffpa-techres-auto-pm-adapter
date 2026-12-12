@@ -34,7 +34,10 @@ function Add-AutoPmReconciliation {
         $live = @($byType[$building] | Where-Object { $_ })
         $liveIds = @($live | ForEach-Object VarKey)
         $allIds = @($Registry.ByBuilding[$building] | ForEach-Object Transition)
-        $obsolete = @($allIds | Where-Object { $_ -notin $liveIds })
+        $retired = @($Registry.ByBuilding[$building] | Where-Object {
+            $_.Kind -ne 'production' -and $_.Direction -eq 'down'
+        } | ForEach-Object Transition)
+        $obsolete = @($allIds | Where-Object { $_ -notin $liveIds -and $_ -notin $retired })
         $economic = @($live | Where-Object { $_.RollbackEnabled -and $_.CheckProductivity } | ForEach-Object VarKey)
 
         # Scan loose markers on first contact, on profile change and in January.
@@ -55,6 +58,15 @@ function Add-AutoPmReconciliation {
         Add-Line $Builder 2 '} }'
 
         # An obsolete marker must never clear the counters of a valid task.
+        if ($retired.Count) {
+            Add-Line $Builder 2 'if = {'
+            Add-Line $Builder 3 'limit = { OR = {'
+            Add-AutoPmFlags $Builder 4 $retired
+            Add-Line $Builder 3 '} }'
+            Add-AutoPmFlags $Builder 3 $retired -Remove
+            Add-Line $Builder 3 ('debug_log = "FFPA_PM|RETIRED_AUTOMATION_DOWN_CANCEL|{0}|current PM retained"' -f $building)
+            Add-Line $Builder 2 '}'
+        }
         if ($obsolete.Count) {
             Add-Line $Builder 2 'if = {'
             Add-Line $Builder 3 'limit = { OR = {'

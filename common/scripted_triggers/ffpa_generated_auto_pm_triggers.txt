@@ -665,6 +665,10 @@ ffpa_can_building_aircraft_industry_production_transition = {
 			}
 			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
 			state = {
+				sg:engines = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
+				sg:aluminium = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
+				sg:electroniccomponents = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
+				sg:alloys = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				sg:light_fuel = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				sg:space_assets = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
 			}
@@ -690,9 +694,10 @@ ffpa_can_building_aircraft_industry_production_transition = {
 			}
 			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
 			state = {
+				sg:aluminium = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
+				sg:alloys = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				sg:engines = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				sg:light_fuel = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
-				sg:alloys = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				sg:robotics = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				sg:processors = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				sg:space_assets = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
@@ -719,6 +724,7 @@ ffpa_can_building_aircraft_industry_production_transition = {
 			}
 			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
 			state = {
+				sg:aluminium = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				sg:alloys = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				sg:robotics = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				sg:engines = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
@@ -859,6 +865,10 @@ ffpa_can_building_aircraft_industry_production_transition = {
 			OR = {
 				AND = { weekly_profit <= 0 is_subsidized = no }
 				cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
+				state = { sg:engines = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+				state = { sg:aluminium = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+				state = { sg:electroniccomponents = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+				state = { sg:alloys = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 				state = { sg:light_fuel = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 			}
 			state = { sg:space_assets = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
@@ -885,9 +895,10 @@ ffpa_can_building_aircraft_industry_production_transition = {
 			OR = {
 				AND = { weekly_profit <= 0 is_subsidized = no }
 				cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
+				state = { sg:aluminium = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+				state = { sg:alloys = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 				state = { sg:engines = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 				state = { sg:light_fuel = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-				state = { sg:alloys = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 				state = { sg:robotics = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 				state = { sg:processors = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 			}
@@ -915,6 +926,7 @@ ffpa_can_building_aircraft_industry_production_transition = {
 			OR = {
 				AND = { weekly_profit <= 0 is_subsidized = no }
 				cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
+				state = { sg:aluminium = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 				state = { sg:alloys = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 				state = { sg:robotics = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 				state = { sg:engines = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
@@ -2575,6 +2587,7 @@ ffpa_can_building_arms_industry_automation_transition = {
 			state = { zw_trigger_aaap_state_workforce_low = yes }
 			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
 			state = {
+				sg:tools = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				sg:coal = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 			}
 		}
@@ -2927,8 +2940,6 @@ ffpa_can_building_art_academy_production_transition = {
 				}
 			}
 			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-			state = {
-			}
 		}
 		AND = {
 			owner = {
@@ -3138,13 +3149,62 @@ ffpa_can_building_artillery_foundry_production_transition = {
 			state = {
 				can_activate_production_method = {
 					building_type = building_artillery_foundry
+					production_method = pm_bronze_cannons
+				}
+			}
+			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
+			state = {
+				sg:hardwood = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
+				sg:copper = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
+				sg:artillery = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
+			}
+		}
+		AND = {
+			owner = {
+				has_variable = zw_var_auto_pm_building_artillery_foundry
+			}
+			state = {
+				NOT = { has_variable = ffpa_ap_b007_pending }
+				NOT = { has_variable = ffpa_ap_b007_trial }
+				NOT = { has_variable = ffpa_ap_b007_manual_lock }
+				NOT = { has_variable = ffpa_ap_b007_g0026_cooldown }
+				NOT = { has_variable = ffpa_ap_b007_g0026_osc_lock }
+			}
+			has_active_production_method = pm_bronze_cannons
+			state = {
+				can_activate_production_method = {
+					building_type = building_artillery_foundry
+					production_method = pm_cannons
+				}
+			}
+			OR = {
+				AND = { weekly_profit <= 0 is_subsidized = no }
+				cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
+				state = { sg:hardwood = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+				state = { sg:copper = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+			}
+		}
+		AND = {
+			owner = {
+				has_variable = zw_var_auto_pm_building_artillery_foundry
+			}
+			state = {
+				NOT = { has_variable = ffpa_ap_b007_pending }
+				NOT = { has_variable = ffpa_ap_b007_trial }
+				NOT = { has_variable = ffpa_ap_b007_manual_lock }
+				NOT = { has_variable = ffpa_ap_b007_g0026_cooldown }
+				NOT = { has_variable = ffpa_ap_b007_g0026_osc_lock }
+			}
+			has_active_production_method = pm_bronze_cannons
+			state = {
+				can_activate_production_method = {
+					building_type = building_artillery_foundry
 					production_method = pm_smoothbores
 				}
 			}
 			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
 			state = {
 				sg:iron = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
-				sg:hardwood = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				sg:alloys = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				sg:artillery = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
 			}
@@ -3164,14 +3224,13 @@ ffpa_can_building_artillery_foundry_production_transition = {
 			state = {
 				can_activate_production_method = {
 					building_type = building_artillery_foundry
-					production_method = pm_cannons
+					production_method = pm_bronze_cannons
 				}
 			}
 			OR = {
 				AND = { weekly_profit <= 0 is_subsidized = no }
 				cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
 				state = { sg:iron = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-				state = { sg:hardwood = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 				state = { sg:alloys = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 			}
 			state = { sg:artillery = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
@@ -3191,6 +3250,56 @@ ffpa_can_building_artillery_foundry_production_transition = {
 			state = {
 				can_activate_production_method = {
 					building_type = building_artillery_foundry
+					production_method = pm_bronze_smoothbores
+				}
+			}
+			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
+			state = {
+				sg:hardwood = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
+				sg:copper = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
+				sg:artillery = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
+			}
+		}
+		AND = {
+			owner = {
+				has_variable = zw_var_auto_pm_building_artillery_foundry
+			}
+			state = {
+				NOT = { has_variable = ffpa_ap_b007_pending }
+				NOT = { has_variable = ffpa_ap_b007_trial }
+				NOT = { has_variable = ffpa_ap_b007_manual_lock }
+				NOT = { has_variable = ffpa_ap_b007_g0026_cooldown }
+				NOT = { has_variable = ffpa_ap_b007_g0026_osc_lock }
+			}
+			has_active_production_method = pm_bronze_smoothbores
+			state = {
+				can_activate_production_method = {
+					building_type = building_artillery_foundry
+					production_method = pm_smoothbores
+				}
+			}
+			OR = {
+				AND = { weekly_profit <= 0 is_subsidized = no }
+				cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
+				state = { sg:hardwood = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+				state = { sg:copper = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+			}
+		}
+		AND = {
+			owner = {
+				has_variable = zw_var_auto_pm_building_artillery_foundry
+			}
+			state = {
+				NOT = { has_variable = ffpa_ap_b007_pending }
+				NOT = { has_variable = ffpa_ap_b007_trial }
+				NOT = { has_variable = ffpa_ap_b007_manual_lock }
+				NOT = { has_variable = ffpa_ap_b007_g0026_cooldown }
+				NOT = { has_variable = ffpa_ap_b007_g0026_osc_lock }
+			}
+			has_active_production_method = pm_bronze_smoothbores
+			state = {
+				can_activate_production_method = {
+					building_type = building_artillery_foundry
 					production_method = pm_breech_loaders
 				}
 			}
@@ -3198,6 +3307,7 @@ ffpa_can_building_artillery_foundry_production_transition = {
 			state = {
 				sg:steel = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				sg:tools = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
+				sg:alloys = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				sg:artillery = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
 			}
 		}
@@ -3216,7 +3326,7 @@ ffpa_can_building_artillery_foundry_production_transition = {
 			state = {
 				can_activate_production_method = {
 					building_type = building_artillery_foundry
-					production_method = pm_smoothbores
+					production_method = pm_bronze_smoothbores
 				}
 			}
 			OR = {
@@ -3224,6 +3334,7 @@ ffpa_can_building_artillery_foundry_production_transition = {
 				cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
 				state = { sg:steel = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 				state = { sg:tools = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+				state = { sg:alloys = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 			}
 			state = { sg:artillery = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
 		}
@@ -3493,6 +3604,7 @@ ffpa_can_building_artillery_foundry_automation_transition = {
 			state = { zw_trigger_aaap_state_workforce_low = yes }
 			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
 			state = {
+				sg:tools = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				sg:coal = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 			}
 		}
@@ -12080,8 +12192,6 @@ ffpa_can_building_elgar_opera_production_transition = {
 				}
 			}
 			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-			state = {
-			}
 		}
 		AND = {
 			owner = {
@@ -12103,8 +12213,6 @@ ffpa_can_building_elgar_opera_production_transition = {
 				}
 			}
 			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-			state = {
-			}
 		}
 		AND = {
 			owner = {
@@ -12126,8 +12234,6 @@ ffpa_can_building_elgar_opera_production_transition = {
 				}
 			}
 			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-			state = {
-			}
 		}
 		AND = {
 			owner = {
@@ -12149,8 +12255,6 @@ ffpa_can_building_elgar_opera_production_transition = {
 				}
 			}
 			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-			state = {
-			}
 		}
 		AND = {
 			owner = {
@@ -13191,6 +13295,7 @@ ffpa_can_building_fishing_wharf_automation_transition = {
 			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
 			state = {
 				sg:electricity = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
+				sg:copper = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 			}
 		}
 		AND = {
@@ -13323,6 +13428,7 @@ ffpa_can_building_food_industry_production_transition = {
 				sg:fruit = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				sg:pharmaceuticals = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				OR = {
+					sg:liquor = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
 					sg:wine = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
 					sg:coffee = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
 					sg:tea = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
@@ -13752,6 +13858,7 @@ ffpa_can_building_food_industry_production_transition = {
 			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
 			state = {
 				sg:sugar = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
+				sg:glass = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				sg:liquor = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
 			}
 		}
@@ -13777,6 +13884,7 @@ ffpa_can_building_food_industry_production_transition = {
 				AND = { weekly_profit <= 0 is_subsidized = no }
 				cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
 				state = { sg:sugar = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+				state = { sg:glass = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 			}
 			state = { sg:liquor = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
 		}
@@ -13800,7 +13908,7 @@ ffpa_can_building_food_industry_production_transition = {
 			}
 			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
 			state = {
-				sg:glass = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
+				sg:copper = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				sg:liquor = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
 			}
 		}
@@ -13825,7 +13933,7 @@ ffpa_can_building_food_industry_production_transition = {
 			OR = {
 				AND = { weekly_profit <= 0 is_subsidized = no }
 				cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
-				state = { sg:glass = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+				state = { sg:copper = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 			}
 			state = { sg:liquor = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
 		}
@@ -13855,6 +13963,7 @@ ffpa_can_building_food_industry_production_transition = {
 				state = { sg:fruit = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 				state = { sg:pharmaceuticals = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 			}
+			state = { sg:liquor = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
 			state = { sg:wine = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
 			state = { sg:coffee = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
 			state = { sg:tea = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
@@ -14074,7 +14183,7 @@ ffpa_can_building_food_industry_automation_transition = {
 		}
 		AND = {
 			owner = {
-				has_variable = zw_var_auto_pm_automation_basic
+				has_variable = zw_var_auto_pm_automation_electric
 			}
 			state = {
 				NOT = { has_variable = ffpa_ap_b029_pending }
@@ -14093,6 +14202,8 @@ ffpa_can_building_food_industry_automation_transition = {
 			state = { zw_trigger_aaap_state_workforce_low = yes }
 			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
 			state = {
+				sg:electricity = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
+				sg:copper = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				sg:tools = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 			}
 		}
@@ -14781,8 +14892,6 @@ ffpa_can_building_geothermal_power_plant_production_transition = {
 				}
 			}
 			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-			state = {
-			}
 		}
 		AND = {
 			owner = {
@@ -14804,8 +14913,6 @@ ffpa_can_building_geothermal_power_plant_production_transition = {
 				}
 			}
 			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-			state = {
-			}
 		}
 		AND = {
 			owner = {
@@ -15820,7 +15927,43 @@ ffpa_can_building_government_administration_production_transition = {
 					production_method = pm_professional_bureaucrats
 				}
 			}
+		}
+		AND = {
+			owner = {
+				has_variable = zw_var_auto_pm_building_government_administration
+			}
 			state = {
+				NOT = { has_variable = ffpa_ap_b034_pending }
+				NOT = { has_variable = ffpa_ap_b034_trial }
+				NOT = { has_variable = ffpa_ap_b034_manual_lock }
+				NOT = { has_variable = ffpa_ap_b034_g0122_cooldown }
+				NOT = { has_variable = ffpa_ap_b034_g0122_osc_lock }
+			}
+			has_active_production_method = pm_professional_bureaucrats
+			state = {
+				can_activate_production_method = {
+					building_type = building_government_administration
+					production_method = pm_military_bureaucrats
+				}
+			}
+		}
+		AND = {
+			owner = {
+				has_variable = zw_var_auto_pm_building_government_administration
+			}
+			state = {
+				NOT = { has_variable = ffpa_ap_b034_pending }
+				NOT = { has_variable = ffpa_ap_b034_trial }
+				NOT = { has_variable = ffpa_ap_b034_manual_lock }
+				NOT = { has_variable = ffpa_ap_b034_g0122_cooldown }
+				NOT = { has_variable = ffpa_ap_b034_g0122_osc_lock }
+			}
+			has_active_production_method = pm_military_bureaucrats
+			state = {
+				can_activate_production_method = {
+					building_type = building_government_administration
+					production_method = pm_communal_representatives
+				}
 			}
 		}
 		AND = {
@@ -15841,7 +15984,24 @@ ffpa_can_building_government_administration_production_transition = {
 					production_method = pm_secular_bureaucrats
 				}
 			}
+		}
+		AND = {
+			owner = {
+				has_variable = zw_var_auto_pm_building_government_administration
+			}
 			state = {
+				NOT = { has_variable = ffpa_ap_b034_pending }
+				NOT = { has_variable = ffpa_ap_b034_trial }
+				NOT = { has_variable = ffpa_ap_b034_manual_lock }
+				NOT = { has_variable = ffpa_ap_b034_g0123_cooldown }
+				NOT = { has_variable = ffpa_ap_b034_g0123_osc_lock }
+			}
+			has_active_production_method = pm_secular_bureaucrats
+			state = {
+				can_activate_production_method = {
+					building_type = building_government_administration
+					production_method = pm_communal_administration
+				}
 			}
 		}
 	}
@@ -16105,8 +16265,6 @@ ffpa_can_building_hydroelectric_power_plant_production_transition = {
 				}
 			}
 			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-			state = {
-			}
 		}
 		AND = {
 			owner = {
@@ -16128,8 +16286,6 @@ ffpa_can_building_hydroelectric_power_plant_production_transition = {
 				}
 			}
 			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-			state = {
-			}
 		}
 		AND = {
 			owner = {
@@ -22915,6 +23071,7 @@ ffpa_can_building_munition_plant_production_transition = {
 			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
 			state = {
 				sg:explosives = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
+				sg:lead = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				sg:steel = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				sg:electroniccomponents = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				sg:ammunition = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
@@ -23019,6 +23176,7 @@ ffpa_can_building_munition_plant_production_transition = {
 			state = {
 				sg:explosives = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				sg:lead = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
+				sg:copper = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				sg:ammunition = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
 			}
 		}
@@ -23045,6 +23203,7 @@ ffpa_can_building_munition_plant_production_transition = {
 				cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
 				state = { sg:explosives = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 				state = { sg:lead = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+				state = { sg:copper = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 			}
 			state = { sg:ammunition = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
 		}
@@ -23070,6 +23229,7 @@ ffpa_can_building_munition_plant_production_transition = {
 				AND = { weekly_profit <= 0 is_subsidized = no }
 				cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
 				state = { sg:explosives = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+				state = { sg:lead = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 				state = { sg:steel = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 				state = { sg:electroniccomponents = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 			}
@@ -23341,6 +23501,7 @@ ffpa_can_building_munition_plant_automation_transition = {
 			state = { zw_trigger_aaap_state_workforce_low = yes }
 			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
 			state = {
+				sg:tools = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 				sg:coal = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 			}
 		}
@@ -26022,8 +26183,6 @@ ffpa_can_building_power_plant_production_transition = {
 				}
 			}
 			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-			state = {
-			}
 		}
 		AND = {
 			owner = {
@@ -26044,8 +26203,6 @@ ffpa_can_building_power_plant_production_transition = {
 				}
 			}
 			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-			state = {
-			}
 		}
 		AND = {
 			owner = {
@@ -28481,8 +28638,6 @@ ffpa_can_building_research_center_production_transition = {
 					production_method = pm_research_military_modernization
 				}
 			}
-			state = {
-			}
 		}
 		AND = {
 			owner = {
@@ -28503,8 +28658,6 @@ ffpa_can_building_research_center_production_transition = {
 					production_method = pm_research_center_education
 				}
 			}
-			state = {
-			}
 		}
 		AND = {
 			owner = {
@@ -28524,8 +28677,6 @@ ffpa_can_building_research_center_production_transition = {
 					building_type = building_research_center
 					production_method = pm_research_center_future_studies
 				}
-			}
-			state = {
 			}
 		}
 	}
@@ -34943,8 +35094,6 @@ ffpa_can_building_university_production_transition = {
 					production_method = pm_secular_academia
 				}
 			}
-			state = {
-			}
 		}
 		AND = {
 			owner = {
@@ -34963,8 +35112,6 @@ ffpa_can_building_university_production_transition = {
 					building_type = building_university
 					production_method = pm_freedom_of_movement_no_effect
 				}
-			}
-			state = {
 			}
 		}
 	}
@@ -36636,8 +36783,6 @@ ffpa_can_building_urban_center_production_transition = {
 				}
 			}
 			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-			state = {
-			}
 		}
 		AND = {
 			owner = {
@@ -36681,8 +36826,6 @@ ffpa_can_building_urban_center_production_transition = {
 				}
 			}
 			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-			state = {
-			}
 		}
 		AND = {
 			owner = {
@@ -37788,6 +37931,7 @@ ffpa_can_building_whaling_station_automation_transition = {
 			cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
 			state = {
 				sg:electricity = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
+				sg:copper = { state_goods_pricier < ffpa_auto_pm_upgrade_input_price }
 			}
 		}
 		AND = {
@@ -38506,6 +38650,8 @@ ffpa_auto_pm_upstream_guard_b007 = {
 			}
 		}
 		has_active_production_method = pm_breech_loaders
+		has_active_production_method = pm_bronze_cannons
+		has_active_production_method = pm_bronze_smoothbores
 		has_active_production_method = pm_cannons
 		has_active_production_method = pm_mobile_artillery
 		has_active_production_method = pm_recoiled_barrels
@@ -38724,9 +38870,12 @@ ffpa_auto_pm_upstream_guard_b034 = {
 			}
 		}
 		has_active_production_method = pm_advanced_data_networks
+		has_active_production_method = pm_communal_administration
+		has_active_production_method = pm_communal_representatives
 		has_active_production_method = pm_hereditary_bureaucrats
 		has_active_production_method = pm_horizontal_drawer_cabinets
 		has_active_production_method = pm_local_computer_networks
+		has_active_production_method = pm_military_bureaucrats
 		has_active_production_method = pm_professional_bureaucrats
 		has_active_production_method = pm_religious_bureaucrats
 		has_active_production_method = pm_rudimental_data_networks

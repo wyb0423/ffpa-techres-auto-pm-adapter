@@ -1,13 +1,16 @@
 # Generated Tech & Res automatic-production coverage
 
-- Generated active transitions: 1452
-- Stable transition ID slots: 2006
-- Preserved legacy forward transitions: 791
-- Upward transitions: 1028
-- Downward transitions: 424 (ordinary production only)
+- Generated active transitions: 1459
+- Generation profile: playset
+- Permanent registry: 2231 transitions, 86 buildings, 311 groups
+- Selected profile slots: 2013 (other slots remain reserved)
+- Legacy in-flight price rules: 22
+- Cleanup-only slots in this profile: 772
+- Upward transitions: 1033
+- Downward transitions: 426 (ordinary production only)
 - Retired automation/transportation downward transition ID slots: 554
 - Production buildings: 72
-- Ordinary-production economic rollback transitions: 858
+- Ordinary-production economic rollback transitions: 862
 - Active automation/transportation transitions without trial rollback: 559/559
 - Active automation/transportation downward transitions: 0
 - Per-building production selectors: 34/34 eligible Tech & Res new buildings
@@ -21,6 +24,38 @@
 - Uncovered active automation PMGs: none
 - Intentionally excluded upstream orphan: `pmg_data_optimization_heavy_industry_software` (no effective building attachment).
 - Intentionally excluded upstream orphan: `pmg_train_automation_building_hydroponic` (its referenced attachment target does not exist).
+
+## Resolved Tech & Res inputs
+
+- `buildings/ztr_digital_buildings.txt` from `3768192009`
+- `buildings/ztr_energy_buildings.txt` from `3768192009`
+- `buildings/ztr_industrial_buildings.txt` from `3768192009`
+- `buildings/ztr_mr_buildings.txt` from `3768192009`
+- `buildings/ztr_mr_modified_buildings.txt` from `3768192009`
+- `buildings/ztr_resources_buildings.txt` from `2050-firefall-v115-compat`
+- `buildings/ztr_unique_buildings.txt` from `3768192009`
+- `buildings/ztr_vanilla_modified_buildings.txt` from `3768192009`
+- `buildings/ztr_vanilla_optimization_buildings.txt` from `3768192009`
+- `production_method_groups/ztr_data_production_method_groups.txt` from `3768192009`
+- `production_method_groups/ztr_energy_production_method_groups.txt` from `3768192009`
+- `production_method_groups/ztr_modified_mr_production_method_groups.txt` from `3768192009`
+- `production_method_groups/ztr_mr_production_method_groups.txt` from `3768192009`
+- `production_method_groups/ztr_new_production_method_groups.txt` from `2050-firefall-v115-compat`
+- `production_method_groups/ztr_unique_buildings_production_method_groups.txt` from `3768192009`
+- `production_method_groups/ztr_vanilla_production_method_groups.txt` from `2050-firefall-v115-compat`
+- `production_methods/ztr_agriculture_production_methods.txt` from `3768192009`
+- `production_methods/ztr_construction_production_methods.txt` from `3768192009`
+- `production_methods/ztr_data_production_methods.txt` from `3768192009`
+- `production_methods/ztr_energy_production_methods.txt` from `3768192009`
+- `production_methods/ztr_military_production_methods.txt` from `3768192009`
+- `production_methods/ztr_modified_mr_production_methods.txt` from `3768192009`
+- `production_methods/ztr_mr_production_methods.txt` from `3768192009`
+- `production_methods/ztr_new_production_methods.txt` from `2050-firefall-v115-compat`
+- `production_methods/ztr_space_production_methods.txt` from `3472248460`
+- `production_methods/ztr_unique_buildings_production_methods.txt` from `3768192009`
+- `production_methods/ztr_vanilla_production_methods.txt` from `3768192009`
+
+## Eligible transitions
 
 | Building | PMG | Previous | Candidate | Direction | Kind | Trial rollback | Gate |
 |---|---|---|---|---|---|---|---|
@@ -148,14 +183,18 @@
 | building_artillery_foundry | pmg_data_optimization_heavy_industry_algorithmic_dispatch | pm_internet_data_reporting_heavy_industry | pm_internet_data_algorithmic_dispatch_heavy_industry | up | automation | disabled | zw_var_auto_pm_automation_electric |
 | building_artillery_foundry | pmg_data_optimization_heavy_industry_algorithmic_dispatch | pm_manual_data_optimization_heavy_industry | pm_digital_data_optimization_heavy_industry | up | automation | disabled | zw_var_auto_pm_automation_electric |
 | building_artillery_foundry | pmg_data_optimization_heavy_industry_algorithmic_dispatch | pm_manual_data_reporting_heavy_industry | pm_manual_data_optimization_heavy_industry | up | automation | disabled | zw_var_auto_pm_automation_electric |
+| building_artillery_foundry | pmg_foundries | pm_breech_loaders | pm_bronze_smoothbores | down | production | enabled | zw_var_auto_pm_building_artillery_foundry |
 | building_artillery_foundry | pmg_foundries | pm_breech_loaders | pm_recoiled_barrels | up | production | enabled | zw_var_auto_pm_building_artillery_foundry |
-| building_artillery_foundry | pmg_foundries | pm_breech_loaders | pm_smoothbores | down | production | enabled | zw_var_auto_pm_building_artillery_foundry |
-| building_artillery_foundry | pmg_foundries | pm_cannons | pm_smoothbores | up | production | enabled | zw_var_auto_pm_building_artillery_foundry |
+| building_artillery_foundry | pmg_foundries | pm_bronze_cannons | pm_cannons | down | production | enabled | zw_var_auto_pm_building_artillery_foundry |
+| building_artillery_foundry | pmg_foundries | pm_bronze_cannons | pm_smoothbores | up | production | enabled | zw_var_auto_pm_building_artillery_foundry |
+| building_artillery_foundry | pmg_foundries | pm_bronze_smoothbores | pm_breech_loaders | up | production | enabled | zw_var_auto_pm_building_artillery_foundry |
+| building_artillery_foundry | pmg_foundries | pm_bronze_smoothbores | pm_smoothbores | down | production | enabled | zw_var_auto_pm_building_artillery_foundry |
+| building_artillery_foundry | pmg_foundries | pm_cannons | pm_bronze_cannons | up | production | enabled | zw_var_auto_pm_building_artillery_foundry |
 | building_artillery_foundry | pmg_foundries | pm_mobile_artillery | pm_recoiled_barrels | down | production | enabled | zw_var_auto_pm_building_artillery_foundry |
 | building_artillery_foundry | pmg_foundries | pm_recoiled_barrels | pm_breech_loaders | down | production | enabled | zw_var_auto_pm_building_artillery_foundry |
 | building_artillery_foundry | pmg_foundries | pm_recoiled_barrels | pm_mobile_artillery | up | production | enabled | zw_var_auto_pm_building_artillery_foundry |
-| building_artillery_foundry | pmg_foundries | pm_smoothbores | pm_breech_loaders | up | production | enabled | zw_var_auto_pm_building_artillery_foundry |
-| building_artillery_foundry | pmg_foundries | pm_smoothbores | pm_cannons | down | production | enabled | zw_var_auto_pm_building_artillery_foundry |
+| building_artillery_foundry | pmg_foundries | pm_smoothbores | pm_bronze_cannons | down | production | enabled | zw_var_auto_pm_building_artillery_foundry |
+| building_artillery_foundry | pmg_foundries | pm_smoothbores | pm_bronze_smoothbores | up | production | enabled | zw_var_auto_pm_building_artillery_foundry |
 | building_automotive_industry | pmg_automation_building_automotive_industry | pm_advanced_assembly_lines_building_automotive_industry | pm_robotic_building_automotive_industry | up | automation | disabled | zw_var_auto_pm_automation_electric+zw_var_auto_pm_automation_oil |
 | building_automotive_industry | pmg_automation_building_automotive_industry | pm_assembly_lines_building_automotive_industry | pm_advanced_assembly_lines_building_automotive_industry | up | automation | disabled | zw_var_auto_pm_automation_electric+zw_var_auto_pm_automation_oil |
 | building_automotive_industry | pmg_automation_building_automotive_industry | pm_automation_disabled | pm_assembly_lines_building_automotive_industry | up | automation | disabled | zw_var_auto_pm_automation_electric+zw_var_auto_pm_automation_oil |
@@ -521,7 +560,7 @@
 | building_fishing_wharf | pmg_refrigeration_building_fishing_wharf | pm_refrigerated_storage_building_fishing_wharf | pm_refrigerated_rail_cars_building_fishing_wharf | up | automation | disabled | zw_var_auto_pm_automation_electric |
 | building_fishing_wharf | pmg_refrigeration_building_fishing_wharf | pm_unrefrigerated | pm_refrigerated_storage_building_fishing_wharf | up | automation | disabled | zw_var_auto_pm_automation_electric |
 | building_food_industry | pmg_automation_building_food_industry | pm_automated_bakery | pm_gas_fired_ovens | up | automation | disabled | zw_var_auto_pm_automation_oil |
-| building_food_industry | pmg_automation_building_food_industry | pm_manual_dough_processing | pm_automated_bakery | up | automation | disabled | zw_var_auto_pm_automation_basic |
+| building_food_industry | pmg_automation_building_food_industry | pm_manual_dough_processing | pm_automated_bakery | up | automation | disabled | zw_var_auto_pm_automation_electric |
 | building_food_industry | pmg_base_building_food_industry | pm_bakery | pm_sweeteners | up | production | enabled | zw_var_auto_pm_building_food_industry |
 | building_food_industry | pmg_base_building_food_industry | pm_baking_powder | pm_sweeteners | down | production | enabled | zw_var_auto_pm_building_food_industry |
 | building_food_industry | pmg_base_building_food_industry | pm_baking_powder | pm_ultraprocessed_snacks | up | production | enabled | zw_var_auto_pm_building_food_industry |
@@ -620,7 +659,10 @@
 | building_government_administration | pmg_base_building_government_administration | pm_switch_boards | pm_local_computer_networks | up | production | enabled | zw_var_auto_pm_building_government_administration |
 | building_government_administration | pmg_base_building_government_administration | pm_vertical_filing_cabinets | pm_switch_boards | up | production | enabled | zw_var_auto_pm_building_government_administration |
 | building_government_administration | pmg_government_administration_bureaucrat_professionalism | pm_hereditary_bureaucrats | pm_professional_bureaucrats | up | production | enabled | zw_var_auto_pm_building_government_administration |
+| building_government_administration | pmg_government_administration_bureaucrat_professionalism | pm_military_bureaucrats | pm_communal_representatives | up | production | enabled | zw_var_auto_pm_building_government_administration |
+| building_government_administration | pmg_government_administration_bureaucrat_professionalism | pm_professional_bureaucrats | pm_military_bureaucrats | up | production | enabled | zw_var_auto_pm_building_government_administration |
 | building_government_administration | pmg_government_administration_religious_administration | pm_religious_bureaucrats | pm_secular_bureaucrats | up | production | enabled | zw_var_auto_pm_building_government_administration |
+| building_government_administration | pmg_government_administration_religious_administration | pm_secular_bureaucrats | pm_communal_administration | up | production | enabled | zw_var_auto_pm_building_government_administration |
 | building_hydroelectric_power_plant | pmg_automation_building_hydroelectric_power_plant | pm_automated_hydro_control_systems | pm_smart_grid_hydro | up | automation | disabled | zw_var_auto_pm_automation_electric |
 | building_hydroelectric_power_plant | pmg_automation_building_hydroelectric_power_plant | pm_manual_hydro_operation | pm_pressurized_hydro_systems | up | automation | disabled | zw_var_auto_pm_automation_basic |
 | building_hydroelectric_power_plant | pmg_automation_building_hydroelectric_power_plant | pm_pressurized_hydro_systems | pm_automated_hydro_control_systems | up | automation | disabled | zw_var_auto_pm_automation_electric+zw_var_auto_pm_automation_oil |
