@@ -58,18 +58,36 @@ Tech & Res
 
 完整机械覆盖结果见 `TECHRES_AUTO_PM_COVERAGE.md`。报告中的两个孤立自动化组是有意排除项。
 
+### 如何追踪一次生产方式切换
+
+选定一个国家、州、建筑、生产方式组和转换 ID，在同一战局的轮转日志中按顺序核对。保留切换前的实际生产方式和玩家设置。
+
+| 看到的阶段 | 接着检查 |
+|---|---|
+| 只有月度调度或上游扫描 | 查看分类开关、该建筑实际挂载的生产方式组、输入品和锁定期。扫描记录不能证明已切换。 |
+| 已有候选，但没有试运行 | 对照连续两个月的资格和同一转换 ID。条件中断应重新累计。 |
+| 进入试运行后玩家手动切换 | 核实实际方式、`EXTERNAL_CANCEL` 和手动保护，后续月份不能把旧试运行结果覆盖到新方式。 |
+| 自动化或运输观察结束 | 查找 `KEEP_NO_ROLLBACK`。普通生产的回滚规则不能套用到这两类升级。 |
+
+若升级后只有部分建筑停更，先对照[生成覆盖报告](TECHRES_AUTO_PM_COVERAGE.md)核实该实例应由谁管理。用旧档复核一次正在试运行的项目，再查新局的首次初始化。
+
 ## 生成器
 
-不要直接编辑三个 `ffpa_generated_*` 文件或覆盖报告。使用参数调用：
+不要直接编辑三个 `ffpa_generated_*` 文件或覆盖报告。在仓库根目录填入本机的前置路径，每次运行下面的命令都会新建一个临时目录。
 
 ```powershell
 $GameRoot = '<Victoria 3>/game'
 $WorkshopRoot = '<Steam>/steamapps/workshop/content/529340'
+$Preview = Join-Path ([System.IO.Path]::GetTempPath()) ('ffpa-auto-pm-' + [guid]::NewGuid().ToString('N'))
+foreach ($RelativePath in @('common\scripted_effects', 'common\scripted_triggers')) {
+  New-Item -ItemType Directory -Path (Join-Path $Preview $RelativePath) -Force | Out-Null
+}
+
 ./tools/generate_ffpa_auto_pm_compat.ps1 `
   -GameRoot $GameRoot `
   -WorkshopRoot $WorkshopRoot `
-  -OutputRoot (Get-Location).Path
+  -OutputRoot $Preview
+Get-ChildItem -LiteralPath $Preview -Recurse -File | Get-FileHash -Algorithm SHA256
 ```
 
-生成器必须连续运行两次并产生相同哈希。当前拆分只机械搬移生成器与产物，不改变生成逻辑或持久 ID。
-# ffpa-techres-auto-pm-adapter
+用同一套输入执行两次，按相对路径比较三个脚本和一份报告的 SHA-256。两次一致说明结果可重复。再按 [生成器约束](AGENTS.md#6-生成器约束) 对照仓库旧产物，逐项检查同一转换编号是否仍指向相同的建筑、生产方式组、方向和起止方式。确认存档中正在试用的转换和已退役编号均可安全处理后，才更新正式产物。

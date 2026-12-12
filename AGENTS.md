@@ -68,22 +68,20 @@
 
 ## 6. 生成器约束
 
-推荐调用：
-
-```powershell
-$GameRoot = '<Victoria 3>/game'
-$WorkshopRoot = '<Steam>/steamapps/workshop/content/529340'
-./tools/generate_ffpa_auto_pm_compat.ps1 `
-  -GameRoot $GameRoot `
-  -WorkshopRoot $WorkshopRoot `
-  -OutputRoot (Get-Location).Path
-```
+按 [README 的生成器步骤](README.md#生成器)先生成两份临时产物。省略 `-OutputRoot` 会直接写入仓库。
 
 - 生成器、三个运行时文件和覆盖报告必须同次提交。
 - 连续运行两次必须得到相同 SHA-256。
 - 不得静默纳入报告中记录的两个孤立 PMG。
 - 排序重构不得改变生成 ID。
 - 不把游戏、Workshop、日志或存档绝对路径提交到 Mod。
+
+### 防止生成结果与实际挂载脱节
+
+- 更新 Tech & Res、Firefall 或任一 Auto-Apply 后，逐级复核最终建筑、实际挂载的 PMG、成员 PM、分类与上游入口。对照覆盖报告中的孤立组 `pmg_data_optimization_heavy_industry_software` 和 `pmg_train_automation_building_hydroponic`。只有重新确认有效挂载及管理权后才调整排除项。
+- 用同一建筑类型下已覆盖和未覆盖的两个实例检查委托。每个实例只能有一个管理器实际切换方式。检查同名 `REPLACE` 是否被后置包覆盖，也检查上游参数和作用域是否改变。
+- 从新旧 `ffpa_generated_auto_pm_effects.txt` 的 `FFPA_PM|UP_CANDIDATE` 和 `FFPA_PM|DOWN_CANDIDATE` 提取 `tNNNN → (方向, 建筑, PMG, 原 PM, 目标 PM)`。按编号查含义变化，再按转换查重新编号。另查退役槽位和相应的清理分支，候选日志不包含已退役的转换。若编号被复用或旧转换被重新编号，暂停覆盖产物，先确定保号或迁移方案。
+- 复测旧档缺变量、已有试运行、玩家外部切换与月度重复调度。缺失基线和合法零值分开处理。保留自动化及运输的退役降级槽位，不能给旧槽位分配新语义。日志按同一实例和转换 ID 串联到最终方式。
 
 ## 7. 本地化与格式
 
@@ -105,7 +103,7 @@ $WorkshopRoot = '<Steam>/steamapps/workshop/content/529340'
 
 自动 PM 变更还必须：
 
-1. 连续运行生成器两次并比较四个结果哈希；
+1. 比较两次隔离生成的四个文件哈希，按第 6 节核对仓库旧产物中的转换编号和退役槽位。
 2. 确认报告继续覆盖全部 automation building/PM 对和炸药厂完整双向链；
 3. 检查普通生产的降级边都有对应升级边，自动化与运输只有升级边，设置 gate 正确，未覆盖实例仍归上游；
 4. 游戏内从 `FFPA_PM|` 区分调度、候选、试运行、验收、保留、回滚和外部取消。
