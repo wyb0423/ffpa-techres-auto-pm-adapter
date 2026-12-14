@@ -869,7 +869,6 @@ ffpa_try_building_aircraft_industry_production_transition = {
 			set_variable = ffpa_ap_b002_pending
 			set_variable = { name = ffpa_ap_b002_pending_months value = 0 }
 			set_variable = ffpa_pending_t1757
-			set_variable = ffpa_ap_b002_pricing_v2
 		}
 		debug_log = "FFPA_PM|DOWN_CANDIDATE|t1757|building_aircraft_industry|pmg_civil_space_aircraft|pm_rocket_probes->pm_civil_planes_production"
 	}
@@ -909,7 +908,6 @@ ffpa_try_building_aircraft_industry_production_transition = {
 			set_variable = ffpa_ap_b002_pending
 			set_variable = { name = ffpa_ap_b002_pending_months value = 0 }
 			set_variable = ffpa_pending_t1758
-			set_variable = ffpa_ap_b002_pricing_v2
 		}
 		debug_log = "FFPA_PM|DOWN_CANDIDATE|t1758|building_aircraft_industry|pmg_civil_space_aircraft|pm_rocket_satellites->pm_rocket_probes"
 	}
@@ -949,7 +947,6 @@ ffpa_try_building_aircraft_industry_production_transition = {
 			set_variable = ffpa_ap_b002_pending
 			set_variable = { name = ffpa_ap_b002_pending_months value = 0 }
 			set_variable = ffpa_pending_t1759
-			set_variable = ffpa_ap_b002_pricing_v2
 		}
 		debug_log = "FFPA_PM|DOWN_CANDIDATE|t1759|building_aircraft_industry|pmg_civil_space_aircraft|pm_rocket_spacecraft->pm_rocket_satellites"
 	}
@@ -1131,7 +1128,6 @@ ffpa_try_building_aircraft_industry_production_transition = {
 			set_variable = ffpa_ap_b002_pending
 			set_variable = { name = ffpa_ap_b002_pending_months value = 0 }
 			set_variable = ffpa_pending_t0552
-			set_variable = ffpa_ap_b002_pricing_v2
 		}
 		debug_log = "FFPA_PM|UP_CANDIDATE|t0552|building_aircraft_industry|pmg_civil_space_aircraft|pm_civil_planes_production->pm_rocket_probes"
 	}
@@ -1170,7 +1166,6 @@ ffpa_try_building_aircraft_industry_production_transition = {
 			set_variable = ffpa_ap_b002_pending
 			set_variable = { name = ffpa_ap_b002_pending_months value = 0 }
 			set_variable = ffpa_pending_t0553
-			set_variable = ffpa_ap_b002_pricing_v2
 		}
 		debug_log = "FFPA_PM|UP_CANDIDATE|t0553|building_aircraft_industry|pmg_civil_space_aircraft|pm_rocket_probes->pm_rocket_satellites"
 	}
@@ -1209,7 +1204,6 @@ ffpa_try_building_aircraft_industry_production_transition = {
 			set_variable = ffpa_ap_b002_pending
 			set_variable = { name = ffpa_ap_b002_pending_months value = 0 }
 			set_variable = ffpa_pending_t0554
-			set_variable = ffpa_ap_b002_pricing_v2
 		}
 		debug_log = "FFPA_PM|UP_CANDIDATE|t0554|building_aircraft_industry|pmg_civil_space_aircraft|pm_rocket_satellites->pm_rocket_spacecraft"
 	}
@@ -3345,7 +3339,6 @@ ffpa_try_building_arms_industry_automation_transition = {
 			set_variable = ffpa_ap_b005_pending
 			set_variable = { name = ffpa_ap_b005_pending_months value = 0 }
 			set_variable = ffpa_pending_t1069
-			set_variable = ffpa_ap_b005_pricing_v2
 		}
 		debug_log = "FFPA_PM|UP_CANDIDATE|t1069|building_arms_industry|pmg_automation_building_arms_industry|pm_automation_disabled->pm_rotary_valve_engine_building_arms_industry"
 	}
@@ -4667,7 +4660,6 @@ ffpa_try_building_artillery_foundry_automation_transition = {
 			set_variable = ffpa_ap_b007_pending
 			set_variable = { name = ffpa_ap_b007_pending_months value = 0 }
 			set_variable = ffpa_pending_t1086
-			set_variable = ffpa_ap_b007_pricing_v2
 		}
 		debug_log = "FFPA_PM|UP_CANDIDATE|t1086|building_artillery_foundry|pmg_automation_building_arms_industry|pm_automation_disabled->pm_rotary_valve_engine_building_arms_industry"
 	}
@@ -17188,7 +17180,6 @@ ffpa_try_building_fishing_wharf_automation_transition = {
 			set_variable = ffpa_ap_b028_pending
 			set_variable = { name = ffpa_ap_b028_pending_months value = 0 }
 			set_variable = ffpa_pending_t1530
-			set_variable = ffpa_ap_b028_pricing_v2
 		}
 		debug_log = "FFPA_PM|UP_CANDIDATE|t1530|building_fishing_wharf|pmg_refrigeration_building_fishing_wharf|pm_unrefrigerated->pm_refrigerated_storage_building_fishing_wharf"
 	}
@@ -17559,7 +17550,6 @@ ffpa_try_building_food_industry_production_transition = {
 			set_variable = ffpa_ap_b029_pending
 			set_variable = { name = ffpa_ap_b029_pending_months value = 0 }
 			set_variable = ffpa_pending_t0807
-			set_variable = ffpa_ap_b029_pricing_v2
 		}
 		debug_log = "FFPA_PM|DOWN_CANDIDATE|t0807|building_food_industry|pmg_distillery|pm_pot_stills->pm_disabled_distillery"
 	}
@@ -17593,7 +17583,6 @@ ffpa_try_building_food_industry_production_transition = {
 			set_variable = ffpa_ap_b029_pending
 			set_variable = { name = ffpa_ap_b029_pending_months value = 0 }
 			set_variable = ffpa_pending_t0809
-			set_variable = ffpa_ap_b029_pricing_v2
 		}
 		debug_log = "FFPA_PM|DOWN_CANDIDATE|t0809|building_food_industry|pmg_distillery|pm_patent_stills->pm_pot_stills"
 	}
@@ -17633,7 +17622,6 @@ ffpa_try_building_food_industry_production_transition = {
 			set_variable = ffpa_ap_b029_pending
 			set_variable = { name = ffpa_ap_b029_pending_months value = 0 }
 			set_variable = ffpa_pending_t0810
-			set_variable = ffpa_ap_b029_pricing_v2
 		}
 		debug_log = "FFPA_PM|DOWN_CANDIDATE|t0810|building_food_industry|pmg_distillery|pm_beverages_cola->pm_patent_stills"
 	}
@@ -17806,7 +17794,6 @@ ffpa_try_building_food_industry_production_transition = {
 			set_variable = ffpa_ap_b029_pending
 			set_variable = { name = ffpa_ap_b029_pending_months value = 0 }
 			set_variable = ffpa_pending_t0003
-			set_variable = ffpa_ap_b029_pricing_v2
 		}
 		debug_log = "FFPA_PM|UP_CANDIDATE|t0003|building_food_industry|pmg_distillery|pm_patent_stills->pm_beverages_cola"
 	}
@@ -18102,7 +18089,6 @@ ffpa_try_building_food_industry_production_transition = {
 			set_variable = ffpa_ap_b029_pending
 			set_variable = { name = ffpa_ap_b029_pending_months value = 0 }
 			set_variable = ffpa_pending_t0806
-			set_variable = ffpa_ap_b029_pricing_v2
 		}
 		debug_log = "FFPA_PM|UP_CANDIDATE|t0806|building_food_industry|pmg_distillery|pm_disabled_distillery->pm_pot_stills"
 	}
@@ -18135,7 +18121,6 @@ ffpa_try_building_food_industry_production_transition = {
 			set_variable = ffpa_ap_b029_pending
 			set_variable = { name = ffpa_ap_b029_pending_months value = 0 }
 			set_variable = ffpa_pending_t0808
-			set_variable = ffpa_ap_b029_pricing_v2
 		}
 		debug_log = "FFPA_PM|UP_CANDIDATE|t0808|building_food_industry|pmg_distillery|pm_pot_stills->pm_patent_stills"
 	}
@@ -18380,7 +18365,6 @@ ffpa_try_building_food_industry_automation_transition = {
 			set_variable = ffpa_ap_b029_pending
 			set_variable = { name = ffpa_ap_b029_pending_months value = 0 }
 			set_variable = ffpa_pending_t0811
-			set_variable = ffpa_ap_b029_pricing_v2
 		}
 		debug_log = "FFPA_PM|UP_CANDIDATE|t0811|building_food_industry|pmg_automation_building_food_industry|pm_manual_dough_processing->pm_automated_bakery"
 	}
@@ -29875,7 +29859,6 @@ ffpa_try_building_munition_plant_production_transition = {
 			set_variable = ffpa_ap_b049_pending
 			set_variable = { name = ffpa_ap_b049_pending_months value = 0 }
 			set_variable = ffpa_pending_t1097
-			set_variable = ffpa_ap_b049_pricing_v2
 		}
 		debug_log = "FFPA_PM|DOWN_CANDIDATE|t1097|building_munition_plant|pmg_base_building_munition_plant|pm_explosive_shells->pm_percussion_caps"
 	}
@@ -29912,7 +29895,6 @@ ffpa_try_building_munition_plant_production_transition = {
 			set_variable = ffpa_ap_b049_pending
 			set_variable = { name = ffpa_ap_b049_pending_months value = 0 }
 			set_variable = ffpa_pending_t1098
-			set_variable = ffpa_ap_b049_pricing_v2
 		}
 		debug_log = "FFPA_PM|DOWN_CANDIDATE|t1098|building_munition_plant|pmg_base_building_munition_plant|pm_precised_shells->pm_explosive_shells"
 	}
@@ -30052,7 +30034,6 @@ ffpa_try_building_munition_plant_production_transition = {
 			set_variable = ffpa_ap_b049_pending
 			set_variable = { name = ffpa_ap_b049_pending_months value = 0 }
 			set_variable = ffpa_pending_t0159
-			set_variable = ffpa_ap_b049_pricing_v2
 		}
 		debug_log = "FFPA_PM|UP_CANDIDATE|t0159|building_munition_plant|pmg_base_building_munition_plant|pm_explosive_shells->pm_precised_shells"
 	}
@@ -30188,7 +30169,6 @@ ffpa_try_building_munition_plant_production_transition = {
 			set_variable = ffpa_ap_b049_pending
 			set_variable = { name = ffpa_ap_b049_pending_months value = 0 }
 			set_variable = ffpa_pending_t1096
-			set_variable = ffpa_ap_b049_pricing_v2
 		}
 		debug_log = "FFPA_PM|UP_CANDIDATE|t1096|building_munition_plant|pmg_base_building_munition_plant|pm_percussion_caps->pm_explosive_shells"
 	}
@@ -30433,7 +30413,6 @@ ffpa_try_building_munition_plant_automation_transition = {
 			set_variable = ffpa_ap_b049_pending
 			set_variable = { name = ffpa_ap_b049_pending_months value = 0 }
 			set_variable = ffpa_pending_t1100
-			set_variable = ffpa_ap_b049_pricing_v2
 		}
 		debug_log = "FFPA_PM|UP_CANDIDATE|t1100|building_munition_plant|pmg_automation_building_munition_plant|pm_automation_disabled->pm_rotary_valve_engine_building_munition_plant"
 	}
@@ -49121,7 +49100,6 @@ ffpa_try_building_whaling_station_automation_transition = {
 			set_variable = ffpa_ap_b084_pending
 			set_variable = { name = ffpa_ap_b084_pending_months value = 0 }
 			set_variable = ffpa_pending_t1545
-			set_variable = ffpa_ap_b084_pricing_v2
 		}
 		debug_log = "FFPA_PM|UP_CANDIDATE|t1545|building_whaling_station|pmg_refrigeration_building_whaling_station|pm_unrefrigerated->pm_refrigerated_storage_building_whaling_station"
 	}

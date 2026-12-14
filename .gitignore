@@ -30,3 +30,5 @@ tmp/
 build/
 dist/
 *.zip
+__pycache__/
+*.pyc

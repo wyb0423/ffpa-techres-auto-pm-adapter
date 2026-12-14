@@ -4418,7 +4418,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b001_baseline
 					has_variable = ffpa_ap_b001_success_checks
 					has_variable = ffpa_ap_b001_failure_checks
-					has_variable = ffpa_ap_b001_pricing_v2
 					has_variable = ffpa_pending_t0744
 					has_variable = ffpa_trial_t0744
 					has_variable = ffpa_pending_t0745
@@ -4767,7 +4766,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b001_baseline } remove_variable = ffpa_ap_b001_baseline }
 			if = { limit = { has_variable = ffpa_ap_b001_success_checks } remove_variable = ffpa_ap_b001_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b001_failure_checks } remove_variable = ffpa_ap_b001_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b001_pricing_v2 } remove_variable = ffpa_ap_b001_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b001|building_advancedores_mine|current PM retained"
 		}
 		else_if = {
@@ -4791,7 +4789,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b002_baseline
 					has_variable = ffpa_ap_b002_success_checks
 					has_variable = ffpa_ap_b002_failure_checks
-					has_variable = ffpa_ap_b002_pricing_v2
 					has_variable = ffpa_pending_t0551
 					has_variable = ffpa_trial_t0551
 					has_variable = ffpa_pending_t0552
@@ -5092,7 +5089,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b002_baseline } remove_variable = ffpa_ap_b002_baseline }
 			if = { limit = { has_variable = ffpa_ap_b002_success_checks } remove_variable = ffpa_ap_b002_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b002_failure_checks } remove_variable = ffpa_ap_b002_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b002_pricing_v2 } remove_variable = ffpa_ap_b002_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b002|building_aircraft_industry|current PM retained"
 		}
 		else_if = {
@@ -5116,7 +5112,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b003_baseline
 					has_variable = ffpa_ap_b003_success_checks
 					has_variable = ffpa_ap_b003_failure_checks
-					has_variable = ffpa_ap_b003_pricing_v2
 					has_variable = ffpa_pending_t0676
 					has_variable = ffpa_trial_t0676
 					has_variable = ffpa_pending_t0677
@@ -5229,7 +5224,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b003_baseline } remove_variable = ffpa_ap_b003_baseline }
 			if = { limit = { has_variable = ffpa_ap_b003_success_checks } remove_variable = ffpa_ap_b003_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b003_failure_checks } remove_variable = ffpa_ap_b003_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b003_pricing_v2 } remove_variable = ffpa_ap_b003_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b003|building_airport|current PM retained"
 		}
 		else_if = {
@@ -5253,7 +5247,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b004_baseline
 					has_variable = ffpa_ap_b004_success_checks
 					has_variable = ffpa_ap_b004_failure_checks
-					has_variable = ffpa_ap_b004_pricing_v2
 					has_variable = ffpa_pending_t0475
 					has_variable = ffpa_trial_t0475
 					has_variable = ffpa_pending_t0476
@@ -5533,7 +5526,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b004_baseline } remove_variable = ffpa_ap_b004_baseline }
 			if = { limit = { has_variable = ffpa_ap_b004_success_checks } remove_variable = ffpa_ap_b004_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b004_failure_checks } remove_variable = ffpa_ap_b004_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b004_pricing_v2 } remove_variable = ffpa_ap_b004_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b004|building_alloys_plant|current PM retained"
 		}
 		else_if = {
@@ -5557,7 +5549,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b005_baseline
 					has_variable = ffpa_ap_b005_success_checks
 					has_variable = ffpa_ap_b005_failure_checks
-					has_variable = ffpa_ap_b005_pricing_v2
 					has_variable = ffpa_pending_t0144
 					has_variable = ffpa_trial_t0144
 					has_variable = ffpa_pending_t0145
@@ -5791,7 +5782,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b005_baseline } remove_variable = ffpa_ap_b005_baseline }
 			if = { limit = { has_variable = ffpa_ap_b005_success_checks } remove_variable = ffpa_ap_b005_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b005_failure_checks } remove_variable = ffpa_ap_b005_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b005_pricing_v2 } remove_variable = ffpa_ap_b005_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b005|building_arms_industry|current PM retained"
 		}
 		else_if = {
@@ -5815,7 +5805,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b006_baseline
 					has_variable = ffpa_ap_b006_success_checks
 					has_variable = ffpa_ap_b006_failure_checks
-					has_variable = ffpa_ap_b006_pricing_v2
 					has_variable = ffpa_pending_t0323
 					has_variable = ffpa_trial_t0323
 					has_variable = ffpa_pending_t0324
@@ -6043,7 +6032,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b006_baseline } remove_variable = ffpa_ap_b006_baseline }
 			if = { limit = { has_variable = ffpa_ap_b006_success_checks } remove_variable = ffpa_ap_b006_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b006_failure_checks } remove_variable = ffpa_ap_b006_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b006_pricing_v2 } remove_variable = ffpa_ap_b006_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b006|building_art_academy|current PM retained"
 		}
 		else_if = {
@@ -6067,7 +6055,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b007_baseline
 					has_variable = ffpa_ap_b007_success_checks
 					has_variable = ffpa_ap_b007_failure_checks
-					has_variable = ffpa_ap_b007_pricing_v2
 					has_variable = ffpa_pending_t0152
 					has_variable = ffpa_trial_t0152
 					has_variable = ffpa_pending_t0153
@@ -6348,7 +6335,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b007_baseline } remove_variable = ffpa_ap_b007_baseline }
 			if = { limit = { has_variable = ffpa_ap_b007_success_checks } remove_variable = ffpa_ap_b007_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b007_failure_checks } remove_variable = ffpa_ap_b007_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b007_pricing_v2 } remove_variable = ffpa_ap_b007_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b007|building_artillery_foundry|current PM retained"
 		}
 		else_if = {
@@ -6372,7 +6358,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b008_baseline
 					has_variable = ffpa_ap_b008_success_checks
 					has_variable = ffpa_ap_b008_failure_checks
-					has_variable = ffpa_ap_b008_pricing_v2
 					has_variable = ffpa_pending_t0114
 					has_variable = ffpa_trial_t0114
 					has_variable = ffpa_pending_t0115
@@ -6674,7 +6659,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b008_baseline } remove_variable = ffpa_ap_b008_baseline }
 			if = { limit = { has_variable = ffpa_ap_b008_success_checks } remove_variable = ffpa_ap_b008_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b008_failure_checks } remove_variable = ffpa_ap_b008_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b008_pricing_v2 } remove_variable = ffpa_ap_b008_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b008|building_automotive_industry|current PM retained"
 		}
 		else_if = {
@@ -6698,7 +6682,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b009_baseline
 					has_variable = ffpa_ap_b009_success_checks
 					has_variable = ffpa_ap_b009_failure_checks
-					has_variable = ffpa_ap_b009_pricing_v2
 					has_variable = ffpa_pending_t0296
 					has_variable = ffpa_trial_t0296
 					has_variable = ffpa_pending_t0297
@@ -6829,7 +6812,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b009_baseline } remove_variable = ffpa_ap_b009_baseline }
 			if = { limit = { has_variable = ffpa_ap_b009_success_checks } remove_variable = ffpa_ap_b009_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b009_failure_checks } remove_variable = ffpa_ap_b009_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b009_pricing_v2 } remove_variable = ffpa_ap_b009_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b009|building_banana_plantation|current PM retained"
 		}
 		else_if = {
@@ -6853,7 +6835,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b010_baseline
 					has_variable = ffpa_ap_b010_success_checks
 					has_variable = ffpa_ap_b010_failure_checks
-					has_variable = ffpa_ap_b010_pricing_v2
 					has_variable = ffpa_pending_t0507
 					has_variable = ffpa_trial_t0507
 					has_variable = ffpa_pending_t0508
@@ -7115,7 +7096,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b010_baseline } remove_variable = ffpa_ap_b010_baseline }
 			if = { limit = { has_variable = ffpa_ap_b010_success_checks } remove_variable = ffpa_ap_b010_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b010_failure_checks } remove_variable = ffpa_ap_b010_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b010_pricing_v2 } remove_variable = ffpa_ap_b010_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b010|building_battery_plant|current PM retained"
 		}
 		else_if = {
@@ -7139,7 +7119,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b011_baseline
 					has_variable = ffpa_ap_b011_success_checks
 					has_variable = ffpa_ap_b011_failure_checks
-					has_variable = ffpa_ap_b011_pricing_v2
 					has_variable = ffpa_pending_t0697
 					has_variable = ffpa_trial_t0697
 					has_variable = ffpa_pending_t0698
@@ -7510,7 +7489,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b011_baseline } remove_variable = ffpa_ap_b011_baseline }
 			if = { limit = { has_variable = ffpa_ap_b011_success_checks } remove_variable = ffpa_ap_b011_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b011_failure_checks } remove_variable = ffpa_ap_b011_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b011_pricing_v2 } remove_variable = ffpa_ap_b011_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b011|building_bauxite_mine|current PM retained"
 		}
 		else_if = {
@@ -7534,7 +7512,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b012_baseline
 					has_variable = ffpa_ap_b012_success_checks
 					has_variable = ffpa_ap_b012_failure_checks
-					has_variable = ffpa_ap_b012_pricing_v2
 					has_variable = ffpa_pending_t0059
 					has_variable = ffpa_trial_t0059
 					has_variable = ffpa_pending_t0060
@@ -7808,7 +7785,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b012_baseline } remove_variable = ffpa_ap_b012_baseline }
 			if = { limit = { has_variable = ffpa_ap_b012_success_checks } remove_variable = ffpa_ap_b012_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b012_failure_checks } remove_variable = ffpa_ap_b012_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b012_pricing_v2 } remove_variable = ffpa_ap_b012_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b012|building_chemical_plant|current PM retained"
 		}
 		else_if = {
@@ -7832,7 +7808,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b013_baseline
 					has_variable = ffpa_ap_b013_success_checks
 					has_variable = ffpa_ap_b013_failure_checks
-					has_variable = ffpa_ap_b013_pricing_v2
 					has_variable = ffpa_pending_t0219
 					has_variable = ffpa_trial_t0219
 					has_variable = ffpa_pending_t0220
@@ -8203,7 +8178,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b013_baseline } remove_variable = ffpa_ap_b013_baseline }
 			if = { limit = { has_variable = ffpa_ap_b013_success_checks } remove_variable = ffpa_ap_b013_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b013_failure_checks } remove_variable = ffpa_ap_b013_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b013_pricing_v2 } remove_variable = ffpa_ap_b013_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b013|building_coal_mine|current PM retained"
 		}
 		else_if = {
@@ -8227,7 +8201,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b014_baseline
 					has_variable = ffpa_ap_b014_success_checks
 					has_variable = ffpa_ap_b014_failure_checks
-					has_variable = ffpa_ap_b014_pricing_v2
 					has_variable = ffpa_pending_t0261
 					has_variable = ffpa_trial_t0261
 					has_variable = ffpa_pending_t0262
@@ -8358,7 +8331,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b014_baseline } remove_variable = ffpa_ap_b014_baseline }
 			if = { limit = { has_variable = ffpa_ap_b014_success_checks } remove_variable = ffpa_ap_b014_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b014_failure_checks } remove_variable = ffpa_ap_b014_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b014_pricing_v2 } remove_variable = ffpa_ap_b014_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b014|building_coffee_plantation|current PM retained"
 		}
 		else_if = {
@@ -8382,7 +8354,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b015_baseline
 					has_variable = ffpa_ap_b015_success_checks
 					has_variable = ffpa_ap_b015_failure_checks
-					has_variable = ffpa_ap_b015_pricing_v2
 					has_variable = ffpa_pending_t0728
 					has_variable = ffpa_trial_t0728
 					has_variable = ffpa_pending_t0729
@@ -8767,7 +8738,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b015_baseline } remove_variable = ffpa_ap_b015_baseline }
 			if = { limit = { has_variable = ffpa_ap_b015_success_checks } remove_variable = ffpa_ap_b015_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b015_failure_checks } remove_variable = ffpa_ap_b015_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b015_pricing_v2 } remove_variable = ffpa_ap_b015_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b015|building_commonores_mine|current PM retained"
 		}
 		else_if = {
@@ -8791,7 +8761,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b016_baseline
 					has_variable = ffpa_ap_b016_success_checks
 					has_variable = ffpa_ap_b016_failure_checks
-					has_variable = ffpa_ap_b016_pricing_v2
 					has_variable = ffpa_pending_t0531
 					has_variable = ffpa_trial_t0531
 					has_variable = ffpa_pending_t0532
@@ -8975,7 +8944,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b016_baseline } remove_variable = ffpa_ap_b016_baseline }
 			if = { limit = { has_variable = ffpa_ap_b016_success_checks } remove_variable = ffpa_ap_b016_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b016_failure_checks } remove_variable = ffpa_ap_b016_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b016_pricing_v2 } remove_variable = ffpa_ap_b016_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b016|building_computer_assembly_plant|current PM retained"
 		}
 		else_if = {
@@ -8999,7 +8967,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b017_baseline
 					has_variable = ffpa_ap_b017_success_checks
 					has_variable = ffpa_ap_b017_failure_checks
-					has_variable = ffpa_ap_b017_pricing_v2
 					has_variable = ffpa_pending_t0396
 					has_variable = ffpa_trial_t0396
 					has_variable = ffpa_pending_t1599
@@ -9056,7 +9023,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b017_baseline } remove_variable = ffpa_ap_b017_baseline }
 			if = { limit = { has_variable = ffpa_ap_b017_success_checks } remove_variable = ffpa_ap_b017_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b017_failure_checks } remove_variable = ffpa_ap_b017_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b017_pricing_v2 } remove_variable = ffpa_ap_b017_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b017|building_construction_sector|current PM retained"
 		}
 		else_if = {
@@ -9080,7 +9046,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b018_baseline
 					has_variable = ffpa_ap_b018_success_checks
 					has_variable = ffpa_ap_b018_failure_checks
-					has_variable = ffpa_ap_b018_pricing_v2
 					has_variable = ffpa_pending_t0581
 					has_variable = ffpa_trial_t0581
 					has_variable = ffpa_pending_t0582
@@ -9332,7 +9297,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b018_baseline } remove_variable = ffpa_ap_b018_baseline }
 			if = { limit = { has_variable = ffpa_ap_b018_success_checks } remove_variable = ffpa_ap_b018_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b018_failure_checks } remove_variable = ffpa_ap_b018_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b018_pricing_v2 } remove_variable = ffpa_ap_b018_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b018|building_consumer_electronics_industry|current PM retained"
 		}
 		else_if = {
@@ -9356,7 +9320,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b019_baseline
 					has_variable = ffpa_ap_b019_success_checks
 					has_variable = ffpa_ap_b019_failure_checks
-					has_variable = ffpa_ap_b019_pricing_v2
 					has_variable = ffpa_pending_t0712
 					has_variable = ffpa_trial_t0712
 					has_variable = ffpa_pending_t0713
@@ -9741,7 +9704,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b019_baseline } remove_variable = ffpa_ap_b019_baseline }
 			if = { limit = { has_variable = ffpa_ap_b019_success_checks } remove_variable = ffpa_ap_b019_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b019_failure_checks } remove_variable = ffpa_ap_b019_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b019_pricing_v2 } remove_variable = ffpa_ap_b019_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b019|building_copper_mine|current PM retained"
 		}
 		else_if = {
@@ -9765,7 +9727,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b020_baseline
 					has_variable = ffpa_ap_b020_success_checks
 					has_variable = ffpa_ap_b020_failure_checks
-					has_variable = ffpa_ap_b020_pricing_v2
 					has_variable = ffpa_pending_t0266
 					has_variable = ffpa_trial_t0266
 					has_variable = ffpa_pending_t0267
@@ -9896,7 +9857,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b020_baseline } remove_variable = ffpa_ap_b020_baseline }
 			if = { limit = { has_variable = ffpa_ap_b020_success_checks } remove_variable = ffpa_ap_b020_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b020_failure_checks } remove_variable = ffpa_ap_b020_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b020_pricing_v2 } remove_variable = ffpa_ap_b020_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b020|building_cotton_plantation|current PM retained"
 		}
 		else_if = {
@@ -9920,7 +9880,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b021_baseline
 					has_variable = ffpa_ap_b021_success_checks
 					has_variable = ffpa_ap_b021_failure_checks
-					has_variable = ffpa_ap_b021_pricing_v2
 					has_variable = ffpa_pending_t0432
 					has_variable = ffpa_trial_t0432
 					has_variable = ffpa_pending_t0433
@@ -10052,7 +10011,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b021_baseline } remove_variable = ffpa_ap_b021_baseline }
 			if = { limit = { has_variable = ffpa_ap_b021_success_checks } remove_variable = ffpa_ap_b021_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b021_failure_checks } remove_variable = ffpa_ap_b021_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b021_pricing_v2 } remove_variable = ffpa_ap_b021_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b021|building_datacenter_industry|current PM retained"
 		}
 		else_if = {
@@ -10076,7 +10034,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b022_baseline
 					has_variable = ffpa_ap_b022_success_checks
 					has_variable = ffpa_ap_b022_failure_checks
-					has_variable = ffpa_ap_b022_pricing_v2
 					has_variable = ffpa_pending_t0271
 					has_variable = ffpa_trial_t0271
 					has_variable = ffpa_pending_t0272
@@ -10207,7 +10164,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b022_baseline } remove_variable = ffpa_ap_b022_baseline }
 			if = { limit = { has_variable = ffpa_ap_b022_success_checks } remove_variable = ffpa_ap_b022_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b022_failure_checks } remove_variable = ffpa_ap_b022_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b022_pricing_v2 } remove_variable = ffpa_ap_b022_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b022|building_dye_plantation|current PM retained"
 		}
 		else_if = {
@@ -10231,7 +10187,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b023_baseline
 					has_variable = ffpa_ap_b023_success_checks
 					has_variable = ffpa_ap_b023_failure_checks
-					has_variable = ffpa_ap_b023_pricing_v2
 					has_variable = ffpa_pending_t0438
 					has_variable = ffpa_trial_t0438
 					has_variable = ffpa_pending_t0439
@@ -10493,7 +10448,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b023_baseline } remove_variable = ffpa_ap_b023_baseline }
 			if = { limit = { has_variable = ffpa_ap_b023_success_checks } remove_variable = ffpa_ap_b023_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b023_failure_checks } remove_variable = ffpa_ap_b023_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b023_pricing_v2 } remove_variable = ffpa_ap_b023_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b023|building_ecommerce_logistics|current PM retained"
 		}
 		else_if = {
@@ -10517,7 +10471,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b024_baseline
 					has_variable = ffpa_ap_b024_success_checks
 					has_variable = ffpa_ap_b024_failure_checks
-					has_variable = ffpa_ap_b024_pricing_v2
 					has_variable = ffpa_pending_t0128
 					has_variable = ffpa_trial_t0128
 					has_variable = ffpa_pending_t0129
@@ -10819,7 +10772,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b024_baseline } remove_variable = ffpa_ap_b024_baseline }
 			if = { limit = { has_variable = ffpa_ap_b024_success_checks } remove_variable = ffpa_ap_b024_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b024_failure_checks } remove_variable = ffpa_ap_b024_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b024_pricing_v2 } remove_variable = ffpa_ap_b024_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b024|building_electrics_industry|current PM retained"
 		}
 		else_if = {
@@ -10843,7 +10795,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b025_baseline
 					has_variable = ffpa_ap_b025_success_checks
 					has_variable = ffpa_ap_b025_failure_checks
-					has_variable = ffpa_ap_b025_pricing_v2
 					has_variable = ffpa_pending_t0491
 					has_variable = ffpa_trial_t0491
 					has_variable = ffpa_pending_t0492
@@ -11127,7 +11078,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b025_baseline } remove_variable = ffpa_ap_b025_baseline }
 			if = { limit = { has_variable = ffpa_ap_b025_success_checks } remove_variable = ffpa_ap_b025_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b025_failure_checks } remove_variable = ffpa_ap_b025_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b025_pricing_v2 } remove_variable = ffpa_ap_b025_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b025|building_electronics_industry|current PM retained"
 		}
 		else_if = {
@@ -11151,7 +11101,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b026_baseline
 					has_variable = ffpa_ap_b026_success_checks
 					has_variable = ffpa_ap_b026_failure_checks
-					has_variable = ffpa_ap_b026_pricing_v2
 					has_variable = ffpa_pending_t0611
 					has_variable = ffpa_trial_t0611
 					has_variable = ffpa_pending_t0612
@@ -11433,7 +11382,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b026_baseline } remove_variable = ffpa_ap_b026_baseline }
 			if = { limit = { has_variable = ffpa_ap_b026_success_checks } remove_variable = ffpa_ap_b026_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b026_failure_checks } remove_variable = ffpa_ap_b026_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b026_pricing_v2 } remove_variable = ffpa_ap_b026_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b026|building_elgar_opera|current PM retained"
 		}
 		else_if = {
@@ -11457,7 +11405,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b027_baseline
 					has_variable = ffpa_ap_b027_success_checks
 					has_variable = ffpa_ap_b027_failure_checks
-					has_variable = ffpa_ap_b027_pricing_v2
 					has_variable = ffpa_pending_t0070
 					has_variable = ffpa_trial_t0070
 					has_variable = ffpa_pending_t0071
@@ -11641,7 +11588,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b027_baseline } remove_variable = ffpa_ap_b027_baseline }
 			if = { limit = { has_variable = ffpa_ap_b027_success_checks } remove_variable = ffpa_ap_b027_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b027_failure_checks } remove_variable = ffpa_ap_b027_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b027_pricing_v2 } remove_variable = ffpa_ap_b027_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b027|building_explosives_factory|current PM retained"
 		}
 		else_if = {
@@ -11665,7 +11611,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b028_baseline
 					has_variable = ffpa_ap_b028_success_checks
 					has_variable = ffpa_ap_b028_failure_checks
-					has_variable = ffpa_ap_b028_pricing_v2
 					has_variable = ffpa_pending_t0364
 					has_variable = ffpa_trial_t0364
 					has_variable = ffpa_pending_t0365
@@ -11866,7 +11811,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b028_baseline } remove_variable = ffpa_ap_b028_baseline }
 			if = { limit = { has_variable = ffpa_ap_b028_success_checks } remove_variable = ffpa_ap_b028_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b028_failure_checks } remove_variable = ffpa_ap_b028_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b028_pricing_v2 } remove_variable = ffpa_ap_b028_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b028|building_fishing_wharf|current PM retained"
 		}
 		else_if = {
@@ -11890,7 +11834,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b029_baseline
 					has_variable = ffpa_ap_b029_success_checks
 					has_variable = ffpa_ap_b029_failure_checks
-					has_variable = ffpa_ap_b029_pricing_v2
 					has_variable = ffpa_pending_t0001
 					has_variable = ffpa_trial_t0001
 					has_variable = ffpa_pending_t0002
@@ -12254,7 +12197,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b029_baseline } remove_variable = ffpa_ap_b029_baseline }
 			if = { limit = { has_variable = ffpa_ap_b029_success_checks } remove_variable = ffpa_ap_b029_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b029_failure_checks } remove_variable = ffpa_ap_b029_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b029_pricing_v2 } remove_variable = ffpa_ap_b029_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b029|building_food_industry|current PM retained"
 		}
 		else_if = {
@@ -12278,7 +12220,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b030_baseline
 					has_variable = ffpa_ap_b030_success_checks
 					has_variable = ffpa_ap_b030_failure_checks
-					has_variable = ffpa_ap_b030_pricing_v2
 					has_variable = ffpa_pending_t0022
 					has_variable = ffpa_trial_t0022
 					has_variable = ffpa_pending_t0023
@@ -12562,7 +12503,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b030_baseline } remove_variable = ffpa_ap_b030_baseline }
 			if = { limit = { has_variable = ffpa_ap_b030_success_checks } remove_variable = ffpa_ap_b030_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b030_failure_checks } remove_variable = ffpa_ap_b030_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b030_pricing_v2 } remove_variable = ffpa_ap_b030_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b030|building_furniture_manufactory|current PM retained"
 		}
 		else_if = {
@@ -12586,7 +12526,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b031_baseline
 					has_variable = ffpa_ap_b031_success_checks
 					has_variable = ffpa_ap_b031_failure_checks
-					has_variable = ffpa_ap_b031_pricing_v2
 					has_variable = ffpa_pending_t0470
 					has_variable = ffpa_trial_t0470
 					has_variable = ffpa_pending_t0471
@@ -12704,7 +12643,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b031_baseline } remove_variable = ffpa_ap_b031_baseline }
 			if = { limit = { has_variable = ffpa_ap_b031_success_checks } remove_variable = ffpa_ap_b031_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b031_failure_checks } remove_variable = ffpa_ap_b031_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b031_pricing_v2 } remove_variable = ffpa_ap_b031_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b031|building_geothermal_power_plant|current PM retained"
 		}
 		else_if = {
@@ -12728,7 +12666,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b032_baseline
 					has_variable = ffpa_ap_b032_success_checks
 					has_variable = ffpa_ap_b032_failure_checks
-					has_variable = ffpa_ap_b032_pricing_v2
 					has_variable = ffpa_pending_t0031
 					has_variable = ffpa_trial_t0031
 					has_variable = ffpa_pending_t0032
@@ -13020,7 +12957,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b032_baseline } remove_variable = ffpa_ap_b032_baseline }
 			if = { limit = { has_variable = ffpa_ap_b032_success_checks } remove_variable = ffpa_ap_b032_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b032_failure_checks } remove_variable = ffpa_ap_b032_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b032_pricing_v2 } remove_variable = ffpa_ap_b032_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b032|building_glassworks|current PM retained"
 		}
 		else_if = {
@@ -13044,7 +12980,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b033_baseline
 					has_variable = ffpa_ap_b033_success_checks
 					has_variable = ffpa_ap_b033_failure_checks
-					has_variable = ffpa_ap_b033_pricing_v2
 					has_variable = ffpa_pending_t0260
 					has_variable = ffpa_trial_t0260
 					has_variable = ffpa_pending_t1355
@@ -13116,7 +13051,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b033_baseline } remove_variable = ffpa_ap_b033_baseline }
 			if = { limit = { has_variable = ffpa_ap_b033_success_checks } remove_variable = ffpa_ap_b033_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b033_failure_checks } remove_variable = ffpa_ap_b033_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b033_pricing_v2 } remove_variable = ffpa_ap_b033_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b033|building_gold_mine|current PM retained"
 		}
 		else_if = {
@@ -13140,7 +13074,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b034_baseline
 					has_variable = ffpa_ap_b034_success_checks
 					has_variable = ffpa_ap_b034_failure_checks
-					has_variable = ffpa_ap_b034_pricing_v2
 					has_variable = ffpa_pending_t0349
 					has_variable = ffpa_trial_t0349
 					has_variable = ffpa_pending_t0350
@@ -13253,7 +13186,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b034_baseline } remove_variable = ffpa_ap_b034_baseline }
 			if = { limit = { has_variable = ffpa_ap_b034_success_checks } remove_variable = ffpa_ap_b034_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b034_failure_checks } remove_variable = ffpa_ap_b034_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b034_pricing_v2 } remove_variable = ffpa_ap_b034_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b034|building_government_administration|current PM retained"
 		}
 		else_if = {
@@ -13277,7 +13209,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b035_baseline
 					has_variable = ffpa_ap_b035_success_checks
 					has_variable = ffpa_ap_b035_failure_checks
-					has_variable = ffpa_ap_b035_pricing_v2
 					has_variable = ffpa_pending_t0453
 					has_variable = ffpa_trial_t0453
 					has_variable = ffpa_pending_t0454
@@ -13531,7 +13462,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b035_baseline } remove_variable = ffpa_ap_b035_baseline }
 			if = { limit = { has_variable = ffpa_ap_b035_success_checks } remove_variable = ffpa_ap_b035_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b035_failure_checks } remove_variable = ffpa_ap_b035_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b035_pricing_v2 } remove_variable = ffpa_ap_b035_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b035|building_hydroelectric_power_plant|current PM retained"
 		}
 		else_if = {
@@ -13555,7 +13485,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b036_baseline
 					has_variable = ffpa_ap_b036_success_checks
 					has_variable = ffpa_ap_b036_failure_checks
-					has_variable = ffpa_ap_b036_pricing_v2
 					has_variable = ffpa_pending_t0776
 					has_variable = ffpa_trial_t0776
 					has_variable = ffpa_pending_t0777
@@ -13806,7 +13735,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b036_baseline } remove_variable = ffpa_ap_b036_baseline }
 			if = { limit = { has_variable = ffpa_ap_b036_success_checks } remove_variable = ffpa_ap_b036_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b036_failure_checks } remove_variable = ffpa_ap_b036_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b036_pricing_v2 } remove_variable = ffpa_ap_b036_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b036|building_hydroponic|current PM retained"
 		}
 		else_if = {
@@ -13830,7 +13758,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b037_baseline
 					has_variable = ffpa_ap_b037_success_checks
 					has_variable = ffpa_ap_b037_failure_checks
-					has_variable = ffpa_ap_b037_pricing_v2
 					has_variable = ffpa_pending_t0637
 					has_variable = ffpa_trial_t0637
 					has_variable = ffpa_pending_t0638
@@ -14004,7 +13931,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b037_baseline } remove_variable = ffpa_ap_b037_baseline }
 			if = { limit = { has_variable = ffpa_ap_b037_success_checks } remove_variable = ffpa_ap_b037_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b037_failure_checks } remove_variable = ffpa_ap_b037_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b037_pricing_v2 } remove_variable = ffpa_ap_b037_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b037|building_instrument_workshops|current PM retained"
 		}
 		else_if = {
@@ -14028,7 +13954,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b038_baseline
 					has_variable = ffpa_ap_b038_success_checks
 					has_variable = ffpa_ap_b038_failure_checks
-					has_variable = ffpa_ap_b038_pricing_v2
 					has_variable = ffpa_pending_t0415
 					has_variable = ffpa_trial_t0415
 					has_variable = ffpa_pending_t0416
@@ -14152,7 +14077,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b038_baseline } remove_variable = ffpa_ap_b038_baseline }
 			if = { limit = { has_variable = ffpa_ap_b038_success_checks } remove_variable = ffpa_ap_b038_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b038_failure_checks } remove_variable = ffpa_ap_b038_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b038_pricing_v2 } remove_variable = ffpa_ap_b038_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b038|building_interactive_media_industry|current PM retained"
 		}
 		else_if = {
@@ -14176,7 +14100,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b039_baseline
 					has_variable = ffpa_ap_b039_success_checks
 					has_variable = ffpa_ap_b039_failure_checks
-					has_variable = ffpa_ap_b039_pricing_v2
 					has_variable = ffpa_pending_t0229
 					has_variable = ffpa_trial_t0229
 					has_variable = ffpa_pending_t0230
@@ -14561,7 +14484,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b039_baseline } remove_variable = ffpa_ap_b039_baseline }
 			if = { limit = { has_variable = ffpa_ap_b039_success_checks } remove_variable = ffpa_ap_b039_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b039_failure_checks } remove_variable = ffpa_ap_b039_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b039_pricing_v2 } remove_variable = ffpa_ap_b039_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b039|building_iron_mine|current PM retained"
 		}
 		else_if = {
@@ -14585,7 +14507,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b040_baseline
 					has_variable = ffpa_ap_b040_success_checks
 					has_variable = ffpa_ap_b040_failure_checks
-					has_variable = ffpa_ap_b040_pricing_v2
 					has_variable = ffpa_pending_t0240
 					has_variable = ffpa_trial_t0240
 					has_variable = ffpa_pending_t0241
@@ -14956,7 +14877,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b040_baseline } remove_variable = ffpa_ap_b040_baseline }
 			if = { limit = { has_variable = ffpa_ap_b040_success_checks } remove_variable = ffpa_ap_b040_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b040_failure_checks } remove_variable = ffpa_ap_b040_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b040_pricing_v2 } remove_variable = ffpa_ap_b040_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b040|building_lead_mine|current PM retained"
 		}
 		else_if = {
@@ -14980,7 +14900,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b041_baseline
 					has_variable = ffpa_ap_b041_success_checks
 					has_variable = ffpa_ap_b041_failure_checks
-					has_variable = ffpa_ap_b041_pricing_v2
 					has_variable = ffpa_pending_t0207
 					has_variable = ffpa_trial_t0207
 					has_variable = ffpa_pending_t0208
@@ -15357,7 +15276,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b041_baseline } remove_variable = ffpa_ap_b041_baseline }
 			if = { limit = { has_variable = ffpa_ap_b041_success_checks } remove_variable = ffpa_ap_b041_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b041_failure_checks } remove_variable = ffpa_ap_b041_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b041_pricing_v2 } remove_variable = ffpa_ap_b041_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b041|building_livestock_ranch|current PM retained"
 		}
 		else_if = {
@@ -15381,7 +15299,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b042_baseline
 					has_variable = ffpa_ap_b042_success_checks
 					has_variable = ffpa_ap_b042_failure_checks
-					has_variable = ffpa_ap_b042_pricing_v2
 					has_variable = ffpa_pending_t0354
 					has_variable = ffpa_trial_t0354
 					has_variable = ffpa_pending_t0355
@@ -15566,7 +15483,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b042_baseline } remove_variable = ffpa_ap_b042_baseline }
 			if = { limit = { has_variable = ffpa_ap_b042_success_checks } remove_variable = ffpa_ap_b042_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b042_failure_checks } remove_variable = ffpa_ap_b042_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b042_pricing_v2 } remove_variable = ffpa_ap_b042_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b042|building_logging_camp|current PM retained"
 		}
 		else_if = {
@@ -15590,7 +15506,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b043_baseline
 					has_variable = ffpa_ap_b043_success_checks
 					has_variable = ffpa_ap_b043_failure_checks
-					has_variable = ffpa_ap_b043_pricing_v2
 					has_variable = ffpa_pending_t0193
 					has_variable = ffpa_trial_t0193
 					has_variable = ffpa_pending_t0194
@@ -15864,7 +15779,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b043_baseline } remove_variable = ffpa_ap_b043_baseline }
 			if = { limit = { has_variable = ffpa_ap_b043_success_checks } remove_variable = ffpa_ap_b043_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b043_failure_checks } remove_variable = ffpa_ap_b043_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b043_pricing_v2 } remove_variable = ffpa_ap_b043_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b043|building_maize_farm|current PM retained"
 		}
 		else_if = {
@@ -15888,7 +15802,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b044_baseline
 					has_variable = ffpa_ap_b044_success_checks
 					has_variable = ffpa_ap_b044_failure_checks
-					has_variable = ffpa_ap_b044_pricing_v2
 					has_variable = ffpa_pending_t0626
 					has_variable = ffpa_trial_t0626
 					has_variable = ffpa_pending_t0627
@@ -16098,7 +16011,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b044_baseline } remove_variable = ffpa_ap_b044_baseline }
 			if = { limit = { has_variable = ffpa_ap_b044_success_checks } remove_variable = ffpa_ap_b044_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b044_failure_checks } remove_variable = ffpa_ap_b044_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b044_pricing_v2 } remove_variable = ffpa_ap_b044_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b044|building_manzoni_publishing_industry|current PM retained"
 		}
 		else_if = {
@@ -16122,7 +16034,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b045_baseline
 					has_variable = ffpa_ap_b045_success_checks
 					has_variable = ffpa_ap_b045_failure_checks
-					has_variable = ffpa_ap_b045_pricing_v2
 					has_variable = ffpa_pending_t0646
 					has_variable = ffpa_trial_t0646
 					has_variable = ffpa_pending_t0647
@@ -16398,7 +16309,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b045_baseline } remove_variable = ffpa_ap_b045_baseline }
 			if = { limit = { has_variable = ffpa_ap_b045_success_checks } remove_variable = ffpa_ap_b045_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b045_failure_checks } remove_variable = ffpa_ap_b045_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b045_pricing_v2 } remove_variable = ffpa_ap_b045_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b045|building_mendelejew_hydrogenation_plants|current PM retained"
 		}
 		else_if = {
@@ -16422,7 +16332,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b046_baseline
 					has_variable = ffpa_ap_b046_success_checks
 					has_variable = ffpa_ap_b046_failure_checks
-					has_variable = ffpa_ap_b046_pricing_v2
 					has_variable = ffpa_pending_t0661
 					has_variable = ffpa_trial_t0661
 					has_variable = ffpa_pending_t0662
@@ -16698,7 +16607,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b046_baseline } remove_variable = ffpa_ap_b046_baseline }
 			if = { limit = { has_variable = ffpa_ap_b046_success_checks } remove_variable = ffpa_ap_b046_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b046_failure_checks } remove_variable = ffpa_ap_b046_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b046_pricing_v2 } remove_variable = ffpa_ap_b046_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b046|building_mendelejew_synthetic_rubber_factory|current PM retained"
 		}
 		else_if = {
@@ -16722,7 +16630,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b047_baseline
 					has_variable = ffpa_ap_b047_success_checks
 					has_variable = ffpa_ap_b047_failure_checks
-					has_variable = ffpa_ap_b047_pricing_v2
 					has_variable = ffpa_pending_t0200
 					has_variable = ffpa_trial_t0200
 					has_variable = ffpa_pending_t0201
@@ -16996,7 +16903,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b047_baseline } remove_variable = ffpa_ap_b047_baseline }
 			if = { limit = { has_variable = ffpa_ap_b047_success_checks } remove_variable = ffpa_ap_b047_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b047_failure_checks } remove_variable = ffpa_ap_b047_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b047_pricing_v2 } remove_variable = ffpa_ap_b047_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b047|building_millet_farm|current PM retained"
 		}
 		else_if = {
@@ -17020,7 +16926,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b048_baseline
 					has_variable = ffpa_ap_b048_success_checks
 					has_variable = ffpa_ap_b048_failure_checks
-					has_variable = ffpa_ap_b048_pricing_v2
 					has_variable = ffpa_pending_t0098
 					has_variable = ffpa_trial_t0098
 					has_variable = ffpa_pending_t0099
@@ -17278,7 +17183,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b048_baseline } remove_variable = ffpa_ap_b048_baseline }
 			if = { limit = { has_variable = ffpa_ap_b048_success_checks } remove_variable = ffpa_ap_b048_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b048_failure_checks } remove_variable = ffpa_ap_b048_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b048_pricing_v2 } remove_variable = ffpa_ap_b048_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b048|building_motor_industry|current PM retained"
 		}
 		else_if = {
@@ -17302,7 +17206,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b049_baseline
 					has_variable = ffpa_ap_b049_success_checks
 					has_variable = ffpa_ap_b049_failure_checks
-					has_variable = ffpa_ap_b049_pricing_v2
 					has_variable = ffpa_pending_t0159
 					has_variable = ffpa_trial_t0159
 					has_variable = ffpa_pending_t0160
@@ -17536,7 +17439,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b049_baseline } remove_variable = ffpa_ap_b049_baseline }
 			if = { limit = { has_variable = ffpa_ap_b049_success_checks } remove_variable = ffpa_ap_b049_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b049_failure_checks } remove_variable = ffpa_ap_b049_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b049_pricing_v2 } remove_variable = ffpa_ap_b049_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b049|building_munition_plant|current PM retained"
 		}
 		else_if = {
@@ -17560,7 +17462,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b050_baseline
 					has_variable = ffpa_ap_b050_success_checks
 					has_variable = ffpa_ap_b050_failure_checks
-					has_variable = ffpa_ap_b050_pricing_v2
 					has_variable = ffpa_pending_t0758
 					has_variable = ffpa_trial_t0758
 					has_variable = ffpa_pending_t0759
@@ -17781,7 +17682,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b050_baseline } remove_variable = ffpa_ap_b050_baseline }
 			if = { limit = { has_variable = ffpa_ap_b050_success_checks } remove_variable = ffpa_ap_b050_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b050_failure_checks } remove_variable = ffpa_ap_b050_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b050_pricing_v2 } remove_variable = ffpa_ap_b050_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b050|building_natural_gas_rig|current PM retained"
 		}
 		else_if = {
@@ -17805,7 +17705,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b051_baseline
 					has_variable = ffpa_ap_b051_success_checks
 					has_variable = ffpa_ap_b051_failure_checks
-					has_variable = ffpa_ap_b051_pricing_v2
 					has_variable = ffpa_pending_t0397
 					has_variable = ffpa_trial_t0397
 					has_variable = ffpa_pending_t0398
@@ -17994,7 +17893,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b051_baseline } remove_variable = ffpa_ap_b051_baseline }
 			if = { limit = { has_variable = ffpa_ap_b051_success_checks } remove_variable = ffpa_ap_b051_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b051_failure_checks } remove_variable = ffpa_ap_b051_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b051_pricing_v2 } remove_variable = ffpa_ap_b051_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b051|building_office|current PM retained"
 		}
 		else_if = {
@@ -18018,7 +17916,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b052_baseline
 					has_variable = ffpa_ap_b052_success_checks
 					has_variable = ffpa_ap_b052_failure_checks
-					has_variable = ffpa_ap_b052_pricing_v2
 					has_variable = ffpa_pending_t0374
 					has_variable = ffpa_trial_t0374
 					has_variable = ffpa_pending_t0375
@@ -18265,7 +18162,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b052_baseline } remove_variable = ffpa_ap_b052_baseline }
 			if = { limit = { has_variable = ffpa_ap_b052_success_checks } remove_variable = ffpa_ap_b052_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b052_failure_checks } remove_variable = ffpa_ap_b052_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b052_pricing_v2 } remove_variable = ffpa_ap_b052_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b052|building_oil_rig|current PM retained"
 		}
 		else_if = {
@@ -18289,7 +18185,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b053_baseline
 					has_variable = ffpa_ap_b053_success_checks
 					has_variable = ffpa_ap_b053_failure_checks
-					has_variable = ffpa_ap_b053_pricing_v2
 					has_variable = ffpa_pending_t0276
 					has_variable = ffpa_trial_t0276
 					has_variable = ffpa_pending_t0277
@@ -18420,7 +18315,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b053_baseline } remove_variable = ffpa_ap_b053_baseline }
 			if = { limit = { has_variable = ffpa_ap_b053_success_checks } remove_variable = ffpa_ap_b053_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b053_failure_checks } remove_variable = ffpa_ap_b053_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b053_pricing_v2 } remove_variable = ffpa_ap_b053_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b053|building_opium_plantation|current PM retained"
 		}
 		else_if = {
@@ -18444,7 +18338,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b054_baseline
 					has_variable = ffpa_ap_b054_success_checks
 					has_variable = ffpa_ap_b054_failure_checks
-					has_variable = ffpa_ap_b054_pricing_v2
 					has_variable = ffpa_pending_t0050
 					has_variable = ffpa_trial_t0050
 					has_variable = ffpa_pending_t0051
@@ -18674,7 +18567,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b054_baseline } remove_variable = ffpa_ap_b054_baseline }
 			if = { limit = { has_variable = ffpa_ap_b054_success_checks } remove_variable = ffpa_ap_b054_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b054_failure_checks } remove_variable = ffpa_ap_b054_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b054_pricing_v2 } remove_variable = ffpa_ap_b054_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b054|building_paper_mill|current PM retained"
 		}
 		else_if = {
@@ -18698,7 +18590,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b055_baseline
 					has_variable = ffpa_ap_b055_success_checks
 					has_variable = ffpa_ap_b055_failure_checks
-					has_variable = ffpa_ap_b055_pricing_v2
 					has_variable = ffpa_pending_t0567
 					has_variable = ffpa_trial_t0567
 					has_variable = ffpa_pending_t0568
@@ -18963,7 +18854,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b055_baseline } remove_variable = ffpa_ap_b055_baseline }
 			if = { limit = { has_variable = ffpa_ap_b055_success_checks } remove_variable = ffpa_ap_b055_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b055_failure_checks } remove_variable = ffpa_ap_b055_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b055_pricing_v2 } remove_variable = ffpa_ap_b055_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b055|building_pharmaceuticals_industry|current PM retained"
 		}
 		else_if = {
@@ -18987,7 +18877,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b056_baseline
 					has_variable = ffpa_ap_b056_success_checks
 					has_variable = ffpa_ap_b056_failure_checks
-					has_variable = ffpa_ap_b056_pricing_v2
 					has_variable = ffpa_pending_t0380
 					has_variable = ffpa_trial_t0380
 					has_variable = ffpa_pending_t0381
@@ -19060,7 +18949,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b056_baseline } remove_variable = ffpa_ap_b056_baseline }
 			if = { limit = { has_variable = ffpa_ap_b056_success_checks } remove_variable = ffpa_ap_b056_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b056_failure_checks } remove_variable = ffpa_ap_b056_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b056_pricing_v2 } remove_variable = ffpa_ap_b056_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b056|building_port|current PM retained"
 		}
 		else_if = {
@@ -19084,7 +18972,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b057_baseline
 					has_variable = ffpa_ap_b057_success_checks
 					has_variable = ffpa_ap_b057_failure_checks
-					has_variable = ffpa_ap_b057_pricing_v2
 					has_variable = ffpa_pending_t0331
 					has_variable = ffpa_trial_t0331
 					has_variable = ffpa_pending_t0332
@@ -19468,7 +19355,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b057_baseline } remove_variable = ffpa_ap_b057_baseline }
 			if = { limit = { has_variable = ffpa_ap_b057_success_checks } remove_variable = ffpa_ap_b057_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b057_failure_checks } remove_variable = ffpa_ap_b057_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b057_pricing_v2 } remove_variable = ffpa_ap_b057_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b057|building_power_plant|current PM retained"
 		}
 		else_if = {
@@ -19492,7 +19378,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b058_baseline
 					has_variable = ffpa_ap_b058_success_checks
 					has_variable = ffpa_ap_b058_failure_checks
-					has_variable = ffpa_ap_b058_pricing_v2
 					has_variable = ffpa_pending_t0522
 					has_variable = ffpa_trial_t0522
 					has_variable = ffpa_pending_t0523
@@ -19658,7 +19543,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b058_baseline } remove_variable = ffpa_ap_b058_baseline }
 			if = { limit = { has_variable = ffpa_ap_b058_success_checks } remove_variable = ffpa_ap_b058_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b058_failure_checks } remove_variable = ffpa_ap_b058_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b058_pricing_v2 } remove_variable = ffpa_ap_b058_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b058|building_processors_foundry|current PM retained"
 		}
 		else_if = {
@@ -19682,7 +19566,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b059_baseline
 					has_variable = ffpa_ap_b059_success_checks
 					has_variable = ffpa_ap_b059_failure_checks
-					has_variable = ffpa_ap_b059_pricing_v2
 					has_variable = ffpa_pending_t0383
 					has_variable = ffpa_trial_t0383
 					has_variable = ffpa_pending_t0384
@@ -20077,7 +19960,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b059_baseline } remove_variable = ffpa_ap_b059_baseline }
 			if = { limit = { has_variable = ffpa_ap_b059_success_checks } remove_variable = ffpa_ap_b059_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b059_failure_checks } remove_variable = ffpa_ap_b059_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b059_pricing_v2 } remove_variable = ffpa_ap_b059_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b059|building_railway|current PM retained"
 		}
 		else_if = {
@@ -20101,7 +19983,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b060_baseline
 					has_variable = ffpa_ap_b060_success_checks
 					has_variable = ffpa_ap_b060_failure_checks
-					has_variable = ffpa_ap_b060_pricing_v2
 					has_variable = ffpa_pending_t0766
 					has_variable = ffpa_trial_t0766
 					has_variable = ffpa_pending_t0767
@@ -20368,7 +20249,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b060_baseline } remove_variable = ffpa_ap_b060_baseline }
 			if = { limit = { has_variable = ffpa_ap_b060_success_checks } remove_variable = ffpa_ap_b060_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b060_failure_checks } remove_variable = ffpa_ap_b060_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b060_pricing_v2 } remove_variable = ffpa_ap_b060_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b060|building_rare_earths_mine|current PM retained"
 		}
 		else_if = {
@@ -20392,7 +20272,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b061_baseline
 					has_variable = ffpa_ap_b061_success_checks
 					has_variable = ffpa_ap_b061_failure_checks
-					has_variable = ffpa_ap_b061_pricing_v2
 					has_variable = ffpa_pending_t0466
 					has_variable = ffpa_trial_t0466
 					has_variable = ffpa_pending_t0467
@@ -20488,7 +20367,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b061_baseline } remove_variable = ffpa_ap_b061_baseline }
 			if = { limit = { has_variable = ffpa_ap_b061_success_checks } remove_variable = ffpa_ap_b061_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b061_failure_checks } remove_variable = ffpa_ap_b061_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b061_pricing_v2 } remove_variable = ffpa_ap_b061_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b061|building_renewable_energy_power_plant|current PM retained"
 		}
 		else_if = {
@@ -20512,7 +20390,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b062_baseline
 					has_variable = ffpa_ap_b062_success_checks
 					has_variable = ffpa_ap_b062_failure_checks
-					has_variable = ffpa_ap_b062_pricing_v2
 					has_variable = ffpa_pending_t0787
 					has_variable = ffpa_trial_t0787
 					has_variable = ffpa_pending_t0788
@@ -20577,7 +20454,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b062_baseline } remove_variable = ffpa_ap_b062_baseline }
 			if = { limit = { has_variable = ffpa_ap_b062_success_checks } remove_variable = ffpa_ap_b062_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b062_failure_checks } remove_variable = ffpa_ap_b062_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b062_pricing_v2 } remove_variable = ffpa_ap_b062_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b062|building_research_center|current PM retained"
 		}
 		else_if = {
@@ -20601,7 +20477,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b063_baseline
 					has_variable = ffpa_ap_b063_success_checks
 					has_variable = ffpa_ap_b063_failure_checks
-					has_variable = ffpa_ap_b063_pricing_v2
 					has_variable = ffpa_pending_t0185
 					has_variable = ffpa_trial_t0185
 					has_variable = ffpa_pending_t0186
@@ -20879,7 +20754,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b063_baseline } remove_variable = ffpa_ap_b063_baseline }
 			if = { limit = { has_variable = ffpa_ap_b063_success_checks } remove_variable = ffpa_ap_b063_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b063_failure_checks } remove_variable = ffpa_ap_b063_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b063_pricing_v2 } remove_variable = ffpa_ap_b063_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b063|building_rice_farm|current PM retained"
 		}
 		else_if = {
@@ -20903,7 +20777,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b064_baseline
 					has_variable = ffpa_ap_b064_success_checks
 					has_variable = ffpa_ap_b064_failure_checks
-					has_variable = ffpa_ap_b064_pricing_v2
 					has_variable = ffpa_pending_t0541
 					has_variable = ffpa_trial_t0541
 					has_variable = ffpa_pending_t0542
@@ -21083,7 +20956,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b064_baseline } remove_variable = ffpa_ap_b064_baseline }
 			if = { limit = { has_variable = ffpa_ap_b064_success_checks } remove_variable = ffpa_ap_b064_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b064_failure_checks } remove_variable = ffpa_ap_b064_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b064_pricing_v2 } remove_variable = ffpa_ap_b064_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b064|building_robotics_industry|current PM retained"
 		}
 		else_if = {
@@ -21107,7 +20979,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b065_baseline
 					has_variable = ffpa_ap_b065_success_checks
 					has_variable = ffpa_ap_b065_failure_checks
-					has_variable = ffpa_ap_b065_pricing_v2
 					has_variable = ffpa_pending_t0359
 					has_variable = ffpa_trial_t0359
 					has_variable = ffpa_pending_t0360
@@ -21238,7 +21109,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b065_baseline } remove_variable = ffpa_ap_b065_baseline }
 			if = { limit = { has_variable = ffpa_ap_b065_success_checks } remove_variable = ffpa_ap_b065_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b065_failure_checks } remove_variable = ffpa_ap_b065_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b065_pricing_v2 } remove_variable = ffpa_ap_b065_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b065|building_rubber_plantation|current PM retained"
 		}
 		else_if = {
@@ -21262,7 +21132,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b066_baseline
 					has_variable = ffpa_ap_b066_success_checks
 					has_variable = ffpa_ap_b066_failure_checks
-					has_variable = ffpa_ap_b066_pricing_v2
 					has_variable = ffpa_pending_t0169
 					has_variable = ffpa_trial_t0169
 					has_variable = ffpa_pending_t0170
@@ -21563,7 +21432,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b066_baseline } remove_variable = ffpa_ap_b066_baseline }
 			if = { limit = { has_variable = ffpa_ap_b066_success_checks } remove_variable = ffpa_ap_b066_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b066_failure_checks } remove_variable = ffpa_ap_b066_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b066_pricing_v2 } remove_variable = ffpa_ap_b066_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b066|building_rye_farm|current PM retained"
 		}
 		else_if = {
@@ -21587,7 +21455,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b067_baseline
 					has_variable = ffpa_ap_b067_success_checks
 					has_variable = ffpa_ap_b067_failure_checks
-					has_variable = ffpa_ap_b067_pricing_v2
 					has_variable = ffpa_pending_t0108
 					has_variable = ffpa_trial_t0108
 					has_variable = ffpa_pending_t0109
@@ -21761,7 +21628,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b067_baseline } remove_variable = ffpa_ap_b067_baseline }
 			if = { limit = { has_variable = ffpa_ap_b067_success_checks } remove_variable = ffpa_ap_b067_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b067_failure_checks } remove_variable = ffpa_ap_b067_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b067_pricing_v2 } remove_variable = ffpa_ap_b067_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b067|building_shipyard|current PM retained"
 		}
 		else_if = {
@@ -21785,7 +21651,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b068_baseline
 					has_variable = ffpa_ap_b068_success_checks
 					has_variable = ffpa_ap_b068_failure_checks
-					has_variable = ffpa_ap_b068_pricing_v2
 					has_variable = ffpa_pending_t0301
 					has_variable = ffpa_trial_t0301
 					has_variable = ffpa_pending_t0302
@@ -21916,7 +21781,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b068_baseline } remove_variable = ffpa_ap_b068_baseline }
 			if = { limit = { has_variable = ffpa_ap_b068_success_checks } remove_variable = ffpa_ap_b068_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b068_failure_checks } remove_variable = ffpa_ap_b068_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b068_pricing_v2 } remove_variable = ffpa_ap_b068_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b068|building_silk_plantation|current PM retained"
 		}
 		else_if = {
@@ -21940,7 +21804,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b069_baseline
 					has_variable = ffpa_ap_b069_success_checks
 					has_variable = ffpa_ap_b069_failure_checks
-					has_variable = ffpa_ap_b069_pricing_v2
 					has_variable = ffpa_pending_t0405
 					has_variable = ffpa_trial_t0405
 					has_variable = ffpa_pending_t0406
@@ -22136,7 +21999,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b069_baseline } remove_variable = ffpa_ap_b069_baseline }
 			if = { limit = { has_variable = ffpa_ap_b069_success_checks } remove_variable = ffpa_ap_b069_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b069_failure_checks } remove_variable = ffpa_ap_b069_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b069_pricing_v2 } remove_variable = ffpa_ap_b069_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b069|building_software_industry|current PM retained"
 		}
 		else_if = {
@@ -22160,7 +22022,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b086_baseline
 					has_variable = ffpa_ap_b086_success_checks
 					has_variable = ffpa_ap_b086_failure_checks
-					has_variable = ffpa_ap_b086_pricing_v2
 					has_variable = ffpa_pending_t2178
 					has_variable = ffpa_trial_t2178
 					has_variable = ffpa_pending_t2179
@@ -22277,7 +22138,6 @@ ffpa_reconcile_auto_pm_state = {
 		if = { limit = { has_variable = ffpa_ap_b086_baseline } remove_variable = ffpa_ap_b086_baseline }
 		if = { limit = { has_variable = ffpa_ap_b086_success_checks } remove_variable = ffpa_ap_b086_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b086_failure_checks } remove_variable = ffpa_ap_b086_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b086_pricing_v2 } remove_variable = ffpa_ap_b086_pricing_v2 }
 		debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b086|building_space_assets_industry|current PM retained"
 	}
 	if = {
@@ -22292,7 +22152,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b070_baseline
 					has_variable = ffpa_ap_b070_success_checks
 					has_variable = ffpa_ap_b070_failure_checks
-					has_variable = ffpa_ap_b070_pricing_v2
 					has_variable = ffpa_pending_t0087
 					has_variable = ffpa_trial_t0087
 					has_variable = ffpa_pending_t0088
@@ -22589,7 +22448,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b070_baseline } remove_variable = ffpa_ap_b070_baseline }
 			if = { limit = { has_variable = ffpa_ap_b070_success_checks } remove_variable = ffpa_ap_b070_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b070_failure_checks } remove_variable = ffpa_ap_b070_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b070_pricing_v2 } remove_variable = ffpa_ap_b070_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b070|building_steel_mill|current PM retained"
 		}
 		else_if = {
@@ -22613,7 +22471,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b071_baseline
 					has_variable = ffpa_ap_b071_success_checks
 					has_variable = ffpa_ap_b071_failure_checks
-					has_variable = ffpa_ap_b071_pricing_v2
 					has_variable = ffpa_pending_t0291
 					has_variable = ffpa_trial_t0291
 					has_variable = ffpa_pending_t0292
@@ -22744,7 +22601,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b071_baseline } remove_variable = ffpa_ap_b071_baseline }
 			if = { limit = { has_variable = ffpa_ap_b071_success_checks } remove_variable = ffpa_ap_b071_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b071_failure_checks } remove_variable = ffpa_ap_b071_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b071_pricing_v2 } remove_variable = ffpa_ap_b071_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b071|building_sugar_plantation|current PM retained"
 		}
 		else_if = {
@@ -22768,7 +22624,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b072_baseline
 					has_variable = ffpa_ap_b072_success_checks
 					has_variable = ffpa_ap_b072_failure_checks
-					has_variable = ffpa_ap_b072_pricing_v2
 					has_variable = ffpa_pending_t0250
 					has_variable = ffpa_trial_t0250
 					has_variable = ffpa_pending_t0251
@@ -23139,7 +22994,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b072_baseline } remove_variable = ffpa_ap_b072_baseline }
 			if = { limit = { has_variable = ffpa_ap_b072_success_checks } remove_variable = ffpa_ap_b072_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b072_failure_checks } remove_variable = ffpa_ap_b072_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b072_pricing_v2 } remove_variable = ffpa_ap_b072_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b072|building_sulfur_mine|current PM retained"
 		}
 		else_if = {
@@ -23163,7 +23017,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b073_baseline
 					has_variable = ffpa_ap_b073_success_checks
 					has_variable = ffpa_ap_b073_failure_checks
-					has_variable = ffpa_ap_b073_pricing_v2
 					has_variable = ffpa_pending_t0077
 					has_variable = ffpa_trial_t0077
 					has_variable = ffpa_pending_t0078
@@ -23347,7 +23200,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b073_baseline } remove_variable = ffpa_ap_b073_baseline }
 			if = { limit = { has_variable = ffpa_ap_b073_success_checks } remove_variable = ffpa_ap_b073_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b073_failure_checks } remove_variable = ffpa_ap_b073_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b073_pricing_v2 } remove_variable = ffpa_ap_b073_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b073|building_synthetics_plant|current PM retained"
 		}
 		else_if = {
@@ -23371,7 +23223,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b074_baseline
 					has_variable = ffpa_ap_b074_success_checks
 					has_variable = ffpa_ap_b074_failure_checks
-					has_variable = ffpa_ap_b074_pricing_v2
 					has_variable = ffpa_pending_t0281
 					has_variable = ffpa_trial_t0281
 					has_variable = ffpa_pending_t0282
@@ -23502,7 +23353,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b074_baseline } remove_variable = ffpa_ap_b074_baseline }
 			if = { limit = { has_variable = ffpa_ap_b074_success_checks } remove_variable = ffpa_ap_b074_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b074_failure_checks } remove_variable = ffpa_ap_b074_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b074_pricing_v2 } remove_variable = ffpa_ap_b074_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b074|building_tea_plantation|current PM retained"
 		}
 		else_if = {
@@ -23526,7 +23376,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b075_baseline
 					has_variable = ffpa_ap_b075_success_checks
 					has_variable = ffpa_ap_b075_failure_checks
-					has_variable = ffpa_ap_b075_pricing_v2
 					has_variable = ffpa_pending_t0421
 					has_variable = ffpa_trial_t0421
 					has_variable = ffpa_pending_t0422
@@ -23736,7 +23585,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b075_baseline } remove_variable = ffpa_ap_b075_baseline }
 			if = { limit = { has_variable = ffpa_ap_b075_success_checks } remove_variable = ffpa_ap_b075_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b075_failure_checks } remove_variable = ffpa_ap_b075_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b075_pricing_v2 } remove_variable = ffpa_ap_b075_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b075|building_telecommunications_industry|current PM retained"
 		}
 		else_if = {
@@ -23760,7 +23608,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b076_baseline
 					has_variable = ffpa_ap_b076_success_checks
 					has_variable = ffpa_ap_b076_failure_checks
-					has_variable = ffpa_ap_b076_pricing_v2
 					has_variable = ffpa_pending_t0012
 					has_variable = ffpa_trial_t0012
 					has_variable = ffpa_pending_t0013
@@ -24066,7 +23913,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b076_baseline } remove_variable = ffpa_ap_b076_baseline }
 			if = { limit = { has_variable = ffpa_ap_b076_success_checks } remove_variable = ffpa_ap_b076_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b076_failure_checks } remove_variable = ffpa_ap_b076_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b076_pricing_v2 } remove_variable = ffpa_ap_b076_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b076|building_textile_mill|current PM retained"
 		}
 		else_if = {
@@ -24090,7 +23936,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b077_baseline
 					has_variable = ffpa_ap_b077_success_checks
 					has_variable = ffpa_ap_b077_failure_checks
-					has_variable = ffpa_ap_b077_pricing_v2
 					has_variable = ffpa_pending_t0286
 					has_variable = ffpa_trial_t0286
 					has_variable = ffpa_pending_t0287
@@ -24221,7 +24066,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b077_baseline } remove_variable = ffpa_ap_b077_baseline }
 			if = { limit = { has_variable = ffpa_ap_b077_success_checks } remove_variable = ffpa_ap_b077_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b077_failure_checks } remove_variable = ffpa_ap_b077_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b077_pricing_v2 } remove_variable = ffpa_ap_b077_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b077|building_tobacco_plantation|current PM retained"
 		}
 		else_if = {
@@ -24245,7 +24089,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b078_baseline
 					has_variable = ffpa_ap_b078_success_checks
 					has_variable = ffpa_ap_b078_failure_checks
-					has_variable = ffpa_ap_b078_pricing_v2
 					has_variable = ffpa_pending_t0041
 					has_variable = ffpa_trial_t0041
 					has_variable = ffpa_pending_t0042
@@ -24507,7 +24350,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b078_baseline } remove_variable = ffpa_ap_b078_baseline }
 			if = { limit = { has_variable = ffpa_ap_b078_success_checks } remove_variable = ffpa_ap_b078_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b078_failure_checks } remove_variable = ffpa_ap_b078_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b078_pricing_v2 } remove_variable = ffpa_ap_b078_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b078|building_tooling_workshop|current PM retained"
 		}
 		else_if = {
@@ -24531,7 +24373,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b079_baseline
 					has_variable = ffpa_ap_b079_success_checks
 					has_variable = ffpa_ap_b079_failure_checks
-					has_variable = ffpa_ap_b079_pricing_v2
 					has_variable = ffpa_pending_t0352
 					has_variable = ffpa_trial_t0352
 					has_variable = ffpa_pending_t0353
@@ -24604,7 +24445,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b079_baseline } remove_variable = ffpa_ap_b079_baseline }
 			if = { limit = { has_variable = ffpa_ap_b079_success_checks } remove_variable = ffpa_ap_b079_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b079_failure_checks } remove_variable = ffpa_ap_b079_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b079_pricing_v2 } remove_variable = ffpa_ap_b079_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b079|building_university|current PM retained"
 		}
 		else_if = {
@@ -24628,7 +24468,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b080_baseline
 					has_variable = ffpa_ap_b080_success_checks
 					has_variable = ffpa_ap_b080_failure_checks
-					has_variable = ffpa_ap_b080_pricing_v2
 					has_variable = ffpa_pending_t0595
 					has_variable = ffpa_trial_t0595
 					has_variable = ffpa_pending_t0596
@@ -25013,7 +24852,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b080_baseline } remove_variable = ffpa_ap_b080_baseline }
 			if = { limit = { has_variable = ffpa_ap_b080_success_checks } remove_variable = ffpa_ap_b080_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b080_failure_checks } remove_variable = ffpa_ap_b080_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b080_pricing_v2 } remove_variable = ffpa_ap_b080_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b080|building_uranium_mine|current PM retained"
 		}
 		else_if = {
@@ -25037,7 +24875,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b081_baseline
 					has_variable = ffpa_ap_b081_success_checks
 					has_variable = ffpa_ap_b081_failure_checks
-					has_variable = ffpa_ap_b081_pricing_v2
 					has_variable = ffpa_pending_t0306
 					has_variable = ffpa_trial_t0306
 					has_variable = ffpa_pending_t0307
@@ -25549,7 +25386,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b081_baseline } remove_variable = ffpa_ap_b081_baseline }
 			if = { limit = { has_variable = ffpa_ap_b081_success_checks } remove_variable = ffpa_ap_b081_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b081_failure_checks } remove_variable = ffpa_ap_b081_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b081_pricing_v2 } remove_variable = ffpa_ap_b081_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b081|building_urban_center|current PM retained"
 		}
 		else_if = {
@@ -25573,7 +25409,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b082_baseline
 					has_variable = ffpa_ap_b082_success_checks
 					has_variable = ffpa_ap_b082_failure_checks
-					has_variable = ffpa_ap_b082_pricing_v2
 					has_variable = ffpa_pending_t0214
 					has_variable = ffpa_trial_t0214
 					has_variable = ffpa_pending_t0215
@@ -25704,7 +25539,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b082_baseline } remove_variable = ffpa_ap_b082_baseline }
 			if = { limit = { has_variable = ffpa_ap_b082_success_checks } remove_variable = ffpa_ap_b082_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b082_failure_checks } remove_variable = ffpa_ap_b082_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b082_pricing_v2 } remove_variable = ffpa_ap_b082_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b082|building_vineyard|current PM retained"
 		}
 		else_if = {
@@ -25728,7 +25562,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b083_baseline
 					has_variable = ffpa_ap_b083_success_checks
 					has_variable = ffpa_ap_b083_failure_checks
-					has_variable = ffpa_ap_b083_pricing_v2
 					has_variable = ffpa_pending_t0687
 					has_variable = ffpa_trial_t0687
 					has_variable = ffpa_pending_t0688
@@ -25929,7 +25762,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b083_baseline } remove_variable = ffpa_ap_b083_baseline }
 			if = { limit = { has_variable = ffpa_ap_b083_success_checks } remove_variable = ffpa_ap_b083_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b083_failure_checks } remove_variable = ffpa_ap_b083_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b083_pricing_v2 } remove_variable = ffpa_ap_b083_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b083|building_water_plant|current PM retained"
 		}
 		else_if = {
@@ -25953,7 +25785,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b084_baseline
 					has_variable = ffpa_ap_b084_success_checks
 					has_variable = ffpa_ap_b084_failure_checks
-					has_variable = ffpa_ap_b084_pricing_v2
 					has_variable = ffpa_pending_t0369
 					has_variable = ffpa_trial_t0369
 					has_variable = ffpa_pending_t0370
@@ -26154,7 +25985,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b084_baseline } remove_variable = ffpa_ap_b084_baseline }
 			if = { limit = { has_variable = ffpa_ap_b084_success_checks } remove_variable = ffpa_ap_b084_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b084_failure_checks } remove_variable = ffpa_ap_b084_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b084_pricing_v2 } remove_variable = ffpa_ap_b084_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b084|building_whaling_station|current PM retained"
 		}
 		else_if = {
@@ -26178,7 +26008,6 @@ ffpa_reconcile_auto_pm_state = {
 					has_variable = ffpa_ap_b085_baseline
 					has_variable = ffpa_ap_b085_success_checks
 					has_variable = ffpa_ap_b085_failure_checks
-					has_variable = ffpa_ap_b085_pricing_v2
 					has_variable = ffpa_pending_t0177
 					has_variable = ffpa_trial_t0177
 					has_variable = ffpa_pending_t0178
@@ -26488,7 +26317,6 @@ ffpa_reconcile_auto_pm_state = {
 			if = { limit = { has_variable = ffpa_ap_b085_baseline } remove_variable = ffpa_ap_b085_baseline }
 			if = { limit = { has_variable = ffpa_ap_b085_success_checks } remove_variable = ffpa_ap_b085_success_checks }
 			if = { limit = { has_variable = ffpa_ap_b085_failure_checks } remove_variable = ffpa_ap_b085_failure_checks }
-			if = { limit = { has_variable = ffpa_ap_b085_pricing_v2 } remove_variable = ffpa_ap_b085_pricing_v2 }
 			debug_log = "FFPA_PM|INVALID_WORKFLOW_CANCEL|b085|building_wheat_farm|current PM retained"
 		}
 		else_if = {
@@ -26513,7 +26341,6 @@ ffpa_clear_auto_pm_workflow_b001 = {
 		if = { limit = { has_variable = ffpa_ap_b001_baseline } remove_variable = ffpa_ap_b001_baseline }
 		if = { limit = { has_variable = ffpa_ap_b001_success_checks } remove_variable = ffpa_ap_b001_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b001_failure_checks } remove_variable = ffpa_ap_b001_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b001_pricing_v2 } remove_variable = ffpa_ap_b001_pricing_v2 }
 	}
 }
 
@@ -26526,7 +26353,6 @@ ffpa_clear_auto_pm_workflow_b002 = {
 		if = { limit = { has_variable = ffpa_ap_b002_baseline } remove_variable = ffpa_ap_b002_baseline }
 		if = { limit = { has_variable = ffpa_ap_b002_success_checks } remove_variable = ffpa_ap_b002_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b002_failure_checks } remove_variable = ffpa_ap_b002_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b002_pricing_v2 } remove_variable = ffpa_ap_b002_pricing_v2 }
 	}
 }
 
@@ -26539,7 +26365,6 @@ ffpa_clear_auto_pm_workflow_b003 = {
 		if = { limit = { has_variable = ffpa_ap_b003_baseline } remove_variable = ffpa_ap_b003_baseline }
 		if = { limit = { has_variable = ffpa_ap_b003_success_checks } remove_variable = ffpa_ap_b003_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b003_failure_checks } remove_variable = ffpa_ap_b003_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b003_pricing_v2 } remove_variable = ffpa_ap_b003_pricing_v2 }
 	}
 }
 
@@ -26552,7 +26377,6 @@ ffpa_clear_auto_pm_workflow_b004 = {
 		if = { limit = { has_variable = ffpa_ap_b004_baseline } remove_variable = ffpa_ap_b004_baseline }
 		if = { limit = { has_variable = ffpa_ap_b004_success_checks } remove_variable = ffpa_ap_b004_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b004_failure_checks } remove_variable = ffpa_ap_b004_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b004_pricing_v2 } remove_variable = ffpa_ap_b004_pricing_v2 }
 	}
 }
 
@@ -26565,7 +26389,6 @@ ffpa_clear_auto_pm_workflow_b005 = {
 		if = { limit = { has_variable = ffpa_ap_b005_baseline } remove_variable = ffpa_ap_b005_baseline }
 		if = { limit = { has_variable = ffpa_ap_b005_success_checks } remove_variable = ffpa_ap_b005_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b005_failure_checks } remove_variable = ffpa_ap_b005_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b005_pricing_v2 } remove_variable = ffpa_ap_b005_pricing_v2 }
 	}
 }
 
@@ -26578,7 +26401,6 @@ ffpa_clear_auto_pm_workflow_b006 = {
 		if = { limit = { has_variable = ffpa_ap_b006_baseline } remove_variable = ffpa_ap_b006_baseline }
 		if = { limit = { has_variable = ffpa_ap_b006_success_checks } remove_variable = ffpa_ap_b006_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b006_failure_checks } remove_variable = ffpa_ap_b006_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b006_pricing_v2 } remove_variable = ffpa_ap_b006_pricing_v2 }
 	}
 }
 
@@ -26591,7 +26413,6 @@ ffpa_clear_auto_pm_workflow_b007 = {
 		if = { limit = { has_variable = ffpa_ap_b007_baseline } remove_variable = ffpa_ap_b007_baseline }
 		if = { limit = { has_variable = ffpa_ap_b007_success_checks } remove_variable = ffpa_ap_b007_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b007_failure_checks } remove_variable = ffpa_ap_b007_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b007_pricing_v2 } remove_variable = ffpa_ap_b007_pricing_v2 }
 	}
 }
 
@@ -26604,7 +26425,6 @@ ffpa_clear_auto_pm_workflow_b008 = {
 		if = { limit = { has_variable = ffpa_ap_b008_baseline } remove_variable = ffpa_ap_b008_baseline }
 		if = { limit = { has_variable = ffpa_ap_b008_success_checks } remove_variable = ffpa_ap_b008_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b008_failure_checks } remove_variable = ffpa_ap_b008_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b008_pricing_v2 } remove_variable = ffpa_ap_b008_pricing_v2 }
 	}
 }
 
@@ -26617,7 +26437,6 @@ ffpa_clear_auto_pm_workflow_b009 = {
 		if = { limit = { has_variable = ffpa_ap_b009_baseline } remove_variable = ffpa_ap_b009_baseline }
 		if = { limit = { has_variable = ffpa_ap_b009_success_checks } remove_variable = ffpa_ap_b009_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b009_failure_checks } remove_variable = ffpa_ap_b009_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b009_pricing_v2 } remove_variable = ffpa_ap_b009_pricing_v2 }
 	}
 }
 
@@ -26630,7 +26449,6 @@ ffpa_clear_auto_pm_workflow_b010 = {
 		if = { limit = { has_variable = ffpa_ap_b010_baseline } remove_variable = ffpa_ap_b010_baseline }
 		if = { limit = { has_variable = ffpa_ap_b010_success_checks } remove_variable = ffpa_ap_b010_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b010_failure_checks } remove_variable = ffpa_ap_b010_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b010_pricing_v2 } remove_variable = ffpa_ap_b010_pricing_v2 }
 	}
 }
 
@@ -26643,7 +26461,6 @@ ffpa_clear_auto_pm_workflow_b011 = {
 		if = { limit = { has_variable = ffpa_ap_b011_baseline } remove_variable = ffpa_ap_b011_baseline }
 		if = { limit = { has_variable = ffpa_ap_b011_success_checks } remove_variable = ffpa_ap_b011_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b011_failure_checks } remove_variable = ffpa_ap_b011_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b011_pricing_v2 } remove_variable = ffpa_ap_b011_pricing_v2 }
 	}
 }
 
@@ -26656,7 +26473,6 @@ ffpa_clear_auto_pm_workflow_b012 = {
 		if = { limit = { has_variable = ffpa_ap_b012_baseline } remove_variable = ffpa_ap_b012_baseline }
 		if = { limit = { has_variable = ffpa_ap_b012_success_checks } remove_variable = ffpa_ap_b012_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b012_failure_checks } remove_variable = ffpa_ap_b012_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b012_pricing_v2 } remove_variable = ffpa_ap_b012_pricing_v2 }
 	}
 }
 
@@ -26669,7 +26485,6 @@ ffpa_clear_auto_pm_workflow_b013 = {
 		if = { limit = { has_variable = ffpa_ap_b013_baseline } remove_variable = ffpa_ap_b013_baseline }
 		if = { limit = { has_variable = ffpa_ap_b013_success_checks } remove_variable = ffpa_ap_b013_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b013_failure_checks } remove_variable = ffpa_ap_b013_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b013_pricing_v2 } remove_variable = ffpa_ap_b013_pricing_v2 }
 	}
 }
 
@@ -26682,7 +26497,6 @@ ffpa_clear_auto_pm_workflow_b014 = {
 		if = { limit = { has_variable = ffpa_ap_b014_baseline } remove_variable = ffpa_ap_b014_baseline }
 		if = { limit = { has_variable = ffpa_ap_b014_success_checks } remove_variable = ffpa_ap_b014_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b014_failure_checks } remove_variable = ffpa_ap_b014_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b014_pricing_v2 } remove_variable = ffpa_ap_b014_pricing_v2 }
 	}
 }
 
@@ -26695,7 +26509,6 @@ ffpa_clear_auto_pm_workflow_b015 = {
 		if = { limit = { has_variable = ffpa_ap_b015_baseline } remove_variable = ffpa_ap_b015_baseline }
 		if = { limit = { has_variable = ffpa_ap_b015_success_checks } remove_variable = ffpa_ap_b015_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b015_failure_checks } remove_variable = ffpa_ap_b015_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b015_pricing_v2 } remove_variable = ffpa_ap_b015_pricing_v2 }
 	}
 }
 
@@ -26708,7 +26521,6 @@ ffpa_clear_auto_pm_workflow_b016 = {
 		if = { limit = { has_variable = ffpa_ap_b016_baseline } remove_variable = ffpa_ap_b016_baseline }
 		if = { limit = { has_variable = ffpa_ap_b016_success_checks } remove_variable = ffpa_ap_b016_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b016_failure_checks } remove_variable = ffpa_ap_b016_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b016_pricing_v2 } remove_variable = ffpa_ap_b016_pricing_v2 }
 	}
 }
 
@@ -26721,7 +26533,6 @@ ffpa_clear_auto_pm_workflow_b017 = {
 		if = { limit = { has_variable = ffpa_ap_b017_baseline } remove_variable = ffpa_ap_b017_baseline }
 		if = { limit = { has_variable = ffpa_ap_b017_success_checks } remove_variable = ffpa_ap_b017_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b017_failure_checks } remove_variable = ffpa_ap_b017_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b017_pricing_v2 } remove_variable = ffpa_ap_b017_pricing_v2 }
 	}
 }
 
@@ -26734,7 +26545,6 @@ ffpa_clear_auto_pm_workflow_b018 = {
 		if = { limit = { has_variable = ffpa_ap_b018_baseline } remove_variable = ffpa_ap_b018_baseline }
 		if = { limit = { has_variable = ffpa_ap_b018_success_checks } remove_variable = ffpa_ap_b018_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b018_failure_checks } remove_variable = ffpa_ap_b018_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b018_pricing_v2 } remove_variable = ffpa_ap_b018_pricing_v2 }
 	}
 }
 
@@ -26747,7 +26557,6 @@ ffpa_clear_auto_pm_workflow_b019 = {
 		if = { limit = { has_variable = ffpa_ap_b019_baseline } remove_variable = ffpa_ap_b019_baseline }
 		if = { limit = { has_variable = ffpa_ap_b019_success_checks } remove_variable = ffpa_ap_b019_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b019_failure_checks } remove_variable = ffpa_ap_b019_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b019_pricing_v2 } remove_variable = ffpa_ap_b019_pricing_v2 }
 	}
 }
 
@@ -26760,7 +26569,6 @@ ffpa_clear_auto_pm_workflow_b020 = {
 		if = { limit = { has_variable = ffpa_ap_b020_baseline } remove_variable = ffpa_ap_b020_baseline }
 		if = { limit = { has_variable = ffpa_ap_b020_success_checks } remove_variable = ffpa_ap_b020_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b020_failure_checks } remove_variable = ffpa_ap_b020_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b020_pricing_v2 } remove_variable = ffpa_ap_b020_pricing_v2 }
 	}
 }
 
@@ -26773,7 +26581,6 @@ ffpa_clear_auto_pm_workflow_b021 = {
 		if = { limit = { has_variable = ffpa_ap_b021_baseline } remove_variable = ffpa_ap_b021_baseline }
 		if = { limit = { has_variable = ffpa_ap_b021_success_checks } remove_variable = ffpa_ap_b021_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b021_failure_checks } remove_variable = ffpa_ap_b021_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b021_pricing_v2 } remove_variable = ffpa_ap_b021_pricing_v2 }
 	}
 }
 
@@ -26786,7 +26593,6 @@ ffpa_clear_auto_pm_workflow_b022 = {
 		if = { limit = { has_variable = ffpa_ap_b022_baseline } remove_variable = ffpa_ap_b022_baseline }
 		if = { limit = { has_variable = ffpa_ap_b022_success_checks } remove_variable = ffpa_ap_b022_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b022_failure_checks } remove_variable = ffpa_ap_b022_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b022_pricing_v2 } remove_variable = ffpa_ap_b022_pricing_v2 }
 	}
 }
 
@@ -26799,7 +26605,6 @@ ffpa_clear_auto_pm_workflow_b023 = {
 		if = { limit = { has_variable = ffpa_ap_b023_baseline } remove_variable = ffpa_ap_b023_baseline }
 		if = { limit = { has_variable = ffpa_ap_b023_success_checks } remove_variable = ffpa_ap_b023_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b023_failure_checks } remove_variable = ffpa_ap_b023_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b023_pricing_v2 } remove_variable = ffpa_ap_b023_pricing_v2 }
 	}
 }
 
@@ -26812,7 +26617,6 @@ ffpa_clear_auto_pm_workflow_b024 = {
 		if = { limit = { has_variable = ffpa_ap_b024_baseline } remove_variable = ffpa_ap_b024_baseline }
 		if = { limit = { has_variable = ffpa_ap_b024_success_checks } remove_variable = ffpa_ap_b024_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b024_failure_checks } remove_variable = ffpa_ap_b024_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b024_pricing_v2 } remove_variable = ffpa_ap_b024_pricing_v2 }
 	}
 }
 
@@ -26825,7 +26629,6 @@ ffpa_clear_auto_pm_workflow_b025 = {
 		if = { limit = { has_variable = ffpa_ap_b025_baseline } remove_variable = ffpa_ap_b025_baseline }
 		if = { limit = { has_variable = ffpa_ap_b025_success_checks } remove_variable = ffpa_ap_b025_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b025_failure_checks } remove_variable = ffpa_ap_b025_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b025_pricing_v2 } remove_variable = ffpa_ap_b025_pricing_v2 }
 	}
 }
 
@@ -26838,7 +26641,6 @@ ffpa_clear_auto_pm_workflow_b026 = {
 		if = { limit = { has_variable = ffpa_ap_b026_baseline } remove_variable = ffpa_ap_b026_baseline }
 		if = { limit = { has_variable = ffpa_ap_b026_success_checks } remove_variable = ffpa_ap_b026_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b026_failure_checks } remove_variable = ffpa_ap_b026_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b026_pricing_v2 } remove_variable = ffpa_ap_b026_pricing_v2 }
 	}
 }
 
@@ -26851,7 +26653,6 @@ ffpa_clear_auto_pm_workflow_b027 = {
 		if = { limit = { has_variable = ffpa_ap_b027_baseline } remove_variable = ffpa_ap_b027_baseline }
 		if = { limit = { has_variable = ffpa_ap_b027_success_checks } remove_variable = ffpa_ap_b027_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b027_failure_checks } remove_variable = ffpa_ap_b027_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b027_pricing_v2 } remove_variable = ffpa_ap_b027_pricing_v2 }
 	}
 }
 
@@ -26864,7 +26665,6 @@ ffpa_clear_auto_pm_workflow_b028 = {
 		if = { limit = { has_variable = ffpa_ap_b028_baseline } remove_variable = ffpa_ap_b028_baseline }
 		if = { limit = { has_variable = ffpa_ap_b028_success_checks } remove_variable = ffpa_ap_b028_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b028_failure_checks } remove_variable = ffpa_ap_b028_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b028_pricing_v2 } remove_variable = ffpa_ap_b028_pricing_v2 }
 	}
 }
 
@@ -26877,7 +26677,6 @@ ffpa_clear_auto_pm_workflow_b029 = {
 		if = { limit = { has_variable = ffpa_ap_b029_baseline } remove_variable = ffpa_ap_b029_baseline }
 		if = { limit = { has_variable = ffpa_ap_b029_success_checks } remove_variable = ffpa_ap_b029_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b029_failure_checks } remove_variable = ffpa_ap_b029_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b029_pricing_v2 } remove_variable = ffpa_ap_b029_pricing_v2 }
 	}
 }
 
@@ -26890,7 +26689,6 @@ ffpa_clear_auto_pm_workflow_b030 = {
 		if = { limit = { has_variable = ffpa_ap_b030_baseline } remove_variable = ffpa_ap_b030_baseline }
 		if = { limit = { has_variable = ffpa_ap_b030_success_checks } remove_variable = ffpa_ap_b030_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b030_failure_checks } remove_variable = ffpa_ap_b030_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b030_pricing_v2 } remove_variable = ffpa_ap_b030_pricing_v2 }
 	}
 }
 
@@ -26903,7 +26701,6 @@ ffpa_clear_auto_pm_workflow_b031 = {
 		if = { limit = { has_variable = ffpa_ap_b031_baseline } remove_variable = ffpa_ap_b031_baseline }
 		if = { limit = { has_variable = ffpa_ap_b031_success_checks } remove_variable = ffpa_ap_b031_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b031_failure_checks } remove_variable = ffpa_ap_b031_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b031_pricing_v2 } remove_variable = ffpa_ap_b031_pricing_v2 }
 	}
 }
 
@@ -26916,7 +26713,6 @@ ffpa_clear_auto_pm_workflow_b032 = {
 		if = { limit = { has_variable = ffpa_ap_b032_baseline } remove_variable = ffpa_ap_b032_baseline }
 		if = { limit = { has_variable = ffpa_ap_b032_success_checks } remove_variable = ffpa_ap_b032_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b032_failure_checks } remove_variable = ffpa_ap_b032_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b032_pricing_v2 } remove_variable = ffpa_ap_b032_pricing_v2 }
 	}
 }
 
@@ -26929,7 +26725,6 @@ ffpa_clear_auto_pm_workflow_b033 = {
 		if = { limit = { has_variable = ffpa_ap_b033_baseline } remove_variable = ffpa_ap_b033_baseline }
 		if = { limit = { has_variable = ffpa_ap_b033_success_checks } remove_variable = ffpa_ap_b033_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b033_failure_checks } remove_variable = ffpa_ap_b033_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b033_pricing_v2 } remove_variable = ffpa_ap_b033_pricing_v2 }
 	}
 }
 
@@ -26942,7 +26737,6 @@ ffpa_clear_auto_pm_workflow_b034 = {
 		if = { limit = { has_variable = ffpa_ap_b034_baseline } remove_variable = ffpa_ap_b034_baseline }
 		if = { limit = { has_variable = ffpa_ap_b034_success_checks } remove_variable = ffpa_ap_b034_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b034_failure_checks } remove_variable = ffpa_ap_b034_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b034_pricing_v2 } remove_variable = ffpa_ap_b034_pricing_v2 }
 	}
 }
 
@@ -26955,7 +26749,6 @@ ffpa_clear_auto_pm_workflow_b035 = {
 		if = { limit = { has_variable = ffpa_ap_b035_baseline } remove_variable = ffpa_ap_b035_baseline }
 		if = { limit = { has_variable = ffpa_ap_b035_success_checks } remove_variable = ffpa_ap_b035_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b035_failure_checks } remove_variable = ffpa_ap_b035_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b035_pricing_v2 } remove_variable = ffpa_ap_b035_pricing_v2 }
 	}
 }
 
@@ -26968,7 +26761,6 @@ ffpa_clear_auto_pm_workflow_b036 = {
 		if = { limit = { has_variable = ffpa_ap_b036_baseline } remove_variable = ffpa_ap_b036_baseline }
 		if = { limit = { has_variable = ffpa_ap_b036_success_checks } remove_variable = ffpa_ap_b036_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b036_failure_checks } remove_variable = ffpa_ap_b036_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b036_pricing_v2 } remove_variable = ffpa_ap_b036_pricing_v2 }
 	}
 }
 
@@ -26981,7 +26773,6 @@ ffpa_clear_auto_pm_workflow_b037 = {
 		if = { limit = { has_variable = ffpa_ap_b037_baseline } remove_variable = ffpa_ap_b037_baseline }
 		if = { limit = { has_variable = ffpa_ap_b037_success_checks } remove_variable = ffpa_ap_b037_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b037_failure_checks } remove_variable = ffpa_ap_b037_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b037_pricing_v2 } remove_variable = ffpa_ap_b037_pricing_v2 }
 	}
 }
 
@@ -26994,7 +26785,6 @@ ffpa_clear_auto_pm_workflow_b038 = {
 		if = { limit = { has_variable = ffpa_ap_b038_baseline } remove_variable = ffpa_ap_b038_baseline }
 		if = { limit = { has_variable = ffpa_ap_b038_success_checks } remove_variable = ffpa_ap_b038_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b038_failure_checks } remove_variable = ffpa_ap_b038_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b038_pricing_v2 } remove_variable = ffpa_ap_b038_pricing_v2 }
 	}
 }
 
@@ -27007,7 +26797,6 @@ ffpa_clear_auto_pm_workflow_b039 = {
 		if = { limit = { has_variable = ffpa_ap_b039_baseline } remove_variable = ffpa_ap_b039_baseline }
 		if = { limit = { has_variable = ffpa_ap_b039_success_checks } remove_variable = ffpa_ap_b039_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b039_failure_checks } remove_variable = ffpa_ap_b039_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b039_pricing_v2 } remove_variable = ffpa_ap_b039_pricing_v2 }
 	}
 }
 
@@ -27020,7 +26809,6 @@ ffpa_clear_auto_pm_workflow_b040 = {
 		if = { limit = { has_variable = ffpa_ap_b040_baseline } remove_variable = ffpa_ap_b040_baseline }
 		if = { limit = { has_variable = ffpa_ap_b040_success_checks } remove_variable = ffpa_ap_b040_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b040_failure_checks } remove_variable = ffpa_ap_b040_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b040_pricing_v2 } remove_variable = ffpa_ap_b040_pricing_v2 }
 	}
 }
 
@@ -27033,7 +26821,6 @@ ffpa_clear_auto_pm_workflow_b041 = {
 		if = { limit = { has_variable = ffpa_ap_b041_baseline } remove_variable = ffpa_ap_b041_baseline }
 		if = { limit = { has_variable = ffpa_ap_b041_success_checks } remove_variable = ffpa_ap_b041_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b041_failure_checks } remove_variable = ffpa_ap_b041_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b041_pricing_v2 } remove_variable = ffpa_ap_b041_pricing_v2 }
 	}
 }
 
@@ -27046,7 +26833,6 @@ ffpa_clear_auto_pm_workflow_b042 = {
 		if = { limit = { has_variable = ffpa_ap_b042_baseline } remove_variable = ffpa_ap_b042_baseline }
 		if = { limit = { has_variable = ffpa_ap_b042_success_checks } remove_variable = ffpa_ap_b042_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b042_failure_checks } remove_variable = ffpa_ap_b042_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b042_pricing_v2 } remove_variable = ffpa_ap_b042_pricing_v2 }
 	}
 }
 
@@ -27059,7 +26845,6 @@ ffpa_clear_auto_pm_workflow_b043 = {
 		if = { limit = { has_variable = ffpa_ap_b043_baseline } remove_variable = ffpa_ap_b043_baseline }
 		if = { limit = { has_variable = ffpa_ap_b043_success_checks } remove_variable = ffpa_ap_b043_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b043_failure_checks } remove_variable = ffpa_ap_b043_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b043_pricing_v2 } remove_variable = ffpa_ap_b043_pricing_v2 }
 	}
 }
 
@@ -27072,7 +26857,6 @@ ffpa_clear_auto_pm_workflow_b044 = {
 		if = { limit = { has_variable = ffpa_ap_b044_baseline } remove_variable = ffpa_ap_b044_baseline }
 		if = { limit = { has_variable = ffpa_ap_b044_success_checks } remove_variable = ffpa_ap_b044_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b044_failure_checks } remove_variable = ffpa_ap_b044_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b044_pricing_v2 } remove_variable = ffpa_ap_b044_pricing_v2 }
 	}
 }
 
@@ -27085,7 +26869,6 @@ ffpa_clear_auto_pm_workflow_b045 = {
 		if = { limit = { has_variable = ffpa_ap_b045_baseline } remove_variable = ffpa_ap_b045_baseline }
 		if = { limit = { has_variable = ffpa_ap_b045_success_checks } remove_variable = ffpa_ap_b045_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b045_failure_checks } remove_variable = ffpa_ap_b045_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b045_pricing_v2 } remove_variable = ffpa_ap_b045_pricing_v2 }
 	}
 }
 
@@ -27098,7 +26881,6 @@ ffpa_clear_auto_pm_workflow_b046 = {
 		if = { limit = { has_variable = ffpa_ap_b046_baseline } remove_variable = ffpa_ap_b046_baseline }
 		if = { limit = { has_variable = ffpa_ap_b046_success_checks } remove_variable = ffpa_ap_b046_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b046_failure_checks } remove_variable = ffpa_ap_b046_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b046_pricing_v2 } remove_variable = ffpa_ap_b046_pricing_v2 }
 	}
 }
 
@@ -27111,7 +26893,6 @@ ffpa_clear_auto_pm_workflow_b047 = {
 		if = { limit = { has_variable = ffpa_ap_b047_baseline } remove_variable = ffpa_ap_b047_baseline }
 		if = { limit = { has_variable = ffpa_ap_b047_success_checks } remove_variable = ffpa_ap_b047_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b047_failure_checks } remove_variable = ffpa_ap_b047_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b047_pricing_v2 } remove_variable = ffpa_ap_b047_pricing_v2 }
 	}
 }
 
@@ -27124,7 +26905,6 @@ ffpa_clear_auto_pm_workflow_b048 = {
 		if = { limit = { has_variable = ffpa_ap_b048_baseline } remove_variable = ffpa_ap_b048_baseline }
 		if = { limit = { has_variable = ffpa_ap_b048_success_checks } remove_variable = ffpa_ap_b048_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b048_failure_checks } remove_variable = ffpa_ap_b048_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b048_pricing_v2 } remove_variable = ffpa_ap_b048_pricing_v2 }
 	}
 }
 
@@ -27137,7 +26917,6 @@ ffpa_clear_auto_pm_workflow_b049 = {
 		if = { limit = { has_variable = ffpa_ap_b049_baseline } remove_variable = ffpa_ap_b049_baseline }
 		if = { limit = { has_variable = ffpa_ap_b049_success_checks } remove_variable = ffpa_ap_b049_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b049_failure_checks } remove_variable = ffpa_ap_b049_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b049_pricing_v2 } remove_variable = ffpa_ap_b049_pricing_v2 }
 	}
 }
 
@@ -27150,7 +26929,6 @@ ffpa_clear_auto_pm_workflow_b050 = {
 		if = { limit = { has_variable = ffpa_ap_b050_baseline } remove_variable = ffpa_ap_b050_baseline }
 		if = { limit = { has_variable = ffpa_ap_b050_success_checks } remove_variable = ffpa_ap_b050_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b050_failure_checks } remove_variable = ffpa_ap_b050_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b050_pricing_v2 } remove_variable = ffpa_ap_b050_pricing_v2 }
 	}
 }
 
@@ -27163,7 +26941,6 @@ ffpa_clear_auto_pm_workflow_b051 = {
 		if = { limit = { has_variable = ffpa_ap_b051_baseline } remove_variable = ffpa_ap_b051_baseline }
 		if = { limit = { has_variable = ffpa_ap_b051_success_checks } remove_variable = ffpa_ap_b051_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b051_failure_checks } remove_variable = ffpa_ap_b051_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b051_pricing_v2 } remove_variable = ffpa_ap_b051_pricing_v2 }
 	}
 }
 
@@ -27176,7 +26953,6 @@ ffpa_clear_auto_pm_workflow_b052 = {
 		if = { limit = { has_variable = ffpa_ap_b052_baseline } remove_variable = ffpa_ap_b052_baseline }
 		if = { limit = { has_variable = ffpa_ap_b052_success_checks } remove_variable = ffpa_ap_b052_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b052_failure_checks } remove_variable = ffpa_ap_b052_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b052_pricing_v2 } remove_variable = ffpa_ap_b052_pricing_v2 }
 	}
 }
 
@@ -27189,7 +26965,6 @@ ffpa_clear_auto_pm_workflow_b053 = {
 		if = { limit = { has_variable = ffpa_ap_b053_baseline } remove_variable = ffpa_ap_b053_baseline }
 		if = { limit = { has_variable = ffpa_ap_b053_success_checks } remove_variable = ffpa_ap_b053_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b053_failure_checks } remove_variable = ffpa_ap_b053_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b053_pricing_v2 } remove_variable = ffpa_ap_b053_pricing_v2 }
 	}
 }
 
@@ -27202,7 +26977,6 @@ ffpa_clear_auto_pm_workflow_b054 = {
 		if = { limit = { has_variable = ffpa_ap_b054_baseline } remove_variable = ffpa_ap_b054_baseline }
 		if = { limit = { has_variable = ffpa_ap_b054_success_checks } remove_variable = ffpa_ap_b054_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b054_failure_checks } remove_variable = ffpa_ap_b054_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b054_pricing_v2 } remove_variable = ffpa_ap_b054_pricing_v2 }
 	}
 }
 
@@ -27215,7 +26989,6 @@ ffpa_clear_auto_pm_workflow_b055 = {
 		if = { limit = { has_variable = ffpa_ap_b055_baseline } remove_variable = ffpa_ap_b055_baseline }
 		if = { limit = { has_variable = ffpa_ap_b055_success_checks } remove_variable = ffpa_ap_b055_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b055_failure_checks } remove_variable = ffpa_ap_b055_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b055_pricing_v2 } remove_variable = ffpa_ap_b055_pricing_v2 }
 	}
 }
 
@@ -27228,7 +27001,6 @@ ffpa_clear_auto_pm_workflow_b056 = {
 		if = { limit = { has_variable = ffpa_ap_b056_baseline } remove_variable = ffpa_ap_b056_baseline }
 		if = { limit = { has_variable = ffpa_ap_b056_success_checks } remove_variable = ffpa_ap_b056_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b056_failure_checks } remove_variable = ffpa_ap_b056_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b056_pricing_v2 } remove_variable = ffpa_ap_b056_pricing_v2 }
 	}
 }
 
@@ -27241,7 +27013,6 @@ ffpa_clear_auto_pm_workflow_b057 = {
 		if = { limit = { has_variable = ffpa_ap_b057_baseline } remove_variable = ffpa_ap_b057_baseline }
 		if = { limit = { has_variable = ffpa_ap_b057_success_checks } remove_variable = ffpa_ap_b057_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b057_failure_checks } remove_variable = ffpa_ap_b057_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b057_pricing_v2 } remove_variable = ffpa_ap_b057_pricing_v2 }
 	}
 }
 
@@ -27254,7 +27025,6 @@ ffpa_clear_auto_pm_workflow_b058 = {
 		if = { limit = { has_variable = ffpa_ap_b058_baseline } remove_variable = ffpa_ap_b058_baseline }
 		if = { limit = { has_variable = ffpa_ap_b058_success_checks } remove_variable = ffpa_ap_b058_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b058_failure_checks } remove_variable = ffpa_ap_b058_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b058_pricing_v2 } remove_variable = ffpa_ap_b058_pricing_v2 }
 	}
 }
 
@@ -27267,7 +27037,6 @@ ffpa_clear_auto_pm_workflow_b059 = {
 		if = { limit = { has_variable = ffpa_ap_b059_baseline } remove_variable = ffpa_ap_b059_baseline }
 		if = { limit = { has_variable = ffpa_ap_b059_success_checks } remove_variable = ffpa_ap_b059_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b059_failure_checks } remove_variable = ffpa_ap_b059_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b059_pricing_v2 } remove_variable = ffpa_ap_b059_pricing_v2 }
 	}
 }
 
@@ -27280,7 +27049,6 @@ ffpa_clear_auto_pm_workflow_b060 = {
 		if = { limit = { has_variable = ffpa_ap_b060_baseline } remove_variable = ffpa_ap_b060_baseline }
 		if = { limit = { has_variable = ffpa_ap_b060_success_checks } remove_variable = ffpa_ap_b060_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b060_failure_checks } remove_variable = ffpa_ap_b060_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b060_pricing_v2 } remove_variable = ffpa_ap_b060_pricing_v2 }
 	}
 }
 
@@ -27293,7 +27061,6 @@ ffpa_clear_auto_pm_workflow_b061 = {
 		if = { limit = { has_variable = ffpa_ap_b061_baseline } remove_variable = ffpa_ap_b061_baseline }
 		if = { limit = { has_variable = ffpa_ap_b061_success_checks } remove_variable = ffpa_ap_b061_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b061_failure_checks } remove_variable = ffpa_ap_b061_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b061_pricing_v2 } remove_variable = ffpa_ap_b061_pricing_v2 }
 	}
 }
 
@@ -27306,7 +27073,6 @@ ffpa_clear_auto_pm_workflow_b062 = {
 		if = { limit = { has_variable = ffpa_ap_b062_baseline } remove_variable = ffpa_ap_b062_baseline }
 		if = { limit = { has_variable = ffpa_ap_b062_success_checks } remove_variable = ffpa_ap_b062_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b062_failure_checks } remove_variable = ffpa_ap_b062_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b062_pricing_v2 } remove_variable = ffpa_ap_b062_pricing_v2 }
 	}
 }
 
@@ -27319,7 +27085,6 @@ ffpa_clear_auto_pm_workflow_b063 = {
 		if = { limit = { has_variable = ffpa_ap_b063_baseline } remove_variable = ffpa_ap_b063_baseline }
 		if = { limit = { has_variable = ffpa_ap_b063_success_checks } remove_variable = ffpa_ap_b063_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b063_failure_checks } remove_variable = ffpa_ap_b063_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b063_pricing_v2 } remove_variable = ffpa_ap_b063_pricing_v2 }
 	}
 }
 
@@ -27332,7 +27097,6 @@ ffpa_clear_auto_pm_workflow_b064 = {
 		if = { limit = { has_variable = ffpa_ap_b064_baseline } remove_variable = ffpa_ap_b064_baseline }
 		if = { limit = { has_variable = ffpa_ap_b064_success_checks } remove_variable = ffpa_ap_b064_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b064_failure_checks } remove_variable = ffpa_ap_b064_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b064_pricing_v2 } remove_variable = ffpa_ap_b064_pricing_v2 }
 	}
 }
 
@@ -27345,7 +27109,6 @@ ffpa_clear_auto_pm_workflow_b065 = {
 		if = { limit = { has_variable = ffpa_ap_b065_baseline } remove_variable = ffpa_ap_b065_baseline }
 		if = { limit = { has_variable = ffpa_ap_b065_success_checks } remove_variable = ffpa_ap_b065_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b065_failure_checks } remove_variable = ffpa_ap_b065_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b065_pricing_v2 } remove_variable = ffpa_ap_b065_pricing_v2 }
 	}
 }
 
@@ -27358,7 +27121,6 @@ ffpa_clear_auto_pm_workflow_b066 = {
 		if = { limit = { has_variable = ffpa_ap_b066_baseline } remove_variable = ffpa_ap_b066_baseline }
 		if = { limit = { has_variable = ffpa_ap_b066_success_checks } remove_variable = ffpa_ap_b066_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b066_failure_checks } remove_variable = ffpa_ap_b066_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b066_pricing_v2 } remove_variable = ffpa_ap_b066_pricing_v2 }
 	}
 }
 
@@ -27371,7 +27133,6 @@ ffpa_clear_auto_pm_workflow_b067 = {
 		if = { limit = { has_variable = ffpa_ap_b067_baseline } remove_variable = ffpa_ap_b067_baseline }
 		if = { limit = { has_variable = ffpa_ap_b067_success_checks } remove_variable = ffpa_ap_b067_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b067_failure_checks } remove_variable = ffpa_ap_b067_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b067_pricing_v2 } remove_variable = ffpa_ap_b067_pricing_v2 }
 	}
 }
 
@@ -27384,7 +27145,6 @@ ffpa_clear_auto_pm_workflow_b068 = {
 		if = { limit = { has_variable = ffpa_ap_b068_baseline } remove_variable = ffpa_ap_b068_baseline }
 		if = { limit = { has_variable = ffpa_ap_b068_success_checks } remove_variable = ffpa_ap_b068_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b068_failure_checks } remove_variable = ffpa_ap_b068_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b068_pricing_v2 } remove_variable = ffpa_ap_b068_pricing_v2 }
 	}
 }
 
@@ -27397,7 +27157,6 @@ ffpa_clear_auto_pm_workflow_b069 = {
 		if = { limit = { has_variable = ffpa_ap_b069_baseline } remove_variable = ffpa_ap_b069_baseline }
 		if = { limit = { has_variable = ffpa_ap_b069_success_checks } remove_variable = ffpa_ap_b069_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b069_failure_checks } remove_variable = ffpa_ap_b069_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b069_pricing_v2 } remove_variable = ffpa_ap_b069_pricing_v2 }
 	}
 }
 
@@ -27410,7 +27169,6 @@ ffpa_clear_auto_pm_workflow_b070 = {
 		if = { limit = { has_variable = ffpa_ap_b070_baseline } remove_variable = ffpa_ap_b070_baseline }
 		if = { limit = { has_variable = ffpa_ap_b070_success_checks } remove_variable = ffpa_ap_b070_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b070_failure_checks } remove_variable = ffpa_ap_b070_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b070_pricing_v2 } remove_variable = ffpa_ap_b070_pricing_v2 }
 	}
 }
 
@@ -27423,7 +27181,6 @@ ffpa_clear_auto_pm_workflow_b071 = {
 		if = { limit = { has_variable = ffpa_ap_b071_baseline } remove_variable = ffpa_ap_b071_baseline }
 		if = { limit = { has_variable = ffpa_ap_b071_success_checks } remove_variable = ffpa_ap_b071_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b071_failure_checks } remove_variable = ffpa_ap_b071_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b071_pricing_v2 } remove_variable = ffpa_ap_b071_pricing_v2 }
 	}
 }
 
@@ -27436,7 +27193,6 @@ ffpa_clear_auto_pm_workflow_b072 = {
 		if = { limit = { has_variable = ffpa_ap_b072_baseline } remove_variable = ffpa_ap_b072_baseline }
 		if = { limit = { has_variable = ffpa_ap_b072_success_checks } remove_variable = ffpa_ap_b072_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b072_failure_checks } remove_variable = ffpa_ap_b072_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b072_pricing_v2 } remove_variable = ffpa_ap_b072_pricing_v2 }
 	}
 }
 
@@ -27449,7 +27205,6 @@ ffpa_clear_auto_pm_workflow_b073 = {
 		if = { limit = { has_variable = ffpa_ap_b073_baseline } remove_variable = ffpa_ap_b073_baseline }
 		if = { limit = { has_variable = ffpa_ap_b073_success_checks } remove_variable = ffpa_ap_b073_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b073_failure_checks } remove_variable = ffpa_ap_b073_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b073_pricing_v2 } remove_variable = ffpa_ap_b073_pricing_v2 }
 	}
 }
 
@@ -27462,7 +27217,6 @@ ffpa_clear_auto_pm_workflow_b074 = {
 		if = { limit = { has_variable = ffpa_ap_b074_baseline } remove_variable = ffpa_ap_b074_baseline }
 		if = { limit = { has_variable = ffpa_ap_b074_success_checks } remove_variable = ffpa_ap_b074_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b074_failure_checks } remove_variable = ffpa_ap_b074_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b074_pricing_v2 } remove_variable = ffpa_ap_b074_pricing_v2 }
 	}
 }
 
@@ -27475,7 +27229,6 @@ ffpa_clear_auto_pm_workflow_b075 = {
 		if = { limit = { has_variable = ffpa_ap_b075_baseline } remove_variable = ffpa_ap_b075_baseline }
 		if = { limit = { has_variable = ffpa_ap_b075_success_checks } remove_variable = ffpa_ap_b075_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b075_failure_checks } remove_variable = ffpa_ap_b075_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b075_pricing_v2 } remove_variable = ffpa_ap_b075_pricing_v2 }
 	}
 }
 
@@ -27488,7 +27241,6 @@ ffpa_clear_auto_pm_workflow_b076 = {
 		if = { limit = { has_variable = ffpa_ap_b076_baseline } remove_variable = ffpa_ap_b076_baseline }
 		if = { limit = { has_variable = ffpa_ap_b076_success_checks } remove_variable = ffpa_ap_b076_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b076_failure_checks } remove_variable = ffpa_ap_b076_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b076_pricing_v2 } remove_variable = ffpa_ap_b076_pricing_v2 }
 	}
 }
 
@@ -27501,7 +27253,6 @@ ffpa_clear_auto_pm_workflow_b077 = {
 		if = { limit = { has_variable = ffpa_ap_b077_baseline } remove_variable = ffpa_ap_b077_baseline }
 		if = { limit = { has_variable = ffpa_ap_b077_success_checks } remove_variable = ffpa_ap_b077_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b077_failure_checks } remove_variable = ffpa_ap_b077_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b077_pricing_v2 } remove_variable = ffpa_ap_b077_pricing_v2 }
 	}
 }
 
@@ -27514,7 +27265,6 @@ ffpa_clear_auto_pm_workflow_b078 = {
 		if = { limit = { has_variable = ffpa_ap_b078_baseline } remove_variable = ffpa_ap_b078_baseline }
 		if = { limit = { has_variable = ffpa_ap_b078_success_checks } remove_variable = ffpa_ap_b078_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b078_failure_checks } remove_variable = ffpa_ap_b078_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b078_pricing_v2 } remove_variable = ffpa_ap_b078_pricing_v2 }
 	}
 }
 
@@ -27527,7 +27277,6 @@ ffpa_clear_auto_pm_workflow_b079 = {
 		if = { limit = { has_variable = ffpa_ap_b079_baseline } remove_variable = ffpa_ap_b079_baseline }
 		if = { limit = { has_variable = ffpa_ap_b079_success_checks } remove_variable = ffpa_ap_b079_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b079_failure_checks } remove_variable = ffpa_ap_b079_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b079_pricing_v2 } remove_variable = ffpa_ap_b079_pricing_v2 }
 	}
 }
 
@@ -27540,7 +27289,6 @@ ffpa_clear_auto_pm_workflow_b080 = {
 		if = { limit = { has_variable = ffpa_ap_b080_baseline } remove_variable = ffpa_ap_b080_baseline }
 		if = { limit = { has_variable = ffpa_ap_b080_success_checks } remove_variable = ffpa_ap_b080_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b080_failure_checks } remove_variable = ffpa_ap_b080_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b080_pricing_v2 } remove_variable = ffpa_ap_b080_pricing_v2 }
 	}
 }
 
@@ -27553,7 +27301,6 @@ ffpa_clear_auto_pm_workflow_b081 = {
 		if = { limit = { has_variable = ffpa_ap_b081_baseline } remove_variable = ffpa_ap_b081_baseline }
 		if = { limit = { has_variable = ffpa_ap_b081_success_checks } remove_variable = ffpa_ap_b081_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b081_failure_checks } remove_variable = ffpa_ap_b081_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b081_pricing_v2 } remove_variable = ffpa_ap_b081_pricing_v2 }
 	}
 }
 
@@ -27566,7 +27313,6 @@ ffpa_clear_auto_pm_workflow_b082 = {
 		if = { limit = { has_variable = ffpa_ap_b082_baseline } remove_variable = ffpa_ap_b082_baseline }
 		if = { limit = { has_variable = ffpa_ap_b082_success_checks } remove_variable = ffpa_ap_b082_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b082_failure_checks } remove_variable = ffpa_ap_b082_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b082_pricing_v2 } remove_variable = ffpa_ap_b082_pricing_v2 }
 	}
 }
 
@@ -27579,7 +27325,6 @@ ffpa_clear_auto_pm_workflow_b083 = {
 		if = { limit = { has_variable = ffpa_ap_b083_baseline } remove_variable = ffpa_ap_b083_baseline }
 		if = { limit = { has_variable = ffpa_ap_b083_success_checks } remove_variable = ffpa_ap_b083_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b083_failure_checks } remove_variable = ffpa_ap_b083_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b083_pricing_v2 } remove_variable = ffpa_ap_b083_pricing_v2 }
 	}
 }
 
@@ -27592,7 +27337,6 @@ ffpa_clear_auto_pm_workflow_b084 = {
 		if = { limit = { has_variable = ffpa_ap_b084_baseline } remove_variable = ffpa_ap_b084_baseline }
 		if = { limit = { has_variable = ffpa_ap_b084_success_checks } remove_variable = ffpa_ap_b084_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b084_failure_checks } remove_variable = ffpa_ap_b084_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b084_pricing_v2 } remove_variable = ffpa_ap_b084_pricing_v2 }
 	}
 }
 
@@ -27605,7 +27349,6 @@ ffpa_clear_auto_pm_workflow_b085 = {
 		if = { limit = { has_variable = ffpa_ap_b085_baseline } remove_variable = ffpa_ap_b085_baseline }
 		if = { limit = { has_variable = ffpa_ap_b085_success_checks } remove_variable = ffpa_ap_b085_success_checks }
 		if = { limit = { has_variable = ffpa_ap_b085_failure_checks } remove_variable = ffpa_ap_b085_failure_checks }
-		if = { limit = { has_variable = ffpa_ap_b085_pricing_v2 } remove_variable = ffpa_ap_b085_pricing_v2 }
 	}
 }
 
@@ -31505,6 +31248,9 @@ ffpa_update_auto_pm_trials = {
 					limit = { state = { has_variable = ffpa_pending_t0552 } }
 					if = {
 						limit = {
+							owner = {
+								has_variable = ffpa_auto_pm_machinery_aerospace
+							}
 							has_active_production_method = pm_civil_planes_production
 							state = {
 								can_activate_production_method = {
@@ -31512,31 +31258,14 @@ ffpa_update_auto_pm_trials = {
 									production_method = pm_rocket_probes
 								}
 							}
-							OR = {
-								AND = { state = { NOT = { has_variable = ffpa_ap_b002_pricing_v2 } }
-									owner = {
-										has_variable = ffpa_auto_pm_machinery_aerospace
-									}
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:light_fuel = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:space_assets = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
-									}
-								}
-								AND = { state = { has_variable = ffpa_ap_b002_pricing_v2 }
-									owner = {
-										has_variable = ffpa_auto_pm_machinery_aerospace
-									}
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:engines = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:aluminium = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:electroniccomponents = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:alloys = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:light_fuel = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:space_assets = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
-									}
-								}
+							cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
+							state = {
+								sg:engines = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:aluminium = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:electroniccomponents = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:alloys = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:light_fuel = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:space_assets = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
 							}
 						}
 						state = { change_variable = { name = ffpa_ap_b002_pending_months add = 1 } }
@@ -31574,6 +31303,9 @@ ffpa_update_auto_pm_trials = {
 					limit = { state = { has_variable = ffpa_pending_t0553 } }
 					if = {
 						limit = {
+							owner = {
+								has_variable = ffpa_auto_pm_machinery_aerospace
+							}
 							has_active_production_method = pm_rocket_probes
 							state = {
 								can_activate_production_method = {
@@ -31581,36 +31313,15 @@ ffpa_update_auto_pm_trials = {
 									production_method = pm_rocket_satellites
 								}
 							}
-							OR = {
-								AND = { state = { NOT = { has_variable = ffpa_ap_b002_pricing_v2 } }
-									owner = {
-										has_variable = ffpa_auto_pm_machinery_aerospace
-									}
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:engines = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:light_fuel = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:alloys = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:robotics = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:processors = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:space_assets = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
-									}
-								}
-								AND = { state = { has_variable = ffpa_ap_b002_pricing_v2 }
-									owner = {
-										has_variable = ffpa_auto_pm_machinery_aerospace
-									}
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:aluminium = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:alloys = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:engines = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:light_fuel = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:robotics = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:processors = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:space_assets = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
-									}
-								}
+							cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
+							state = {
+								sg:aluminium = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:alloys = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:engines = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:light_fuel = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:robotics = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:processors = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:space_assets = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
 							}
 						}
 						state = { change_variable = { name = ffpa_ap_b002_pending_months add = 1 } }
@@ -31648,6 +31359,9 @@ ffpa_update_auto_pm_trials = {
 					limit = { state = { has_variable = ffpa_pending_t0554 } }
 					if = {
 						limit = {
+							owner = {
+								has_variable = ffpa_auto_pm_machinery_aerospace
+							}
 							has_active_production_method = pm_rocket_satellites
 							state = {
 								can_activate_production_method = {
@@ -31655,36 +31369,15 @@ ffpa_update_auto_pm_trials = {
 									production_method = pm_rocket_spacecraft
 								}
 							}
-							OR = {
-								AND = { state = { NOT = { has_variable = ffpa_ap_b002_pricing_v2 } }
-									owner = {
-										has_variable = ffpa_auto_pm_machinery_aerospace
-									}
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:alloys = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:robotics = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:engines = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:light_fuel = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:computer = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:space_assets = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
-									}
-								}
-								AND = { state = { has_variable = ffpa_ap_b002_pricing_v2 }
-									owner = {
-										has_variable = ffpa_auto_pm_machinery_aerospace
-									}
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:aluminium = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:alloys = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:robotics = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:engines = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:light_fuel = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:computer = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:space_assets = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
-									}
-								}
+							cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
+							state = {
+								sg:aluminium = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:alloys = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:robotics = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:engines = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:light_fuel = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:computer = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:space_assets = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
 							}
 						}
 						state = { change_variable = { name = ffpa_ap_b002_pending_months add = 1 } }
@@ -32369,6 +32062,9 @@ ffpa_update_auto_pm_trials = {
 					limit = { state = { has_variable = ffpa_pending_t1757 } }
 					if = {
 						limit = {
+							owner = {
+								has_variable = ffpa_auto_pm_machinery_aerospace
+							}
 							has_active_production_method = pm_rocket_probes
 							state = {
 								can_activate_production_method = {
@@ -32377,33 +32073,15 @@ ffpa_update_auto_pm_trials = {
 								}
 							}
 							OR = {
-								AND = { state = { NOT = { has_variable = ffpa_ap_b002_pricing_v2 } }
-									owner = {
-										has_variable = ffpa_auto_pm_machinery_aerospace
-									}
-									OR = {
-										AND = { weekly_profit <= 0 is_subsidized = no }
-										cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
-										state = { sg:light_fuel = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-									}
-									state = { sg:space_assets = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
-								}
-								AND = { state = { has_variable = ffpa_ap_b002_pricing_v2 }
-									owner = {
-										has_variable = ffpa_auto_pm_machinery_aerospace
-									}
-									OR = {
-										AND = { weekly_profit <= 0 is_subsidized = no }
-										cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
-										state = { sg:engines = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:aluminium = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:electroniccomponents = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:alloys = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:light_fuel = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-									}
-									state = { sg:space_assets = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
-								}
+								AND = { weekly_profit <= 0 is_subsidized = no }
+								cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
+								state = { sg:engines = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+								state = { sg:aluminium = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+								state = { sg:electroniccomponents = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+								state = { sg:alloys = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+								state = { sg:light_fuel = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 							}
+							state = { sg:space_assets = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
 						}
 						state = { change_variable = { name = ffpa_ap_b002_pending_months add = 1 } }
 						if = {
@@ -32440,6 +32118,9 @@ ffpa_update_auto_pm_trials = {
 					limit = { state = { has_variable = ffpa_pending_t1758 } }
 					if = {
 						limit = {
+							owner = {
+								has_variable = ffpa_auto_pm_machinery_aerospace
+							}
 							has_active_production_method = pm_rocket_satellites
 							state = {
 								can_activate_production_method = {
@@ -32448,38 +32129,16 @@ ffpa_update_auto_pm_trials = {
 								}
 							}
 							OR = {
-								AND = { state = { NOT = { has_variable = ffpa_ap_b002_pricing_v2 } }
-									owner = {
-										has_variable = ffpa_auto_pm_machinery_aerospace
-									}
-									OR = {
-										AND = { weekly_profit <= 0 is_subsidized = no }
-										cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
-										state = { sg:engines = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:light_fuel = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:alloys = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:robotics = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:processors = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-									}
-									state = { sg:space_assets = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
-								}
-								AND = { state = { has_variable = ffpa_ap_b002_pricing_v2 }
-									owner = {
-										has_variable = ffpa_auto_pm_machinery_aerospace
-									}
-									OR = {
-										AND = { weekly_profit <= 0 is_subsidized = no }
-										cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
-										state = { sg:aluminium = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:alloys = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:engines = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:light_fuel = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:robotics = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:processors = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-									}
-									state = { sg:space_assets = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
-								}
+								AND = { weekly_profit <= 0 is_subsidized = no }
+								cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
+								state = { sg:aluminium = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+								state = { sg:alloys = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+								state = { sg:engines = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+								state = { sg:light_fuel = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+								state = { sg:robotics = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+								state = { sg:processors = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 							}
+							state = { sg:space_assets = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
 						}
 						state = { change_variable = { name = ffpa_ap_b002_pending_months add = 1 } }
 						if = {
@@ -32516,6 +32175,9 @@ ffpa_update_auto_pm_trials = {
 					limit = { state = { has_variable = ffpa_pending_t1759 } }
 					if = {
 						limit = {
+							owner = {
+								has_variable = ffpa_auto_pm_machinery_aerospace
+							}
 							has_active_production_method = pm_rocket_spacecraft
 							state = {
 								can_activate_production_method = {
@@ -32524,38 +32186,16 @@ ffpa_update_auto_pm_trials = {
 								}
 							}
 							OR = {
-								AND = { state = { NOT = { has_variable = ffpa_ap_b002_pricing_v2 } }
-									owner = {
-										has_variable = ffpa_auto_pm_machinery_aerospace
-									}
-									OR = {
-										AND = { weekly_profit <= 0 is_subsidized = no }
-										cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
-										state = { sg:alloys = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:robotics = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:engines = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:light_fuel = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:computer = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-									}
-									state = { sg:space_assets = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
-								}
-								AND = { state = { has_variable = ffpa_ap_b002_pricing_v2 }
-									owner = {
-										has_variable = ffpa_auto_pm_machinery_aerospace
-									}
-									OR = {
-										AND = { weekly_profit <= 0 is_subsidized = no }
-										cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
-										state = { sg:aluminium = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:alloys = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:robotics = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:engines = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:light_fuel = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:computer = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-									}
-									state = { sg:space_assets = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
-								}
+								AND = { weekly_profit <= 0 is_subsidized = no }
+								cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
+								state = { sg:aluminium = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+								state = { sg:alloys = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+								state = { sg:robotics = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+								state = { sg:engines = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+								state = { sg:light_fuel = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+								state = { sg:computer = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 							}
+							state = { sg:space_assets = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
 						}
 						state = { change_variable = { name = ffpa_ap_b002_pending_months add = 1 } }
 						if = {
@@ -32884,16 +32524,11 @@ ffpa_update_auto_pm_trials = {
 					else_if = {
 						limit = {
 							state = { OR = {
-								AND = { NOT = { has_variable = ffpa_ap_b002_pricing_v2 } OR = {
-									sg:light_fuel = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-								} }
-								AND = { has_variable = ffpa_ap_b002_pricing_v2 OR = {
 								sg:engines = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
 								sg:aluminium = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
 								sg:electroniccomponents = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
 								sg:alloys = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
 								sg:light_fuel = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-								} }
 							} }
 						}
 						state = { activate_production_method = { building_type = building_aircraft_industry production_method = pm_civil_planes_production } }
@@ -33008,21 +32643,12 @@ ffpa_update_auto_pm_trials = {
 					else_if = {
 						limit = {
 							state = { OR = {
-								AND = { NOT = { has_variable = ffpa_ap_b002_pricing_v2 } OR = {
-									sg:engines = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-									sg:light_fuel = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-									sg:alloys = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-									sg:robotics = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-									sg:processors = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-								} }
-								AND = { has_variable = ffpa_ap_b002_pricing_v2 OR = {
 								sg:aluminium = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
 								sg:alloys = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
 								sg:engines = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
 								sg:light_fuel = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
 								sg:robotics = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
 								sg:processors = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-								} }
 							} }
 						}
 						state = { activate_production_method = { building_type = building_aircraft_industry production_method = pm_rocket_probes } }
@@ -33137,21 +32763,12 @@ ffpa_update_auto_pm_trials = {
 					else_if = {
 						limit = {
 							state = { OR = {
-								AND = { NOT = { has_variable = ffpa_ap_b002_pricing_v2 } OR = {
-									sg:alloys = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-									sg:robotics = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-									sg:engines = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-									sg:light_fuel = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-									sg:computer = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-								} }
-								AND = { has_variable = ffpa_ap_b002_pricing_v2 OR = {
 								sg:aluminium = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
 								sg:alloys = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
 								sg:robotics = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
 								sg:engines = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
 								sg:light_fuel = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
 								sg:computer = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-								} }
 							} }
 						}
 						state = { activate_production_method = { building_type = building_aircraft_industry production_method = pm_rocket_satellites } }
@@ -34055,17 +33672,8 @@ ffpa_update_auto_pm_trials = {
 					else_if = {
 						limit = {
 							state = { OR = {
-								AND = { NOT = { has_variable = ffpa_ap_b002_pricing_v2 } OR = {
-									sg:aluminium = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-									sg:electroniccomponents = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-									sg:engines = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-									sg:glass = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-									sg:plastics = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-								} }
-								AND = { has_variable = ffpa_ap_b002_pricing_v2 OR = {
 								sg:glass = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
 								sg:plastics = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-								} }
 							} }
 						}
 						state = { activate_production_method = { building_type = building_aircraft_industry production_method = pm_rocket_probes } }
@@ -34180,12 +33788,7 @@ ffpa_update_auto_pm_trials = {
 					else_if = {
 						limit = {
 							state = { OR = {
-								AND = { NOT = { has_variable = ffpa_ap_b002_pricing_v2 } OR = {
-									sg:electroniccomponents = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-								} }
-								AND = { has_variable = ffpa_ap_b002_pricing_v2 OR = {
 								sg:electroniccomponents = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-								} }
 							} }
 						}
 						state = { activate_production_method = { building_type = building_aircraft_industry production_method = pm_rocket_satellites } }
@@ -34300,12 +33903,7 @@ ffpa_update_auto_pm_trials = {
 					else_if = {
 						limit = {
 							state = { OR = {
-								AND = { NOT = { has_variable = ffpa_ap_b002_pricing_v2 } OR = {
-									sg:processors = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-								} }
-								AND = { has_variable = ffpa_ap_b002_pricing_v2 OR = {
 								sg:processors = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-								} }
 							} }
 						}
 						state = { activate_production_method = { building_type = building_aircraft_industry production_method = pm_rocket_spacecraft } }
@@ -39413,6 +39011,9 @@ ffpa_update_auto_pm_trials = {
 					limit = { state = { has_variable = ffpa_pending_t1069 } }
 					if = {
 						limit = {
+							owner = {
+								has_variable = zw_var_auto_pm_automation_basic
+							}
 							has_active_production_method = pm_automation_disabled
 							state = {
 								can_activate_production_method = {
@@ -39420,28 +39021,11 @@ ffpa_update_auto_pm_trials = {
 									production_method = pm_rotary_valve_engine_building_arms_industry
 								}
 							}
-							OR = {
-								AND = { state = { NOT = { has_variable = ffpa_ap_b005_pricing_v2 } }
-									owner = {
-										has_variable = zw_var_auto_pm_automation_basic
-									}
-									state = { zw_trigger_aaap_state_workforce_low = yes }
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:coal = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-									}
-								}
-								AND = { state = { has_variable = ffpa_ap_b005_pricing_v2 }
-									owner = {
-										has_variable = zw_var_auto_pm_automation_basic
-									}
-									state = { zw_trigger_aaap_state_workforce_low = yes }
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:tools = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:coal = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-									}
-								}
+							state = { zw_trigger_aaap_state_workforce_low = yes }
+							cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
+							state = {
+								sg:tools = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:coal = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
 							}
 						}
 						state = { change_variable = { name = ffpa_ap_b005_pending_months add = 1 } }
@@ -44600,6 +44184,9 @@ ffpa_update_auto_pm_trials = {
 					limit = { state = { has_variable = ffpa_pending_t1086 } }
 					if = {
 						limit = {
+							owner = {
+								has_variable = zw_var_auto_pm_automation_basic
+							}
 							has_active_production_method = pm_automation_disabled
 							state = {
 								can_activate_production_method = {
@@ -44607,28 +44194,11 @@ ffpa_update_auto_pm_trials = {
 									production_method = pm_rotary_valve_engine_building_arms_industry
 								}
 							}
-							OR = {
-								AND = { state = { NOT = { has_variable = ffpa_ap_b007_pricing_v2 } }
-									owner = {
-										has_variable = zw_var_auto_pm_automation_basic
-									}
-									state = { zw_trigger_aaap_state_workforce_low = yes }
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:coal = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-									}
-								}
-								AND = { state = { has_variable = ffpa_ap_b007_pricing_v2 }
-									owner = {
-										has_variable = zw_var_auto_pm_automation_basic
-									}
-									state = { zw_trigger_aaap_state_workforce_low = yes }
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:tools = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:coal = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-									}
-								}
+							state = { zw_trigger_aaap_state_workforce_low = yes }
+							cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
+							state = {
+								sg:tools = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:coal = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
 							}
 						}
 						state = { change_variable = { name = ffpa_ap_b007_pending_months add = 1 } }
@@ -93302,6 +92872,9 @@ ffpa_update_auto_pm_trials = {
 					limit = { state = { has_variable = ffpa_pending_t1530 } }
 					if = {
 						limit = {
+							owner = {
+								has_variable = zw_var_auto_pm_automation_electric
+							}
 							has_active_production_method = pm_unrefrigerated
 							state = {
 								can_activate_production_method = {
@@ -93309,28 +92882,11 @@ ffpa_update_auto_pm_trials = {
 									production_method = pm_refrigerated_storage_building_fishing_wharf
 								}
 							}
-							OR = {
-								AND = { state = { NOT = { has_variable = ffpa_ap_b028_pricing_v2 } }
-									owner = {
-										has_variable = zw_var_auto_pm_automation_electric
-									}
-									state = { zw_trigger_aaap_state_workforce_low = yes }
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:electricity = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-									}
-								}
-								AND = { state = { has_variable = ffpa_ap_b028_pricing_v2 }
-									owner = {
-										has_variable = zw_var_auto_pm_automation_electric
-									}
-									state = { zw_trigger_aaap_state_workforce_low = yes }
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:electricity = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:copper = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-									}
-								}
+							state = { zw_trigger_aaap_state_workforce_low = yes }
+							cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
+							state = {
+								sg:electricity = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:copper = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
 							}
 						}
 						state = { change_variable = { name = ffpa_ap_b028_pending_months add = 1 } }
@@ -94503,6 +94059,9 @@ ffpa_update_auto_pm_trials = {
 					limit = { state = { has_variable = ffpa_pending_t0003 } }
 					if = {
 						limit = {
+							owner = {
+								has_variable = zw_var_auto_pm_building_food_industry
+							}
 							has_active_production_method = pm_patent_stills
 							state = {
 								can_activate_production_method = {
@@ -94510,41 +94069,17 @@ ffpa_update_auto_pm_trials = {
 									production_method = pm_beverages_cola
 								}
 							}
-							OR = {
-								AND = { state = { NOT = { has_variable = ffpa_ap_b029_pricing_v2 } }
-									owner = {
-										has_variable = zw_var_auto_pm_building_food_industry
-									}
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:sugar = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:glass = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:fruit = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:pharmaceuticals = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										OR = {
-											sg:wine = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
-											sg:coffee = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
-											sg:tea = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
-										}
-									}
-								}
-								AND = { state = { has_variable = ffpa_ap_b029_pricing_v2 }
-									owner = {
-										has_variable = zw_var_auto_pm_building_food_industry
-									}
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:sugar = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:glass = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:fruit = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:pharmaceuticals = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										OR = {
-											sg:liquor = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
-											sg:wine = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
-											sg:coffee = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
-											sg:tea = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
-										}
-									}
+							cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
+							state = {
+								sg:sugar = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:glass = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:fruit = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:pharmaceuticals = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								OR = {
+									sg:liquor = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
+									sg:wine = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
+									sg:coffee = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
+									sg:tea = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
 								}
 							}
 						}
@@ -95708,6 +95243,9 @@ ffpa_update_auto_pm_trials = {
 					limit = { state = { has_variable = ffpa_pending_t0806 } }
 					if = {
 						limit = {
+							owner = {
+								has_variable = zw_var_auto_pm_building_food_industry
+							}
 							has_active_production_method = pm_disabled_distillery
 							state = {
 								can_activate_production_method = {
@@ -95715,28 +95253,11 @@ ffpa_update_auto_pm_trials = {
 									production_method = pm_pot_stills
 								}
 							}
-							OR = {
-								AND = { state = { NOT = { has_variable = ffpa_ap_b029_pricing_v2 } }
-									owner = {
-										has_variable = zw_var_auto_pm_building_food_industry
-									}
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:sugar = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:liquor = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
-									}
-								}
-								AND = { state = { has_variable = ffpa_ap_b029_pricing_v2 }
-									owner = {
-										has_variable = zw_var_auto_pm_building_food_industry
-									}
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:sugar = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:glass = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:liquor = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
-									}
-								}
+							cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
+							state = {
+								sg:sugar = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:glass = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:liquor = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
 							}
 						}
 						state = { change_variable = { name = ffpa_ap_b029_pending_months add = 1 } }
@@ -95774,6 +95295,9 @@ ffpa_update_auto_pm_trials = {
 					limit = { state = { has_variable = ffpa_pending_t0807 } }
 					if = {
 						limit = {
+							owner = {
+								has_variable = zw_var_auto_pm_building_food_industry
+							}
 							has_active_production_method = pm_pot_stills
 							state = {
 								can_activate_production_method = {
@@ -95782,30 +95306,12 @@ ffpa_update_auto_pm_trials = {
 								}
 							}
 							OR = {
-								AND = { state = { NOT = { has_variable = ffpa_ap_b029_pricing_v2 } }
-									owner = {
-										has_variable = zw_var_auto_pm_building_food_industry
-									}
-									OR = {
-										AND = { weekly_profit <= 0 is_subsidized = no }
-										cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
-										state = { sg:sugar = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-									}
-									state = { sg:liquor = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
-								}
-								AND = { state = { has_variable = ffpa_ap_b029_pricing_v2 }
-									owner = {
-										has_variable = zw_var_auto_pm_building_food_industry
-									}
-									OR = {
-										AND = { weekly_profit <= 0 is_subsidized = no }
-										cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
-										state = { sg:sugar = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:glass = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-									}
-									state = { sg:liquor = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
-								}
+								AND = { weekly_profit <= 0 is_subsidized = no }
+								cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
+								state = { sg:sugar = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+								state = { sg:glass = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 							}
+							state = { sg:liquor = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
 						}
 						state = { change_variable = { name = ffpa_ap_b029_pending_months add = 1 } }
 						if = {
@@ -95842,6 +95348,9 @@ ffpa_update_auto_pm_trials = {
 					limit = { state = { has_variable = ffpa_pending_t0808 } }
 					if = {
 						limit = {
+							owner = {
+								has_variable = zw_var_auto_pm_building_food_industry
+							}
 							has_active_production_method = pm_pot_stills
 							state = {
 								can_activate_production_method = {
@@ -95849,27 +95358,10 @@ ffpa_update_auto_pm_trials = {
 									production_method = pm_patent_stills
 								}
 							}
-							OR = {
-								AND = { state = { NOT = { has_variable = ffpa_ap_b029_pricing_v2 } }
-									owner = {
-										has_variable = zw_var_auto_pm_building_food_industry
-									}
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:glass = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:liquor = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
-									}
-								}
-								AND = { state = { has_variable = ffpa_ap_b029_pricing_v2 }
-									owner = {
-										has_variable = zw_var_auto_pm_building_food_industry
-									}
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:copper = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:liquor = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
-									}
-								}
+							cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
+							state = {
+								sg:copper = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:liquor = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
 							}
 						}
 						state = { change_variable = { name = ffpa_ap_b029_pending_months add = 1 } }
@@ -95907,6 +95399,9 @@ ffpa_update_auto_pm_trials = {
 					limit = { state = { has_variable = ffpa_pending_t0809 } }
 					if = {
 						limit = {
+							owner = {
+								has_variable = zw_var_auto_pm_building_food_industry
+							}
 							has_active_production_method = pm_patent_stills
 							state = {
 								can_activate_production_method = {
@@ -95915,29 +95410,11 @@ ffpa_update_auto_pm_trials = {
 								}
 							}
 							OR = {
-								AND = { state = { NOT = { has_variable = ffpa_ap_b029_pricing_v2 } }
-									owner = {
-										has_variable = zw_var_auto_pm_building_food_industry
-									}
-									OR = {
-										AND = { weekly_profit <= 0 is_subsidized = no }
-										cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
-										state = { sg:glass = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-									}
-									state = { sg:liquor = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
-								}
-								AND = { state = { has_variable = ffpa_ap_b029_pricing_v2 }
-									owner = {
-										has_variable = zw_var_auto_pm_building_food_industry
-									}
-									OR = {
-										AND = { weekly_profit <= 0 is_subsidized = no }
-										cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
-										state = { sg:copper = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-									}
-									state = { sg:liquor = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
-								}
+								AND = { weekly_profit <= 0 is_subsidized = no }
+								cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
+								state = { sg:copper = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 							}
+							state = { sg:liquor = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
 						}
 						state = { change_variable = { name = ffpa_ap_b029_pending_months add = 1 } }
 						if = {
@@ -95974,6 +95451,9 @@ ffpa_update_auto_pm_trials = {
 					limit = { state = { has_variable = ffpa_pending_t0810 } }
 					if = {
 						limit = {
+							owner = {
+								has_variable = zw_var_auto_pm_building_food_industry
+							}
 							has_active_production_method = pm_beverages_cola
 							state = {
 								can_activate_production_method = {
@@ -95982,40 +95462,17 @@ ffpa_update_auto_pm_trials = {
 								}
 							}
 							OR = {
-								AND = { state = { NOT = { has_variable = ffpa_ap_b029_pricing_v2 } }
-									owner = {
-										has_variable = zw_var_auto_pm_building_food_industry
-									}
-									OR = {
-										AND = { weekly_profit <= 0 is_subsidized = no }
-										cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
-										state = { sg:sugar = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:glass = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:fruit = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:pharmaceuticals = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-									}
-									state = { sg:wine = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
-									state = { sg:coffee = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
-									state = { sg:tea = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
-								}
-								AND = { state = { has_variable = ffpa_ap_b029_pricing_v2 }
-									owner = {
-										has_variable = zw_var_auto_pm_building_food_industry
-									}
-									OR = {
-										AND = { weekly_profit <= 0 is_subsidized = no }
-										cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
-										state = { sg:sugar = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:glass = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:fruit = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:pharmaceuticals = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-									}
-									state = { sg:liquor = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
-									state = { sg:wine = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
-									state = { sg:coffee = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
-									state = { sg:tea = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
-								}
+								AND = { weekly_profit <= 0 is_subsidized = no }
+								cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
+								state = { sg:sugar = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+								state = { sg:glass = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+								state = { sg:fruit = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+								state = { sg:pharmaceuticals = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 							}
+							state = { sg:liquor = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
+							state = { sg:wine = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
+							state = { sg:coffee = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
+							state = { sg:tea = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
 						}
 						state = { change_variable = { name = ffpa_ap_b029_pending_months add = 1 } }
 						if = {
@@ -96052,6 +95509,9 @@ ffpa_update_auto_pm_trials = {
 					limit = { state = { has_variable = ffpa_pending_t0811 } }
 					if = {
 						limit = {
+							owner = {
+								has_variable = zw_var_auto_pm_automation_electric
+							}
 							has_active_production_method = pm_manual_dough_processing
 							state = {
 								can_activate_production_method = {
@@ -96059,29 +95519,12 @@ ffpa_update_auto_pm_trials = {
 									production_method = pm_automated_bakery
 								}
 							}
-							OR = {
-								AND = { state = { NOT = { has_variable = ffpa_ap_b029_pricing_v2 } }
-									owner = {
-										has_variable = zw_var_auto_pm_automation_basic
-									}
-									state = { zw_trigger_aaap_state_workforce_low = yes }
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:tools = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-									}
-								}
-								AND = { state = { has_variable = ffpa_ap_b029_pricing_v2 }
-									owner = {
-										has_variable = zw_var_auto_pm_automation_electric
-									}
-									state = { zw_trigger_aaap_state_workforce_low = yes }
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:electricity = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:copper = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:tools = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-									}
-								}
+							state = { zw_trigger_aaap_state_workforce_low = yes }
+							cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
+							state = {
+								sg:electricity = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:copper = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:tools = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
 							}
 						}
 						state = { change_variable = { name = ffpa_ap_b029_pending_months add = 1 } }
@@ -96462,18 +95905,10 @@ ffpa_update_auto_pm_trials = {
 					else_if = {
 						limit = {
 							state = { OR = {
-								AND = { NOT = { has_variable = ffpa_ap_b029_pricing_v2 } OR = {
-									sg:sugar = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-									sg:glass = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-									sg:fruit = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-									sg:pharmaceuticals = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-								} }
-								AND = { has_variable = ffpa_ap_b029_pricing_v2 OR = {
 								sg:sugar = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
 								sg:glass = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
 								sg:fruit = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
 								sg:pharmaceuticals = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-								} }
 							} }
 						}
 						state = { activate_production_method = { building_type = building_food_industry production_method = pm_patent_stills } }
@@ -98606,13 +98041,8 @@ ffpa_update_auto_pm_trials = {
 					else_if = {
 						limit = {
 							state = { OR = {
-								AND = { NOT = { has_variable = ffpa_ap_b029_pricing_v2 } OR = {
-									sg:sugar = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-								} }
-								AND = { has_variable = ffpa_ap_b029_pricing_v2 OR = {
 								sg:sugar = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
 								sg:glass = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-								} }
 							} }
 						}
 						state = { activate_production_method = { building_type = building_food_industry production_method = pm_disabled_distillery } }
@@ -98830,12 +98260,7 @@ ffpa_update_auto_pm_trials = {
 					else_if = {
 						limit = {
 							state = { OR = {
-								AND = { NOT = { has_variable = ffpa_ap_b029_pricing_v2 } OR = {
-									sg:glass = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-								} }
-								AND = { has_variable = ffpa_ap_b029_pricing_v2 OR = {
 								sg:copper = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-								} }
 							} }
 						}
 						state = { activate_production_method = { building_type = building_food_industry production_method = pm_pot_stills } }
@@ -99053,9 +98478,7 @@ ffpa_update_auto_pm_trials = {
 					else_if = {
 						limit = {
 							state = { OR = {
-								AND = { has_variable = ffpa_ap_b029_pricing_v2 OR = {
 								sg:copper = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-								} }
 							} }
 						}
 						state = { activate_production_method = { building_type = building_food_industry production_method = pm_beverages_cola } }
@@ -143692,6 +143115,9 @@ ffpa_update_auto_pm_trials = {
 					limit = { state = { has_variable = ffpa_pending_t0159 } }
 					if = {
 						limit = {
+							owner = {
+								has_variable = zw_var_auto_pm_building_munition_plant
+							}
 							has_active_production_method = pm_explosive_shells
 							state = {
 								can_activate_production_method = {
@@ -143699,32 +143125,13 @@ ffpa_update_auto_pm_trials = {
 									production_method = pm_precised_shells
 								}
 							}
-							OR = {
-								AND = { state = { NOT = { has_variable = ffpa_ap_b049_pricing_v2 } }
-									owner = {
-										has_variable = zw_var_auto_pm_building_munition_plant
-									}
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:explosives = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:steel = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:electroniccomponents = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:ammunition = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
-									}
-								}
-								AND = { state = { has_variable = ffpa_ap_b049_pricing_v2 }
-									owner = {
-										has_variable = zw_var_auto_pm_building_munition_plant
-									}
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:explosives = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:lead = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:steel = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:electroniccomponents = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:ammunition = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
-									}
-								}
+							cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
+							state = {
+								sg:explosives = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:lead = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:steel = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:electroniccomponents = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:ammunition = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
 							}
 						}
 						state = { change_variable = { name = ffpa_ap_b049_pending_months add = 1 } }
@@ -144212,6 +143619,9 @@ ffpa_update_auto_pm_trials = {
 					limit = { state = { has_variable = ffpa_pending_t1096 } }
 					if = {
 						limit = {
+							owner = {
+								has_variable = zw_var_auto_pm_building_munition_plant
+							}
 							has_active_production_method = pm_percussion_caps
 							state = {
 								can_activate_production_method = {
@@ -144219,30 +143629,12 @@ ffpa_update_auto_pm_trials = {
 									production_method = pm_explosive_shells
 								}
 							}
-							OR = {
-								AND = { state = { NOT = { has_variable = ffpa_ap_b049_pricing_v2 } }
-									owner = {
-										has_variable = zw_var_auto_pm_building_munition_plant
-									}
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:explosives = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:lead = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:ammunition = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
-									}
-								}
-								AND = { state = { has_variable = ffpa_ap_b049_pricing_v2 }
-									owner = {
-										has_variable = zw_var_auto_pm_building_munition_plant
-									}
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:explosives = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:lead = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:copper = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:ammunition = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
-									}
-								}
+							cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
+							state = {
+								sg:explosives = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:lead = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:copper = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:ammunition = { state_goods_pricier > ffpa_auto_pm_output_price_floor }
 							}
 						}
 						state = { change_variable = { name = ffpa_ap_b049_pending_months add = 1 } }
@@ -144280,6 +143672,9 @@ ffpa_update_auto_pm_trials = {
 					limit = { state = { has_variable = ffpa_pending_t1097 } }
 					if = {
 						limit = {
+							owner = {
+								has_variable = zw_var_auto_pm_building_munition_plant
+							}
 							has_active_production_method = pm_explosive_shells
 							state = {
 								can_activate_production_method = {
@@ -144288,32 +143683,13 @@ ffpa_update_auto_pm_trials = {
 								}
 							}
 							OR = {
-								AND = { state = { NOT = { has_variable = ffpa_ap_b049_pricing_v2 } }
-									owner = {
-										has_variable = zw_var_auto_pm_building_munition_plant
-									}
-									OR = {
-										AND = { weekly_profit <= 0 is_subsidized = no }
-										cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
-										state = { sg:explosives = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:lead = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-									}
-									state = { sg:ammunition = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
-								}
-								AND = { state = { has_variable = ffpa_ap_b049_pricing_v2 }
-									owner = {
-										has_variable = zw_var_auto_pm_building_munition_plant
-									}
-									OR = {
-										AND = { weekly_profit <= 0 is_subsidized = no }
-										cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
-										state = { sg:explosives = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:lead = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:copper = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-									}
-									state = { sg:ammunition = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
-								}
+								AND = { weekly_profit <= 0 is_subsidized = no }
+								cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
+								state = { sg:explosives = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+								state = { sg:lead = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+								state = { sg:copper = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 							}
+							state = { sg:ammunition = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
 						}
 						state = { change_variable = { name = ffpa_ap_b049_pending_months add = 1 } }
 						if = {
@@ -144350,6 +143726,9 @@ ffpa_update_auto_pm_trials = {
 					limit = { state = { has_variable = ffpa_pending_t1098 } }
 					if = {
 						limit = {
+							owner = {
+								has_variable = zw_var_auto_pm_building_munition_plant
+							}
 							has_active_production_method = pm_precised_shells
 							state = {
 								can_activate_production_method = {
@@ -144358,34 +143737,14 @@ ffpa_update_auto_pm_trials = {
 								}
 							}
 							OR = {
-								AND = { state = { NOT = { has_variable = ffpa_ap_b049_pricing_v2 } }
-									owner = {
-										has_variable = zw_var_auto_pm_building_munition_plant
-									}
-									OR = {
-										AND = { weekly_profit <= 0 is_subsidized = no }
-										cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
-										state = { sg:explosives = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:steel = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:electroniccomponents = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-									}
-									state = { sg:ammunition = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
-								}
-								AND = { state = { has_variable = ffpa_ap_b049_pricing_v2 }
-									owner = {
-										has_variable = zw_var_auto_pm_building_munition_plant
-									}
-									OR = {
-										AND = { weekly_profit <= 0 is_subsidized = no }
-										cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
-										state = { sg:explosives = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:lead = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:steel = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-										state = { sg:electroniccomponents = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
-									}
-									state = { sg:ammunition = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
-								}
+								AND = { weekly_profit <= 0 is_subsidized = no }
+								cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves
+								state = { sg:explosives = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+								state = { sg:lead = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+								state = { sg:steel = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
+								state = { sg:electroniccomponents = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }
 							}
+							state = { sg:ammunition = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }
 						}
 						state = { change_variable = { name = ffpa_ap_b049_pending_months add = 1 } }
 						if = {
@@ -144475,6 +143834,9 @@ ffpa_update_auto_pm_trials = {
 					limit = { state = { has_variable = ffpa_pending_t1100 } }
 					if = {
 						limit = {
+							owner = {
+								has_variable = zw_var_auto_pm_automation_basic
+							}
 							has_active_production_method = pm_automation_disabled
 							state = {
 								can_activate_production_method = {
@@ -144482,28 +143844,11 @@ ffpa_update_auto_pm_trials = {
 									production_method = pm_rotary_valve_engine_building_munition_plant
 								}
 							}
-							OR = {
-								AND = { state = { NOT = { has_variable = ffpa_ap_b049_pricing_v2 } }
-									owner = {
-										has_variable = zw_var_auto_pm_automation_basic
-									}
-									state = { zw_trigger_aaap_state_workforce_low = yes }
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:coal = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-									}
-								}
-								AND = { state = { has_variable = ffpa_ap_b049_pricing_v2 }
-									owner = {
-										has_variable = zw_var_auto_pm_automation_basic
-									}
-									state = { zw_trigger_aaap_state_workforce_low = yes }
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:tools = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:coal = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-									}
-								}
+							state = { zw_trigger_aaap_state_workforce_low = yes }
+							cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
+							state = {
+								sg:tools = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:coal = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
 							}
 						}
 						state = { change_variable = { name = ffpa_ap_b049_pending_months add = 1 } }
@@ -144704,17 +144049,10 @@ ffpa_update_auto_pm_trials = {
 					else_if = {
 						limit = {
 							state = { OR = {
-								AND = { NOT = { has_variable = ffpa_ap_b049_pricing_v2 } OR = {
-									sg:explosives = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-									sg:steel = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-									sg:electroniccomponents = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-								} }
-								AND = { has_variable = ffpa_ap_b049_pricing_v2 OR = {
 								sg:explosives = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
 								sg:lead = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
 								sg:steel = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
 								sg:electroniccomponents = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-								} }
 							} }
 						}
 						state = { activate_production_method = { building_type = building_munition_plant production_method = pm_explosive_shells } }
@@ -145395,15 +144733,9 @@ ffpa_update_auto_pm_trials = {
 					else_if = {
 						limit = {
 							state = { OR = {
-								AND = { NOT = { has_variable = ffpa_ap_b049_pricing_v2 } OR = {
-									sg:explosives = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-									sg:lead = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-								} }
-								AND = { has_variable = ffpa_ap_b049_pricing_v2 OR = {
 								sg:explosives = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
 								sg:lead = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
 								sg:copper = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-								} }
 							} }
 						}
 						state = { activate_production_method = { building_type = building_munition_plant production_method = pm_percussion_caps } }
@@ -145621,9 +144953,7 @@ ffpa_update_auto_pm_trials = {
 					else_if = {
 						limit = {
 							state = { OR = {
-								AND = { has_variable = ffpa_ap_b049_pricing_v2 OR = {
 								sg:copper = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }
-								} }
 							} }
 						}
 						state = { activate_production_method = { building_type = building_munition_plant production_method = pm_precised_shells } }
@@ -217912,6 +217242,9 @@ ffpa_update_auto_pm_trials = {
 					limit = { state = { has_variable = ffpa_pending_t1545 } }
 					if = {
 						limit = {
+							owner = {
+								has_variable = zw_var_auto_pm_automation_electric
+							}
 							has_active_production_method = pm_unrefrigerated
 							state = {
 								can_activate_production_method = {
@@ -217919,28 +217252,11 @@ ffpa_update_auto_pm_trials = {
 									production_method = pm_refrigerated_storage_building_whaling_station
 								}
 							}
-							OR = {
-								AND = { state = { NOT = { has_variable = ffpa_ap_b084_pricing_v2 } }
-									owner = {
-										has_variable = zw_var_auto_pm_automation_electric
-									}
-									state = { zw_trigger_aaap_state_workforce_low = yes }
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:electricity = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-									}
-								}
-								AND = { state = { has_variable = ffpa_ap_b084_pricing_v2 }
-									owner = {
-										has_variable = zw_var_auto_pm_automation_electric
-									}
-									state = { zw_trigger_aaap_state_workforce_low = yes }
-									cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
-									state = {
-										sg:electricity = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-										sg:copper = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
-									}
-								}
+							state = { zw_trigger_aaap_state_workforce_low = yes }
+							cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves
+							state = {
+								sg:electricity = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
+								sg:copper = { state_goods_pricier < ffpa_auto_pm_hold_input_price }
 							}
 						}
 						state = { change_variable = { name = ffpa_ap_b084_pending_months add = 1 } }

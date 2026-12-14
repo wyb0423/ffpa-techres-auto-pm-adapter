@@ -87,3 +87,87 @@ function Get-AutoPmInputs {
     }
     [pscustomobject]@{ Files = $files; Sources = $sources }
 }
+
+function Get-TopBlocks {
+    param([string]$Path, [string]$Kind)
+
+    $text = Get-Content -LiteralPath $Path -Raw
+    $text = [regex]::Replace($text, '(?m)#.*$', '')
+    $pattern = "(?m)^\s*((?:(?:INJECT|REPLACE|REPLACE_OR_CREATE):)?${Kind}_[A-Za-z0-9_-]+)\s*=\s*\{"
+    foreach ($match in [regex]::Matches($text, $pattern)) {
+        $open = $text.IndexOf('{', $match.Index)
+        $depth = 0
+        $end = $open
+        for ($i = $open; $i -lt $text.Length; $i++) {
+            if ($text[$i] -eq '{') { $depth++ }
+            elseif ($text[$i] -eq '}') {
+                $depth--
+                if ($depth -eq 0) { $end = $i; break }
+            }
+        }
+        if ($depth -ne 0) { throw "Unclosed definition $($match.Groups[1].Value) in $Path" }
+        [pscustomobject]@{
+            RawKey = $match.Groups[1].Value
+            Key = ($match.Groups[1].Value -replace '^(INJECT|REPLACE|REPLACE_OR_CREATE):', '')
+            Body = $text.Substring($open + 1, $end - $open - 1)
+            Path = $Path
+        }
+    }
+}
+
+function Get-ListIds {
+    param([string]$Body, [string]$Field, [string]$Prefix)
+
+    $match = [regex]::Match($Body, "(?s)\b${Field}\s*=\s*\{(.*?)\}")
+    if (-not $match.Success) { return @() }
+    @([regex]::Matches($match.Groups[1].Value, "\b${Prefix}[A-Za-z0-9_-]+\b") | ForEach-Object Value)
+}
+
+function Read-Database {
+    param($SourceMap, [string]$Directory, [string]$Kind)
+
+    $database = [ordered]@{}
+    $sourceMap.Files[$Directory] | ForEach-Object {
+        Get-TopBlocks -Path $_.FullName -Kind $Kind | ForEach-Object {
+            $database[$_.Key] = $_
+        }
+    }
+    $database
+}
+
+function Apply-Operations {
+    param(
+        $SourceMap,
+        [System.Collections.IDictionary]$Base,
+        [string]$Directory,
+        [string]$Kind,
+        [string]$ListField,
+        [string]$ListPrefix
+    )
+
+    $result = [ordered]@{}
+    foreach ($key in $Base.Keys) {
+        $result[$key] = [pscustomobject]@{
+            Body = $Base[$key].Body
+            Items = @(Get-ListIds -Body $Base[$key].Body -Field $ListField -Prefix $ListPrefix)
+        }
+    }
+
+    $sourceMap.Files[$Directory] | ForEach-Object {
+        Get-TopBlocks -Path $_.FullName -Kind $Kind | ForEach-Object {
+            $items = @(Get-ListIds -Body $_.Body -Field $ListField -Prefix $ListPrefix)
+            if ($_.RawKey -like 'INJECT:*') {
+                $old = @()
+                if ($result.Contains($_.Key)) { $old = @($result[$_.Key].Items) }
+                $result[$_.Key] = [pscustomobject]@{
+                    Body = if ($result.Contains($_.Key)) { $result[$_.Key].Body + "`n" + $_.Body } else { $_.Body }
+                    Items = @($old + $items | Select-Object -Unique)
+                }
+            }
+            else {
+                $result[$_.Key] = [pscustomobject]@{ Body = $_.Body; Items = $items }
+            }
+        }
+    }
+    $result
+}

@@ -18,176 +18,12 @@ $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot/auto_pm_sources.ps1"
 . "$PSScriptRoot/auto_pm_recovery.ps1"
 . "$PSScriptRoot/auto_pm_prices.ps1"
-function Get-TopBlocks {
-    param([string]$Path, [string]$Kind)
-
-    $text = Get-Content -LiteralPath $Path -Raw
-    $text = [regex]::Replace($text, '(?m)#.*$', '')
-    $pattern = "(?m)^\s*((?:(?:INJECT|REPLACE|REPLACE_OR_CREATE):)?${Kind}_[A-Za-z0-9_-]+)\s*=\s*\{"
-    foreach ($match in [regex]::Matches($text, $pattern)) {
-        $open = $text.IndexOf('{', $match.Index)
-        $depth = 0
-        $end = $open
-        for ($i = $open; $i -lt $text.Length; $i++) {
-            if ($text[$i] -eq '{') { $depth++ }
-            elseif ($text[$i] -eq '}') {
-                $depth--
-                if ($depth -eq 0) { $end = $i; break }
-            }
-        }
-        if ($depth -ne 0) { throw "Unclosed definition $($match.Groups[1].Value) in $Path" }
-        [pscustomobject]@{
-            RawKey = $match.Groups[1].Value
-            Key = ($match.Groups[1].Value -replace '^(INJECT|REPLACE|REPLACE_OR_CREATE):', '')
-            Body = $text.Substring($open + 1, $end - $open - 1)
-            Path = $Path
-        }
-    }
-}
-
-function Get-ListIds {
-    param([string]$Body, [string]$Field, [string]$Prefix)
-
-    $match = [regex]::Match($Body, "(?s)\b${Field}\s*=\s*\{(.*?)\}")
-    if (-not $match.Success) { return @() }
-    @([regex]::Matches($match.Groups[1].Value, "\b${Prefix}[A-Za-z0-9_-]+\b") | ForEach-Object Value)
-}
-
-function Read-Database {
-    param([string]$Directory, [string]$Kind)
-
-    $database = [ordered]@{}
-    $sourceMap.Files[$Directory] | ForEach-Object {
-        Get-TopBlocks -Path $_.FullName -Kind $Kind | ForEach-Object {
-            $database[$_.Key] = $_
-        }
-    }
-    $database
-}
-
-function Apply-Operations {
-    param(
-        [System.Collections.IDictionary]$Base,
-        [string]$Directory,
-        [string]$Kind,
-        [string]$ListField,
-        [string]$ListPrefix
-    )
-
-    $result = [ordered]@{}
-    foreach ($key in $Base.Keys) {
-        $result[$key] = [pscustomobject]@{
-            Body = $Base[$key].Body
-            Items = @(Get-ListIds -Body $Base[$key].Body -Field $ListField -Prefix $ListPrefix)
-        }
-    }
-
-    $sourceMap.Files[$Directory] | ForEach-Object {
-        Get-TopBlocks -Path $_.FullName -Kind $Kind | ForEach-Object {
-            $items = @(Get-ListIds -Body $_.Body -Field $ListField -Prefix $ListPrefix)
-            if ($_.RawKey -like 'INJECT:*') {
-                $old = @()
-                if ($result.Contains($_.Key)) { $old = @($result[$_.Key].Items) }
-                $result[$_.Key] = [pscustomobject]@{
-                    Body = if ($result.Contains($_.Key)) { $result[$_.Key].Body + "`n" + $_.Body } else { $_.Body }
-                    Items = @($old + $items | Select-Object -Unique)
-                }
-            }
-            else {
-                $result[$_.Key] = [pscustomobject]@{ Body = $_.Body; Items = $items }
-            }
-        }
-    }
-    $result
-}
-
-function Get-Goods {
-    param([string]$Body, [string]$Direction)
-    @([regex]::Matches($Body, "\bgoods_${Direction}_([A-Za-z0-9_]+)_add\s*=") | ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique)
-}
-
-function Get-GoodsAmounts {
-    param([string]$Body, [string]$Direction)
-
-    $amounts = [ordered]@{}
-    $pattern = "\bgoods_${Direction}_([A-Za-z0-9_]+)_add\s*=\s*(-?[0-9]+(?:\.[0-9]+)?)"
-    foreach ($match in [regex]::Matches($Body, $pattern)) {
-        $good = $match.Groups[1].Value
-        $amount = [decimal]::Parse($match.Groups[2].Value, [Globalization.CultureInfo]::InvariantCulture)
-        if (-not $amounts.Contains($good)) { $amounts[$good] = [decimal]0 }
-        $amounts[$good] += $amount
-    }
-    $amounts
-}
-
-function Get-IncreasedGoods {
-    param(
-        [System.Collections.IDictionary]$Source,
-        [System.Collections.IDictionary]$Target
-    )
-
-    $goods = [System.Collections.Generic.List[string]]::new()
-    foreach ($good in @($Source.Keys + $Target.Keys | Select-Object -Unique)) {
-        $sourceAmount = if ($Source.Contains($good)) { [decimal]$Source[$good] } else { [decimal]0 }
-        $targetAmount = if ($Target.Contains($good)) { [decimal]$Target[$good] } else { [decimal]0 }
-        if ($targetAmount -gt $sourceAmount) { $goods.Add($good) }
-    }
-    @($goods)
-}
-
-function Get-SafeKey {
-    param([string]$Value)
-    ($Value -replace '[^A-Za-z0-9_]', '_')
-}
+. "$PSScriptRoot/auto_pm_selectors.ps1"
+. "$PSScriptRoot/auto_pm_trials.ps1"
 
 function Add-Line {
     param([System.Text.StringBuilder]$Builder, [int]$Indent, [string]$Text = '')
     [void]$Builder.Append(("`t" * $Indent) + $Text + "`r`n")
-}
-
-function Add-OrderedBuildingGuard {
-    param(
-        [string]$Body,
-        [string]$Guard
-    )
-
-    # Upstream Auto-Apply PM effects select the building instance through their
-    # first ordered_scope_building/limit block. Keep the authored decision tree
-    # intact for unadapted instances, while the generated bidirectional manager
-    # becomes the sole authority for every production chain it fully covers.
-    $orderedLimit = [regex]::new('(?s)\bordered_scope_building\s*=\s*\{\s*limit\s*=\s*\{')
-    $match = $orderedLimit.Match($Body)
-    if (-not $match.Success) {
-        throw "Could not find ordered_scope_building limit while adding guard $Guard"
-    }
-
-    $insertAt = $match.Index + $match.Length
-    $Body.Insert($insertAt, "`r`n`t`t`tNOT = { $Guard = yes }")
-}
-
-function Get-PriceLines {
-    param(
-        [string[]]$Inputs,
-        [string[]]$Outputs,
-        [int]$Indent,
-        [bool]$CheckOutput = $true,
-        [string]$InputThreshold = 'ffpa_auto_pm_upgrade_input_price'
-    )
-    $lines = [System.Collections.Generic.List[string]]::new()
-    foreach ($good in $Inputs) {
-        $lines.Add(("`t" * $Indent) + "sg:${good} = { state_goods_pricier < $InputThreshold }")
-    }
-    if ($CheckOutput -and $Outputs.Count -eq 1) {
-        $lines.Add(("`t" * $Indent) + "sg:$($Outputs[0]) = { state_goods_pricier > ffpa_auto_pm_output_price_floor }")
-    }
-    elseif ($CheckOutput -and $Outputs.Count -gt 1) {
-        $lines.Add(("`t" * $Indent) + 'OR = {')
-        foreach ($good in $Outputs) {
-            $lines.Add(("`t" * ($Indent + 1)) + "sg:${good} = { state_goods_pricier > ffpa_auto_pm_output_price_floor }")
-        }
-        $lines.Add(("`t" * $Indent) + '}')
-    }
-    $lines
 }
 
 $techRoot = Join-Path $WorkshopRoot $TechResId
@@ -198,13 +34,12 @@ $profileName = if ($Standalone -or !@($sourceMap.Sources.Values | Where-Object {
     'standalone'
 } else { 'playset' }
 $registry = Import-AutoPmRegistry
-$oldPrices = Import-AutoPmPrices $profileName
-$baseBuildings = Read-Database -Directory (Join-Path $GameRoot 'common\buildings') -Kind 'building'
-$basePmgs = Read-Database -Directory (Join-Path $GameRoot 'common\production_method_groups') -Kind 'pmg'
-$basePms = Read-Database -Directory (Join-Path $GameRoot 'common\production_methods') -Kind 'pm'
+$baseBuildings = Read-Database $sourceMap -Directory (Join-Path $GameRoot 'common\buildings') -Kind 'building'
+$basePmgs = Read-Database $sourceMap -Directory (Join-Path $GameRoot 'common\production_method_groups') -Kind 'pmg'
+$basePms = Read-Database $sourceMap -Directory (Join-Path $GameRoot 'common\production_methods') -Kind 'pm'
 
-$buildings = Apply-Operations -Base $baseBuildings -Directory (Join-Path $techRoot 'common\buildings') -Kind 'building' -ListField 'production_method_groups' -ListPrefix 'pmg_'
-$pmgs = Apply-Operations -Base $basePmgs -Directory (Join-Path $techRoot 'common\production_method_groups') -Kind 'pmg' -ListField 'production_methods' -ListPrefix 'pm_'
+$buildings = Apply-Operations $sourceMap -Base $baseBuildings -Directory (Join-Path $techRoot 'common\buildings') -Kind 'building' -ListField 'production_method_groups' -ListPrefix 'pmg_'
+$pmgs = Apply-Operations $sourceMap -Base $basePmgs -Directory (Join-Path $techRoot 'common\production_method_groups') -Kind 'pmg' -ListField 'production_methods' -ListPrefix 'pm_'
 
 $pmBodies = [ordered]@{}
 foreach ($key in $basePms.Keys) { $pmBodies[$key] = $basePms[$key].Body }
@@ -395,8 +230,7 @@ function New-AutoPmTransition {
         [string]$Gate,
         [bool]$Automation,
         [bool]$Transport,
-        [bool]$CheckProductivity,
-        [bool]$Legacy
+        [bool]$CheckProductivity
     )
 
     $sourceInputAmounts = Get-GoodsAmounts -Body $pmBodies[$Previous] -Direction 'input'
@@ -417,7 +251,6 @@ function New-AutoPmTransition {
     }
 
     [pscustomobject]@{
-        Key = Get-SafeKey "${Building}__${Pmg}__${Previous}__${Candidate}"
         Building = $Building
         Pmg = $Pmg
         Previous = $Previous
@@ -435,7 +268,6 @@ function New-AutoPmTransition {
         CheckProductivity = $CheckProductivity
         RollbackEnabled = -not $Automation
         CandidateEnabled = -not ($Automation -and $Direction -eq 'down')
-        Legacy = $Legacy
     }
 }
 
@@ -481,11 +313,11 @@ foreach ($building in $buildings.Keys) {
 
             $upperInputs = @(Get-Goods -Body $pmBodies[$upper] -Direction 'input')
             $upGate = if ($isAutomation) { Get-AutomationGate -Pmg $pmg -Candidate $upper -Inputs $upperInputs -Down $false -Transport $isTransport } else { $productionGate }
-            $upTransition = New-AutoPmTransition -Building $building -Pmg $pmg -Previous $lower -Candidate $upper -Direction up -Gate $upGate -Automation $isAutomation -Transport $isTransport -CheckProductivity $checkProductivity -Legacy $false
+            $upTransition = New-AutoPmTransition -Building $building -Pmg $pmg -Previous $lower -Candidate $upper -Direction up -Gate $upGate -Automation $isAutomation -Transport $isTransport -CheckProductivity $checkProductivity
             $edgeKey = "${building}|${pmg}|${lower}|${upper}"
 
             # Order controls selector priority only. IDs come from the registry.
-            $legacyEligible = if ($pmg -match 'ownership|military|training|conscription') {
+            $priorityUpgrade = if ($pmg -match 'ownership|military|training|conscription') {
                 $false
             }
             elseif ($isAutomation) {
@@ -494,8 +326,7 @@ foreach ($building in $buildings.Keys) {
             else {
                 $isNewManaged -or $newPmIds.Contains($upper)
             }
-            if ($legacyEligible) {
-                $upTransition.Legacy = $true
+            if ($priorityUpgrade) {
                 $transitions.Add($upTransition)
                 [void]$transitionKeys.Add($edgeKey)
             }
@@ -506,7 +337,7 @@ foreach ($building in $buildings.Keys) {
             if ($allowDown) {
                 $lowerInputs = @(Get-Goods -Body $pmBodies[$lower] -Direction 'input')
                 $downGate = if ($isAutomation) { Get-AutomationGate -Pmg $pmg -Candidate $lower -Inputs $lowerInputs -Down $true -Transport $isTransport } else { $productionGate }
-                $downTransition = New-AutoPmTransition -Building $building -Pmg $pmg -Previous $upper -Candidate $lower -Direction down -Gate $downGate -Automation $isAutomation -Transport $isTransport -CheckProductivity $checkProductivity -Legacy $false
+                $downTransition = New-AutoPmTransition -Building $building -Pmg $pmg -Previous $upper -Candidate $lower -Direction down -Gate $downGate -Automation $isAutomation -Transport $isTransport -CheckProductivity $checkProductivity
                 $additionalTransitions.Add($downTransition)
             }
         }
@@ -558,322 +389,6 @@ if (@($activeTransitions | Where-Object { $_.Automation -and $_.Direction -eq 'd
     throw 'Automation or transportation downward candidates remain enabled'
 }
 
-# Per-building transition selectors.
-$effects = [System.Text.StringBuilder]::new()
-Add-Line $effects 0 '# Generated from the installed Victoria 3 and Tech & Res databases.'
-Add-Line $effects 0 '# Do not edit manually; regenerate with tools/generate_ffpa_auto_pm_compat.ps1.'
-Add-Line $effects 0
-
-foreach ($building in ($transitions.Building | Sort-Object -Unique)) {
-    $workflowKey = $buildingWorkflowKeys[$building]
-    $pendingVar = "ffpa_ap_${workflowKey}_pending"
-    $pendingMonthsVar = "ffpa_ap_${workflowKey}_pending_months"
-    $trialVar = "ffpa_ap_${workflowKey}_trial"
-    foreach ($mode in @('production', 'automation')) {
-        $modeTransitions = if ($mode -eq 'automation') {
-            @($activeTransitions | Where-Object { $_.Building -eq $building -and $_.Automation })
-        }
-        else {
-            @($activeTransitions | Where-Object { $_.Building -eq $building -and -not $_.Automation })
-        }
-        $modeTransitions = @($modeTransitions | Sort-Object @{ Expression = { if ($_.Direction -eq 'down') { 0 } else { 1 } } }, Priority)
-        if ($modeTransitions.Count -eq 0) { continue }
-
-        Add-Line $effects 0 "ffpa_try_${building}_${mode}_transition = {"
-        $branch = 'if'
-        foreach ($transition in $modeTransitions) {
-            $groupCooldownVar = "ffpa_ap_${workflowKey}_$($transition.GroupKey)_cooldown"
-            $oscillationLockVar = "ffpa_ap_${workflowKey}_$($transition.GroupKey)_osc_lock"
-            $manualLockVar = "ffpa_ap_${workflowKey}_manual_lock"
-            Add-Line $effects 1 "$branch = {"
-            Add-Line $effects 2 'limit = {'
-            Add-Line $effects 3 'owner = {'
-            foreach ($gateVariable in ($transition.Gate -split '\+')) { Add-Line $effects 4 "has_variable = $gateVariable" }
-            if ($transition.ExclusionGate) { Add-Line $effects 4 "NOT = { has_variable = $($transition.ExclusionGate) }" }
-            Add-Line $effects 3 '}'
-            Add-Line $effects 3 'state = {'
-            Add-Line $effects 4 "NOT = { has_variable = $pendingVar }"
-            Add-Line $effects 4 "NOT = { has_variable = $trialVar }"
-            Add-Line $effects 4 "NOT = { has_variable = $manualLockVar }"
-            Add-Line $effects 4 "NOT = { has_variable = $groupCooldownVar }"
-            Add-Line $effects 4 "NOT = { has_variable = $oscillationLockVar }"
-            Add-Line $effects 3 '}'
-            Add-Line $effects 3 "has_active_production_method = $($transition.Previous)"
-            Add-Line $effects 3 'state = {'
-            Add-Line $effects 4 'can_activate_production_method = {'
-            Add-Line $effects 5 "building_type = $building"
-            Add-Line $effects 5 "production_method = $($transition.Candidate)"
-            Add-Line $effects 4 '}'
-            Add-Line $effects 3 '}'
-            if ($transition.Direction -eq 'up') {
-                if ($transition.Automation -and -not $transition.Transport) { Add-Line $effects 3 'state = { zw_trigger_aaap_state_workforce_low = yes }' }
-                if ($transition.CheckProductivity) { Add-Line $effects 3 'cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves' }
-                if ($transition.Inputs.Count -or ($transition.CheckProductivity -and $transition.Outputs.Count)) {
-                    Add-Line $effects 3 'state = {'
-                    foreach ($line in (Get-PriceLines -Inputs $transition.Inputs -Outputs $transition.Outputs -Indent 4 -CheckOutput $transition.CheckProductivity)) { [void]$effects.Append($line + "`r`n") }
-                    Add-Line $effects 3 '}'
-                }
-            }
-            else {
-                Add-Line $effects 3 'OR = {'
-                if ($transition.Automation) {
-                    Add-Line $effects 4 'state = { NOT = { zw_trigger_aaap_state_workforce_low = yes } }'
-                }
-                else {
-                    Add-Line $effects 4 'AND = { weekly_profit <= 0 is_subsidized = no }'
-                    Add-Line $effects 4 'cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves'
-                }
-                foreach ($good in $transition.PressureInputs) { Add-Line $effects 4 "state = { sg:${good} = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }" }
-                Add-Line $effects 3 '}'
-                foreach ($good in $transition.ReducedOutputs) { Add-Line $effects 3 "state = { sg:${good} = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }" }
-            }
-            Add-Line $effects 2 '}'
-            Add-Line $effects 2 'state = {'
-            Add-Line $effects 3 "set_variable = $pendingVar"
-            Add-Line $effects 3 "set_variable = { name = $pendingMonthsVar value = 0 }"
-            Add-Line $effects 3 "set_variable = ffpa_pending_$($transition.VarKey)"
-            if ($oldPrices.ContainsKey($transition.VarKey)) {
-                Add-Line $effects 3 "set_variable = ffpa_ap_${workflowKey}_pricing_v2"
-            }
-            Add-Line $effects 2 '}'
-            # The railway candidate message resolved to unrelated localization in 1.15.3.
-            $tracePrefix = if ($transition.VarKey -eq 't0388') { 'trace ' } else { '' }
-            Add-Line $effects 2 ('debug_log = "{6}FFPA_PM|{0}_CANDIDATE|{1}|{2}|{3}|{4}->{5}"' -f $transition.Direction.ToUpperInvariant(), $transition.VarKey, $building, $transition.Pmg, $transition.Previous, $transition.Candidate, $tracePrefix)
-            Add-Line $effects 1 '}'
-            $branch = 'else_if'
-        }
-        Add-Line $effects 0 '}'
-        Add-Line $effects 0
-    }
-}
-
-# Country entry points for new buildings and extension calls for existing handlers.
-Add-Line $effects 0 'ffpa_process_new_techres_buildings = {'
-$newBuildingCategoryBuckets = [ordered]@{}
-$categoryIndex = 0
-foreach ($category in ($newBuildingCategories.Values | Sort-Object -Unique)) {
-    $newBuildingCategoryBuckets[$category] = $categoryIndex % 6
-    $categoryIndex++
-}
-foreach ($building in ($newBuildingCategories.Keys | Where-Object { $productionBuildings.Contains($_) })) {
-    $category = $newBuildingCategories[$building]
-    $monthA = $newBuildingCategoryBuckets[$category]
-    $monthB = $monthA + 6
-    Add-Line $effects 1 'if = {'
-    Add-Line $effects 2 'limit = {'
-    Add-Line $effects 3 "has_variable = $category"
-    Add-Line $effects 3 "NOT = { has_variable = ffpa_auto_pm_exclude_${building} }"
-    Add-Line $effects 3 'OR = {'
-    Add-Line $effects 4 'has_variable = zw_var_auto_pm_higher_frequency'
-    Add-Line $effects 4 "month = $monthA"
-    Add-Line $effects 4 "month = $monthB"
-    Add-Line $effects 3 '}'
-    Add-Line $effects 2 '}'
-    Add-Line $effects 2 'ordered_scope_building = {'
-    Add-Line $effects 3 "limit = { is_building_type = $building level >= 1 ffpa_can_${building}_production_transition = yes }"
-    Add-Line $effects 3 'order_by = { subtract = level }'
-    Add-Line $effects 3 'min = 0'
-    Add-Line $effects 3 'max = { value = scope:ffpa_scope_auto_pm_num }'
-    Add-Line $effects 3 'check_range_bounds = no'
-    Add-Line $effects 3 "ffpa_try_${building}_production_transition = yes"
-    Add-Line $effects 2 '}'
-    Add-Line $effects 1 '}'
-}
-Add-Line $effects 0 '}'
-Add-Line $effects 0
-
-foreach ($building in ($productionBuildings | Sort-Object)) {
-    if ($newBuildingCategories.Contains($building)) { continue }
-    $effectName = $autoPmEffects[$building]
-    if (-not $effectName) { continue }
-    $workflowKey = $buildingWorkflowKeys[$building]
-    $guardName = "ffpa_auto_pm_upstream_guard_${workflowKey}"
-    $guardedBody = Add-OrderedBuildingGuard -Body $autoPmEffectBodies[$effectName] -Guard $guardName
-    Add-Line $effects 0 "REPLACE:${effectName} = {"
-    foreach ($sourceLine in ($guardedBody.Trim() -split "`r?`n")) {
-        Add-Line $effects 1 $sourceLine
-    }
-    Add-Line $effects 1 'if = {'
-    Add-Line $effects 2 'limit = { NOT = { has_variable = ffpa_pm_upstream_scan_logged } }'
-    Add-Line $effects 2 'debug_log = "FFPA_PM|UPSTREAM_PRODUCTION_SCAN|Auto-Apply PMs scheduler reached adapter"'
-    Add-Line $effects 2 'set_variable = { name = ffpa_pm_upstream_scan_logged value = 1 months = 1 }'
-    Add-Line $effects 1 '}'
-    Add-Line $effects 1 'ordered_scope_building = {'
-    Add-Line $effects 2 "limit = { is_building_type = $building level >= 1 ffpa_can_${building}_production_transition = yes }"
-    Add-Line $effects 2 'order_by = { subtract = level }'
-    Add-Line $effects 2 'min = 0'
-    Add-Line $effects 2 'max = { value = scope:zw_scope_auto_pm_num }'
-    Add-Line $effects 2 'check_range_bounds = no'
-    Add-Line $effects 2 'if = {'
-    Add-Line $effects 3 "limit = { $guardName = yes owner = { NOT = { has_variable = ffpa_pm_production_guard_logged } } }"
-    Add-Line $effects 3 ('debug_log = "FFPA_PM|PRODUCTION_GUARD|{0}|upstream handler delegated this bidirectionally managed instance"' -f $building)
-    Add-Line $effects 3 'owner = { set_variable = { name = ffpa_pm_production_guard_logged value = 1 months = 1 } }'
-    Add-Line $effects 2 '}'
-    Add-Line $effects 2 "ffpa_try_${building}_production_transition = yes"
-    Add-Line $effects 1 '}'
-    Add-Line $effects 0 '}'
-    Add-Line $effects 0
-}
-
-# State entry points used by the Auto-Apply Automation PMs wrapper and by the
-# compatibility journal (the latter also reaches new buildings without railways).
-Add-Line $effects 0 'ffpa_process_state_techres_automation = {'
-Add-Line $effects 1 'ordered_scope_building = {'
-Add-Line $effects 2 'limit = {'
-Add-Line $effects 3 'level >= 1'
-Add-Line $effects 3 'OR = {'
-foreach ($building in ($activeTransitions | Where-Object { $_.Automation -and -not $_.Transport } | Select-Object -ExpandProperty Building -Unique | Sort-Object)) {
-    Add-Line $effects 4 "AND = { is_building_type = $building ffpa_can_${building}_automation_transition = yes }"
-}
-Add-Line $effects 3 '}'
-Add-Line $effects 2 '}'
-Add-Line $effects 2 'order_by = { subtract = level }'
-Add-Line $effects 2 'min = 0'
-Add-Line $effects 2 'max = 1'
-Add-Line $effects 2 'check_range_bounds = no'
-foreach ($building in ($activeTransitions | Where-Object { $_.Automation -and -not $_.Transport } | Select-Object -ExpandProperty Building -Unique | Sort-Object)) {
-    Add-Line $effects 2 "if = { limit = { is_building_type = $building } ffpa_try_${building}_automation_transition = yes }"
-}
-Add-Line $effects 1 '}'
-Add-Line $effects 0 '}'
-Add-Line $effects 0
-
-Add-Line $effects 0 'ffpa_process_state_techres_transportation = {'
-Add-Line $effects 1 'ordered_scope_building = {'
-Add-Line $effects 2 'limit = {'
-Add-Line $effects 3 'level >= 1'
-Add-Line $effects 3 'OR = {'
-foreach ($building in ($activeTransitions | Where-Object { $_.Automation -and $_.Transport } | Select-Object -ExpandProperty Building -Unique | Sort-Object)) {
-    Add-Line $effects 4 "AND = { is_building_type = $building ffpa_can_${building}_automation_transition = yes }"
-}
-Add-Line $effects 3 '}'
-Add-Line $effects 2 '}'
-Add-Line $effects 2 'order_by = { subtract = level }'
-Add-Line $effects 2 'min = 0'
-Add-Line $effects 2 'max = 1'
-Add-Line $effects 2 'check_range_bounds = no'
-foreach ($building in ($activeTransitions | Where-Object { $_.Automation -and $_.Transport } | Select-Object -ExpandProperty Building -Unique | Sort-Object)) {
-    Add-Line $effects 2 "if = { limit = { is_building_type = $building } ffpa_try_${building}_automation_transition = yes }"
-}
-Add-Line $effects 1 '}'
-Add-Line $effects 0 '}'
-Add-Line $effects 0
-
-$guardedAutomationBody = Add-OrderedBuildingGuard `
-    -Body $autoAutomationEffectBodies['zw_effect_change_state_pm_automation'] `
-    -Guard 'ffpa_auto_pm_upstream_automation_guard'
-Add-Line $effects 0 'REPLACE:zw_effect_change_state_pm_automation = {'
-foreach ($sourceLine in ($guardedAutomationBody.Trim() -split "`r?`n")) {
-    Add-Line $effects 1 $sourceLine
-}
-Add-Line $effects 1 'owner = {'
-Add-Line $effects 2 'if = {'
-Add-Line $effects 3 'limit = { NOT = { has_variable = ffpa_pm_automation_scan_logged } }'
-Add-Line $effects 3 'debug_log = "FFPA_PM|UPSTREAM_AUTOMATION_SCAN|Auto-Apply Automation PMs scheduler reached adapter"'
-Add-Line $effects 3 'set_variable = { name = ffpa_pm_automation_scan_logged value = 1 months = 1 }'
-Add-Line $effects 2 '}'
-Add-Line $effects 1 '}'
-Add-Line $effects 1 'if = {'
-Add-Line $effects 2 'limit = {'
-Add-Line $effects 3 'any_scope_building = { ffpa_auto_pm_upstream_automation_guard = yes }'
-Add-Line $effects 3 'owner = { NOT = { has_variable = ffpa_pm_automation_guard_logged } }'
-Add-Line $effects 2 '}'
-Add-Line $effects 2 'debug_log = "FFPA_PM|AUTOMATION_GUARD|upstream automation handler delegated upgrade-only managed instances"'
-Add-Line $effects 2 'owner = { set_variable = { name = ffpa_pm_automation_guard_logged value = 1 months = 1 } }'
-Add-Line $effects 1 '}'
-Add-Line $effects 1 'ffpa_process_state_techres_automation = yes'
-Add-Line $effects 0 '}'
-Add-Line $effects 0
-
-$guardedTransportationBody = Add-OrderedBuildingGuard `
-    -Body $autoAutomationEffectBodies['zw_effect_change_state_pm_transportation'] `
-    -Guard 'ffpa_auto_pm_upstream_transport_guard'
-Add-Line $effects 0 'REPLACE:zw_effect_change_state_pm_transportation = {'
-foreach ($sourceLine in ($guardedTransportationBody.Trim() -split "`r?`n")) {
-    Add-Line $effects 1 $sourceLine
-}
-Add-Line $effects 1 'owner = {'
-Add-Line $effects 2 'if = {'
-Add-Line $effects 3 'limit = { NOT = { has_variable = ffpa_pm_transport_scan_logged } }'
-Add-Line $effects 3 'debug_log = "FFPA_PM|UPSTREAM_TRANSPORT_SCAN|Auto-Apply Automation PMs transportation scheduler reached adapter"'
-Add-Line $effects 3 'set_variable = { name = ffpa_pm_transport_scan_logged value = 1 months = 1 }'
-Add-Line $effects 2 '}'
-Add-Line $effects 1 '}'
-Add-Line $effects 1 'if = {'
-Add-Line $effects 2 'limit = {'
-Add-Line $effects 3 'any_scope_building = { ffpa_auto_pm_upstream_transport_guard = yes }'
-Add-Line $effects 3 'owner = { NOT = { has_variable = ffpa_pm_transport_guard_logged } }'
-Add-Line $effects 2 '}'
-Add-Line $effects 2 'debug_log = "FFPA_PM|TRANSPORT_GUARD|upstream transportation handler delegated upgrade-only managed instances"'
-Add-Line $effects 2 'owner = { set_variable = { name = ffpa_pm_transport_guard_logged value = 1 months = 1 } }'
-Add-Line $effects 1 '}'
-Add-Line $effects 1 'ffpa_process_state_techres_transportation = yes'
-Add-Line $effects 0 '}'
-Add-Line $effects 0
-
-# Pending-candidate and live-trial state machine.
-$trials = [System.Text.StringBuilder]::new()
-Add-Line $trials 0 '# Generated debounce, trial, productivity and rollback state machine.'
-
-function Add-AutoPmSuccessState {
-    param(
-        [System.Text.StringBuilder]$Builder,
-        [int]$Indent,
-        [object]$Transition,
-        [string]$WorkflowKey
-    )
-
-    $groupPrefix = "ffpa_ap_${WorkflowKey}_$($Transition.GroupKey)"
-    $lastDirectionVar = "${groupPrefix}_last_$($Transition.Direction)"
-    $oppositeDirection = if ($Transition.Direction -eq 'up') { 'down' } else { 'up' }
-    $oppositeDirectionVar = "${groupPrefix}_last_${oppositeDirection}"
-    $reversalVar = "${groupPrefix}_reversal"
-    $oscillationLockVar = "${groupPrefix}_osc_lock"
-    $groupCooldownVar = "${groupPrefix}_cooldown"
-
-    Add-Line $Builder $Indent 'state = {'
-    Add-Line $Builder ($Indent + 1) 'if = {'
-    Add-Line $Builder ($Indent + 2) "limit = { has_variable = $oppositeDirectionVar }"
-    Add-Line $Builder ($Indent + 2) 'if = {'
-    Add-Line $Builder ($Indent + 3) "limit = { has_variable = $reversalVar }"
-    Add-Line $Builder ($Indent + 3) "set_variable = { name = $oscillationLockVar value = 1 months = ffpa_auto_pm_oscillation_lock_months }"
-    Add-Line $Builder ($Indent + 3) "remove_variable = $reversalVar"
-    Add-Line $Builder ($Indent + 2) '}'
-    Add-Line $Builder ($Indent + 2) 'else = {'
-    Add-Line $Builder ($Indent + 3) "set_variable = { name = $reversalVar value = 1 months = ffpa_auto_pm_reversal_window_months }"
-    Add-Line $Builder ($Indent + 2) '}'
-    Add-Line $Builder ($Indent + 1) '}'
-    Add-Line $Builder ($Indent + 1) "remove_variable = $oppositeDirectionVar"
-    Add-Line $Builder ($Indent + 1) "set_variable = $lastDirectionVar"
-    Add-Line $Builder ($Indent + 1) "set_variable = { name = $groupCooldownVar value = 1 months = ffpa_auto_pm_success_cooldown_months }"
-    Add-Line $Builder $Indent '}'
-    Add-Line $Builder $Indent 'if = {'
-    Add-Line $Builder ($Indent + 1) "limit = { state = { has_variable = $oscillationLockVar } }"
-    Add-Line $Builder ($Indent + 1) ('debug_log = "FFPA_PM|OSCILLATION_LOCK|{0}|{1}|{2}|configured duration"' -f $Transition.VarKey, $Transition.Building, $Transition.Pmg)
-    Add-Line $Builder $Indent '}'
-}
-
-function Add-AutoPmCounterIncrement {
-    param(
-        [System.Text.StringBuilder]$Builder,
-        [int]$Indent,
-        [string]$CounterVar,
-        [string]$OppositeVar
-    )
-
-    # change_variable does not create a missing variable reliably.  Keep the
-    # increment self-initializing so old saves and partially repaired workflows
-    # can still reach the two-check terminal state.
-    Add-Line $Builder $Indent 'if = {'
-    Add-Line $Builder ($Indent + 1) "limit = { state = { has_variable = $CounterVar } }"
-    Add-Line $Builder ($Indent + 1) "state = { change_variable = { name = $CounterVar add = 1 } }"
-    Add-Line $Builder $Indent '}'
-    Add-Line $Builder $Indent 'else = {'
-    Add-Line $Builder ($Indent + 1) "state = { set_variable = { name = $CounterVar value = 1 } }"
-    Add-Line $Builder $Indent '}'
-    Add-Line $Builder $Indent "state = { remove_variable = $OppositeVar }"
-}
-
 # `earnings` is exposed as a building trigger, not as a storable numeric link.
 # Capture it into a geometric band using only documented trigger comparisons.
 # Acceptance uses the lower boundary of that same band.  This tolerates normal
@@ -891,410 +406,31 @@ while ($productivityThreshold -le [decimal]1000000) {
 }
 $capturedProductivityBandCount = $productivityThresholds.Count + 1
 
-Add-Line $trials 0 'ffpa_capture_auto_pm_productivity_band = {'
-for ($bandIndex = 0; $bandIndex -lt $productivityThresholds.Count; $bandIndex++) {
-    $thresholdText = $productivityThresholds[$bandIndex].ToString('0.####', [Globalization.CultureInfo]::InvariantCulture)
-    Add-Line $trials 1 "$(if ($bandIndex -eq 0) { 'if' } else { 'else_if' }) = {"
-    Add-Line $trials 2 "limit = { earnings < $thresholdText }"
-    Add-Line $trials 2 'state = {'
-    Add-Line $trials 3 "set_variable = { name = `$BASELINE_VAR`$ value = $bandIndex }"
-    Add-Line $trials 2 '}'
-    Add-Line $trials 1 '}'
+$buildInputs = @{
+    managedBuildings = $transitions.Building | Sort-Object -Unique
+    byBuilding = $activeTransitions | Group-Object -Property Building -AsHashTable
+    buildingWorkflowKeys = $buildingWorkflowKeys
+    activeTransitions = $activeTransitions
 }
-Add-Line $trials 1 'else = {'
-Add-Line $trials 2 'state = {'
-Add-Line $trials 3 "set_variable = { name = `$BASELINE_VAR`$ value = $($productivityThresholds.Count) }"
-Add-Line $trials 2 '}'
-Add-Line $trials 1 '}'
-Add-Line $trials 0 '}'
-Add-Line $trials 0
-
-# Reconcile once per state before entering the building loop.
-Add-AutoPmReconciliation $trials $registry $activeTransitions $profileName
-foreach ($building in ($transitions.Building | Sort-Object -Unique)) {
-    $workflowKey = $buildingWorkflowKeys[$building]
-    Add-Line $trials 0 "ffpa_clear_auto_pm_workflow_${workflowKey} = {"
-    Add-Line $trials 1 'state = {'
-    Add-AutoPmWorkflowRemoval $trials 2 $workflowKey
-    Add-Line $trials 1 '}'
-    Add-Line $trials 0 '}'
-    Add-Line $trials 0
+$managerInputs = @{
+    autoPmEffects = $autoPmEffects
+    newBuildingCategories = $newBuildingCategories
+    productionBuildings = $productionBuildings
 }
 
-Add-Line $trials 0 'ffpa_update_auto_pm_trials = {'
-Add-Line $trials 1 'every_scope_state = { ffpa_reconcile_auto_pm_state = yes }'
-Add-Line $trials 1 'every_scope_building = {'
-Add-Line $trials 2 'limit = {'
-Add-Line $trials 3 'level >= 1'
-Add-Line $trials 3 'OR = {'
-foreach ($building in ($transitions.Building | Sort-Object -Unique)) {
-    $workflowKey = $buildingWorkflowKeys[$building]
-    Add-Line $trials 4 'AND = {'
-    Add-Line $trials 5 "is_building_type = $building"
-    Add-Line $trials 5 'state = {'
-    Add-Line $trials 6 'OR = {'
-    Add-Line $trials 7 "has_variable = ffpa_ap_${workflowKey}_pending"
-    Add-Line $trials 7 "has_variable = ffpa_ap_${workflowKey}_trial"
-    Add-Line $trials 6 '}'
-    Add-Line $trials 5 '}'
-    Add-Line $trials 4 '}'
-}
-Add-Line $trials 3 '}'
-Add-Line $trials 2 '}'
-foreach ($building in ($transitions.Building | Sort-Object -Unique)) {
-    $buildingTransitions = @($activeTransitions | Where-Object Building -eq $building)
-    $workflowKey = $buildingWorkflowKeys[$building]
-    $pendingVar = "ffpa_ap_${workflowKey}_pending"
-    $pendingMonthsVar = "ffpa_ap_${workflowKey}_pending_months"
-    $trialVar = "ffpa_ap_${workflowKey}_trial"
-    $trialMonthsVar = "ffpa_ap_${workflowKey}_trial_months"
-    $baselineVar = "ffpa_ap_${workflowKey}_baseline"
-    $successVar = "ffpa_ap_${workflowKey}_success_checks"
-    $failureVar = "ffpa_ap_${workflowKey}_failure_checks"
-    $manualLockVar = "ffpa_ap_${workflowKey}_manual_lock"
-    $clearEffect = "ffpa_clear_auto_pm_workflow_${workflowKey}"
-
-    Add-Line $trials 2 'if = {'
-    Add-Line $trials 3 "limit = { is_building_type = $building }"
-    Add-Line $trials 3 'if = {'
-    Add-Line $trials 4 "limit = { state = { has_variable = $pendingVar } }"
-    foreach ($transition in $buildingTransitions) {
-        $groupCooldownVar = "ffpa_ap_${workflowKey}_$($transition.GroupKey)_cooldown"
-        $oscillationLockVar = "ffpa_ap_${workflowKey}_$($transition.GroupKey)_osc_lock"
-        Add-Line $trials 4 'if = {'
-        Add-Line $trials 5 "limit = { state = { has_variable = ffpa_pending_$($transition.VarKey) } }"
-        Add-Line $trials 5 'if = {'
-        Add-Line $trials 6 'limit = {'
-        if (!$oldPrices.ContainsKey($transition.VarKey)) {
-            Add-AutoPmOwnerCheck $trials 7 $transition
-        }
-        Add-Line $trials 7 "has_active_production_method = $($transition.Previous)"
-        Add-Line $trials 7 'state = {'
-        Add-Line $trials 8 'can_activate_production_method = {'
-        Add-Line $trials 9 "building_type = $building"
-        Add-Line $trials 9 "production_method = $($transition.Candidate)"
-        Add-Line $trials 8 '}'
-        Add-Line $trials 7 '}'
-        Add-AutoPmPendingChecks $trials $transition $oldPrices[$transition.VarKey]
-        Add-Line $trials 6 '}'
-        Add-Line $trials 6 "state = { change_variable = { name = $pendingMonthsVar add = 1 } }"
-        Add-Line $trials 6 'if = {'
-        Add-Line $trials 7 "limit = { state = { var:$pendingMonthsVar >= ffpa_auto_pm_candidate_months } }"
-        if ($transition.RollbackEnabled -and $transition.CheckProductivity) {
-            Add-Line $trials 7 'ffpa_capture_auto_pm_productivity_band = {'
-            Add-Line $trials 8 "BASELINE_VAR = $baselineVar"
-            Add-Line $trials 7 '}'
-        }
-        Add-Line $trials 7 'state = {'
-        Add-Line $trials 8 "set_variable = { name = $trialMonthsVar value = 0 }"
-        if ($transition.RollbackEnabled -and $transition.CheckProductivity) {
-            Add-Line $trials 8 "set_variable = { name = $successVar value = 0 }"
-            Add-Line $trials 8 "set_variable = { name = $failureVar value = 0 }"
-        }
-        Add-Line $trials 8 "set_variable = $trialVar"
-        Add-Line $trials 8 "set_variable = ffpa_trial_$($transition.VarKey)"
-        Add-Line $trials 8 "remove_variable = $pendingVar"
-        Add-Line $trials 8 "remove_variable = $pendingMonthsVar"
-        Add-Line $trials 8 "remove_variable = ffpa_pending_$($transition.VarKey)"
-        Add-Line $trials 7 '}'
-        Add-Line $trials 7 ('debug_log = "FFPA_PM|TRIAL_START|{0}|{1}|{2}|{3}|{4}->{5}"' -f $transition.Direction.ToUpperInvariant(), $transition.VarKey, $building, $transition.Pmg, $transition.Previous, $transition.Candidate)
-        Add-Line $trials 7 'state = {'
-        Add-Line $trials 8 'activate_production_method = {'
-        Add-Line $trials 9 "building_type = $building"
-        Add-Line $trials 9 "production_method = $($transition.Candidate)"
-        Add-Line $trials 8 '}'
-        Add-Line $trials 7 '}'
-        Add-Line $trials 6 '}'
-        Add-Line $trials 5 '}'
-        Add-Line $trials 5 'else = {'
-        Add-Line $trials 6 "state = { remove_variable = ffpa_pending_$($transition.VarKey) }"
-        Add-Line $trials 6 ('debug_log = "FFPA_PM|CANDIDATE_CANCEL|{0}|{1}|{2}|conditions no longer hold"' -f $transition.VarKey, $building, $transition.Pmg)
-        Add-Line $trials 6 "$clearEffect = yes"
-        Add-Line $trials 5 '}'
-        Add-Line $trials 4 '}'
-    }
-    Add-Line $trials 3 '}'
-
-    Add-Line $trials 3 'if = {'
-    Add-Line $trials 4 "limit = { state = { has_variable = $trialVar } }"
-    Add-Line $trials 4 "state = { change_variable = { name = $trialMonthsVar add = 1 } }"
-    foreach ($transition in $buildingTransitions) {
-        $groupCooldownVar = "ffpa_ap_${workflowKey}_$($transition.GroupKey)_cooldown"
-        Add-Line $trials 4 'if = {'
-        Add-Line $trials 5 "limit = { state = { has_variable = ffpa_trial_$($transition.VarKey) } }"
-        Add-Line $trials 5 'if = {'
-        Add-Line $trials 6 "limit = { NOT = { has_active_production_method = $($transition.Candidate) } }"
-        Add-Line $trials 6 "state = { remove_variable = ffpa_trial_$($transition.VarKey) }"
-        Add-Line $trials 6 ('debug_log = "FFPA_PM|EXTERNAL_CANCEL|{0}|{1}|{2}|candidate PM no longer active; 12 month manual lock"' -f $transition.VarKey, $building, $transition.Pmg)
-        Add-Line $trials 6 "$clearEffect = yes"
-        Add-Line $trials 6 "state = { set_variable = { name = $manualLockVar value = 1 months = ffpa_auto_pm_manual_lock_months } }"
-        Add-Line $trials 5 '}'
-        $legacyPrice = $oldPrices[$transition.VarKey]
-        if ($transition.RollbackEnabled -and ($transition.Inputs.Count -gt 0 -or $legacyPrice.Emergency.Count -gt 0)) {
-            Add-Line $trials 5 'else_if = {'
-            Add-Line $trials 6 'limit = {'
-            Add-AutoPmEmergencyChecks $trials $transition $legacyPrice
-            Add-Line $trials 6 '}'
-            Add-Line $trials 6 "state = { activate_production_method = { building_type = $building production_method = $($transition.Previous) } }"
-            Add-Line $trials 6 "state = { remove_variable = ffpa_trial_$($transition.VarKey) }"
-            Add-Line $trials 6 ('debug_log = "FFPA_PM|EMERGENCY_ROLLBACK|{0}|{1}|{2}|{3}->{4}"' -f $transition.VarKey, $building, $transition.Pmg, $transition.Candidate, $transition.Previous)
-            Add-Line $trials 6 "$clearEffect = yes"
-            Add-Line $trials 6 "state = { set_variable = { name = $groupCooldownVar value = 1 months = ffpa_auto_pm_failure_cooldown_months } }"
-            Add-Line $trials 5 '}'
-        }
-        if ($transition.RollbackEnabled -and $transition.CheckProductivity) {
-            # Old saves may contain live trials created before the counters were
-            # initialized.  Preserve the active PM and captured baseline, then
-            # give the repaired trial a fresh observation window.
-            Add-Line $trials 5 'else_if = {'
-            Add-Line $trials 6 'limit = {'
-            Add-Line $trials 7 'state = {'
-            Add-Line $trials 8 "NOT = { has_variable = $successVar }"
-            Add-Line $trials 8 "NOT = { has_variable = $failureVar }"
-            Add-Line $trials 7 '}'
-            Add-Line $trials 6 '}'
-            Add-Line $trials 6 'state = {'
-            Add-Line $trials 7 "set_variable = { name = $successVar value = 0 }"
-            Add-Line $trials 7 "set_variable = { name = $failureVar value = 0 }"
-            Add-Line $trials 7 "set_variable = { name = $trialMonthsVar value = 0 }"
-            Add-Line $trials 6 '}'
-            Add-Line $trials 6 ('debug_log = "FFPA_PM|COUNTER_REPAIR|{0}|{1}|{2}|{3}|observation restarted"' -f $transition.VarKey, $building, $transition.Pmg, $transition.Direction.ToUpperInvariant())
-            Add-Line $trials 5 '}'
-        }
-        Add-Line $trials 5 'else_if = {'
-        Add-Line $trials 6 "limit = { state = { var:$trialMonthsVar >= $($transition.Observation) } }"
-        if ($transition.RollbackEnabled -and $transition.CheckProductivity) {
-            Add-Line $trials 6 'if = {'
-            Add-Line $trials 7 'limit = {'
-            Add-Line $trials 8 'AND = {'
-            Add-Line $trials 9 'ffpa_auto_pm_productivity_improved = {'
-            Add-Line $trials 10 "BASELINE_VAR = $baselineVar"
-            Add-Line $trials 9 '}'
-            Add-Line $trials 9 'OR = { weekly_profit > 0 is_subsidized = yes }'
-            Add-Line $trials 8 '}'
-            Add-Line $trials 7 '}'
-            Add-AutoPmCounterIncrement -Builder $trials -Indent 7 -CounterVar $successVar -OppositeVar $failureVar
-            Add-Line $trials 7 ('debug_log = "FFPA_PM|EVAL_PASS|{0}|{1}|{2}|{3}"' -f $transition.VarKey, $building, $transition.Pmg, $transition.Direction.ToUpperInvariant())
-            Add-Line $trials 7 'if = {'
-            Add-Line $trials 8 "limit = { state = { var:$successVar >= 2 } }"
-            Add-Line $trials 8 "state = { remove_variable = ffpa_trial_$($transition.VarKey) }"
-            Add-Line $trials 8 ('debug_log = "FFPA_PM|KEEP|{0}|{1}|{2}|{3}|{4}"' -f $transition.VarKey, $building, $transition.Pmg, $transition.Direction.ToUpperInvariant(), $transition.Candidate)
-            Add-Line $trials 8 "$clearEffect = yes"
-            Add-AutoPmSuccessState -Builder $trials -Indent 8 -Transition $transition -WorkflowKey $workflowKey
-            Add-Line $trials 7 '}'
-            Add-Line $trials 6 '}'
-            Add-Line $trials 6 'else = {'
-            Add-AutoPmCounterIncrement -Builder $trials -Indent 7 -CounterVar $failureVar -OppositeVar $successVar
-            Add-Line $trials 7 'if = {'
-            Add-Line $trials 8 'limit = {'
-            Add-Line $trials 9 'NOT = {'
-            Add-Line $trials 10 'ffpa_auto_pm_productivity_improved = {'
-            Add-Line $trials 11 "BASELINE_VAR = $baselineVar"
-            Add-Line $trials 10 '}'
-            Add-Line $trials 9 '}'
-            Add-Line $trials 8 '}'
-            # The hydroelectric earnings message resolved to unrelated localization in 1.15.3.
-            $tracePrefix = if ($transition.VarKey -eq 't0456') { 'trace ' } else { '' }
-            Add-Line $trials 8 ('debug_log = "{4}FFPA_PM|EVAL_FAIL|{0}|{1}|{2}|{3}|EARNINGS"' -f $transition.VarKey, $building, $transition.Pmg, $transition.Direction.ToUpperInvariant(), $tracePrefix)
-            Add-Line $trials 7 '}'
-            Add-Line $trials 7 'else = {'
-            Add-Line $trials 8 ('debug_log = "FFPA_PM|EVAL_FAIL|{0}|{1}|{2}|{3}|WEEKLY_PROFIT"' -f $transition.VarKey, $building, $transition.Pmg, $transition.Direction.ToUpperInvariant())
-            Add-Line $trials 7 '}'
-            Add-Line $trials 7 'if = {'
-            Add-Line $trials 8 "limit = { state = { var:$failureVar >= 2 } }"
-            Add-Line $trials 8 "state = { activate_production_method = { building_type = $building production_method = $($transition.Previous) } }"
-            Add-Line $trials 8 "state = { remove_variable = ffpa_trial_$($transition.VarKey) }"
-            Add-Line $trials 8 ('debug_log = "FFPA_PM|ROLLBACK|{0}|{1}|{2}|{3}->{4}"' -f $transition.VarKey, $building, $transition.Pmg, $transition.Candidate, $transition.Previous)
-            Add-Line $trials 8 "$clearEffect = yes"
-            Add-Line $trials 8 "state = { set_variable = { name = $groupCooldownVar value = 1 months = ffpa_auto_pm_failure_cooldown_months } }"
-            Add-Line $trials 7 '}'
-            Add-Line $trials 6 '}'
-        }
-        else {
-            Add-Line $trials 6 "state = { remove_variable = ffpa_trial_$($transition.VarKey) }"
-            if ($transition.Automation) {
-                Add-Line $trials 6 ('debug_log = "FFPA_PM|KEEP_NO_ROLLBACK|{0}|{1}|{2}|{3}|automation or transportation trial retained unconditionally"' -f $transition.VarKey, $building, $transition.Pmg, $transition.Direction.ToUpperInvariant())
-            }
-            else {
-                Add-Line $trials 6 ('debug_log = "FFPA_PM|SUCCESS_NO_PRODUCTIVITY|{0}|{1}|{2}"' -f $transition.VarKey, $building, $transition.Candidate)
-            }
-            Add-Line $trials 6 "$clearEffect = yes"
-            Add-AutoPmSuccessState -Builder $trials -Indent 6 -Transition $transition -WorkflowKey $workflowKey
-        }
-        Add-Line $trials 5 '}'
-        Add-Line $trials 4 '}'
-    }
-    Add-Line $trials 3 '}'
-    Add-Line $trials 2 '}'
-}
-Add-Line $trials 1 '}'
-Add-Line $trials 0 '}'
+$selectorText = New-AutoPmSelectors @buildInputs @managerInputs -autoPmEffectBodies $autoPmEffectBodies -autoAutomationEffectBodies $autoAutomationEffectBodies
+$trialText = New-AutoPmTrials @buildInputs -registry $registry -profileName $profileName -productivityThresholds $productivityThresholds
+$triggerText = New-AutoPmTriggers @buildInputs @managerInputs -productivityThresholds $productivityThresholds
 
 $effectsPath = Join-Path $OutputRoot 'common\scripted_effects\ffpa_generated_auto_pm_effects.txt'
 $trialsPath = Join-Path $OutputRoot 'common\scripted_effects\ffpa_generated_auto_pm_trials.txt'
 $triggersPath = Join-Path $OutputRoot 'common\scripted_triggers\ffpa_generated_auto_pm_triggers.txt'
 
-$productivityTriggers = [System.Text.StringBuilder]::new()
-Add-Line $productivityTriggers 0 '# Generated production-manager compatibility and productivity triggers.'
-
-# Eligibility triggers let ordered selections retain the upstream one/three
-# building budget without repeatedly spending it on an ineligible no-op.
-foreach ($building in ($transitions.Building | Sort-Object -Unique)) {
-    $workflowKey = $buildingWorkflowKeys[$building]
-    foreach ($mode in @('production', 'automation')) {
-        $modeTransitions = if ($mode -eq 'automation') {
-            @($activeTransitions | Where-Object { $_.Building -eq $building -and $_.Automation })
-        }
-        else {
-            @($activeTransitions | Where-Object { $_.Building -eq $building -and -not $_.Automation })
-        }
-        if ($modeTransitions.Count -eq 0) { continue }
-
-        Add-Line $productivityTriggers 0 "ffpa_can_${building}_${mode}_transition = {"
-        Add-Line $productivityTriggers 1 'OR = {'
-        foreach ($transition in $modeTransitions) {
-            $groupCooldownVar = "ffpa_ap_${workflowKey}_$($transition.GroupKey)_cooldown"
-            $oscillationLockVar = "ffpa_ap_${workflowKey}_$($transition.GroupKey)_osc_lock"
-            Add-Line $productivityTriggers 2 'AND = {'
-            Add-Line $productivityTriggers 3 'owner = {'
-            foreach ($gateVariable in ($transition.Gate -split '\+')) { Add-Line $productivityTriggers 4 "has_variable = $gateVariable" }
-            if ($transition.ExclusionGate) { Add-Line $productivityTriggers 4 "NOT = { has_variable = $($transition.ExclusionGate) }" }
-            Add-Line $productivityTriggers 3 '}'
-            Add-Line $productivityTriggers 3 'state = {'
-            Add-Line $productivityTriggers 4 "NOT = { has_variable = ffpa_ap_${workflowKey}_pending }"
-            Add-Line $productivityTriggers 4 "NOT = { has_variable = ffpa_ap_${workflowKey}_trial }"
-            Add-Line $productivityTriggers 4 "NOT = { has_variable = ffpa_ap_${workflowKey}_manual_lock }"
-            Add-Line $productivityTriggers 4 "NOT = { has_variable = $groupCooldownVar }"
-            Add-Line $productivityTriggers 4 "NOT = { has_variable = $oscillationLockVar }"
-            Add-Line $productivityTriggers 3 '}'
-            Add-Line $productivityTriggers 3 "has_active_production_method = $($transition.Previous)"
-            Add-Line $productivityTriggers 3 'state = {'
-            Add-Line $productivityTriggers 4 'can_activate_production_method = {'
-            Add-Line $productivityTriggers 5 "building_type = $building"
-            Add-Line $productivityTriggers 5 "production_method = $($transition.Candidate)"
-            Add-Line $productivityTriggers 4 '}'
-            Add-Line $productivityTriggers 3 '}'
-            if ($transition.Direction -eq 'up') {
-                if ($transition.Automation -and -not $transition.Transport) { Add-Line $productivityTriggers 3 'state = { zw_trigger_aaap_state_workforce_low = yes }' }
-                if ($transition.CheckProductivity) { Add-Line $productivityTriggers 3 'cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves' }
-                if ($transition.Inputs.Count -or ($transition.CheckProductivity -and $transition.Outputs.Count)) {
-                    Add-Line $productivityTriggers 3 'state = {'
-                    foreach ($line in (Get-PriceLines -Inputs $transition.Inputs -Outputs $transition.Outputs -Indent 4 -CheckOutput $transition.CheckProductivity)) { [void]$productivityTriggers.Append($line + "`r`n") }
-                    Add-Line $productivityTriggers 3 '}'
-                }
-            }
-            else {
-                Add-Line $productivityTriggers 3 'OR = {'
-                if ($transition.Automation) {
-                    Add-Line $productivityTriggers 4 'state = { NOT = { zw_trigger_aaap_state_workforce_low = yes } }'
-                }
-                else {
-                    Add-Line $productivityTriggers 4 'AND = { weekly_profit <= 0 is_subsidized = no }'
-                    Add-Line $productivityTriggers 4 'cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves'
-                }
-                foreach ($good in $transition.PressureInputs) { Add-Line $productivityTriggers 4 "state = { sg:${good} = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }" }
-                Add-Line $productivityTriggers 3 '}'
-                foreach ($good in $transition.ReducedOutputs) { Add-Line $productivityTriggers 3 "state = { sg:${good} = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }" }
-            }
-            Add-Line $productivityTriggers 2 '}'
-        }
-        Add-Line $productivityTriggers 1 '}'
-        Add-Line $productivityTriggers 0 '}'
-        Add-Line $productivityTriggers 0
-    }
-}
-
-# The upstream production manager only knows its original PM lists. For an
-# adapted building type the generated manager covers the complete relevant PM
-# chains, so guarded instances stay under one authority in both directions.
-# The guard is inserted into the upstream ordered selection; its replacement
-# then applies the same one/three-instance budget to our eligible instances.
-foreach ($building in ($productionBuildings | Sort-Object)) {
-    if ($newBuildingCategories.Contains($building)) { continue }
-    if (-not $autoPmEffects[$building]) { continue }
-
-    $workflowKey = $buildingWorkflowKeys[$building]
-    $managedMethods = @($activeTransitions |
-        Where-Object { $_.Building -eq $building -and -not $_.Automation } |
-        ForEach-Object { $_.Previous; $_.Candidate } |
-        Sort-Object -Unique)
-    if ($managedMethods.Count -eq 0) { continue }
-
-    Add-Line $productivityTriggers 0 "ffpa_auto_pm_upstream_guard_${workflowKey} = {"
-    Add-Line $productivityTriggers 1 'OR = {'
-    Add-Line $productivityTriggers 2 'state = {'
-    Add-Line $productivityTriggers 3 'OR = {'
-    Add-Line $productivityTriggers 4 "has_variable = ffpa_ap_${workflowKey}_pending"
-    Add-Line $productivityTriggers 4 "has_variable = ffpa_ap_${workflowKey}_trial"
-    Add-Line $productivityTriggers 3 '}'
-    Add-Line $productivityTriggers 2 '}'
-    foreach ($method in $managedMethods) {
-        Add-Line $productivityTriggers 2 "has_active_production_method = $method"
-    }
-    Add-Line $productivityTriggers 1 '}'
-    Add-Line $productivityTriggers 0 '}'
-    Add-Line $productivityTriggers 0
-}
-
-# The upstream automation mod selects at most one building from a state and then
-# applies a decision tree that only knows its bundled methods.  Excluding guarded
-# instances in the ordered selection preserves that one-building budget for an
-# unguarded instance and prevents a new Tech & Res automation/transport method
-# from being replaced by an older method on the next scan.
-foreach ($guardMode in @(
-    [pscustomobject]@{ Name = 'automation'; Transport = $false },
-    [pscustomobject]@{ Name = 'transport'; Transport = $true }
-)) {
-    $modeTransitions = @($activeTransitions | Where-Object {
-        $_.Automation -and $_.Transport -eq $guardMode.Transport
-    })
-    Add-Line $productivityTriggers 0 "ffpa_auto_pm_upstream_$($guardMode.Name)_guard = {"
-    Add-Line $productivityTriggers 1 'OR = {'
-    foreach ($building in ($modeTransitions.Building | Sort-Object -Unique)) {
-        $workflowKey = $buildingWorkflowKeys[$building]
-        $managedMethods = @($modeTransitions |
-            Where-Object Building -eq $building |
-            ForEach-Object { $_.Previous; $_.Candidate } |
-            Sort-Object -Unique)
-        Add-Line $productivityTriggers 2 'AND = {'
-        Add-Line $productivityTriggers 3 "is_building_type = $building"
-        Add-Line $productivityTriggers 3 'OR = {'
-        Add-Line $productivityTriggers 4 'state = {'
-        Add-Line $productivityTriggers 5 'OR = {'
-        Add-Line $productivityTriggers 6 "has_variable = ffpa_ap_${workflowKey}_pending"
-        Add-Line $productivityTriggers 6 "has_variable = ffpa_ap_${workflowKey}_trial"
-        Add-Line $productivityTriggers 5 '}'
-        Add-Line $productivityTriggers 4 '}'
-        foreach ($method in $managedMethods) {
-            Add-Line $productivityTriggers 4 "has_active_production_method = $method"
-        }
-        Add-Line $productivityTriggers 3 '}'
-        Add-Line $productivityTriggers 2 '}'
-    }
-    Add-Line $productivityTriggers 1 '}'
-    Add-Line $productivityTriggers 0 '}'
-    Add-Line $productivityTriggers 0
-}
-
-Add-Line $productivityTriggers 0 'ffpa_auto_pm_productivity_improved = {'
-Add-Line $productivityTriggers 1 'OR = {'
-for ($bandIndex = 0; $bandIndex -lt $capturedProductivityBandCount; $bandIndex++) {
-    $requiredThresholdValue = if ($bandIndex -eq 0) { [decimal]0 } else { $productivityThresholds[$bandIndex - 1] }
-    $requiredThreshold = $requiredThresholdValue.ToString('0.####', [Globalization.CultureInfo]::InvariantCulture)
-    Add-Line $productivityTriggers 2 'AND = {'
-    Add-Line $productivityTriggers 3 "state = { var:`$BASELINE_VAR`$ = $bandIndex }"
-    Add-Line $productivityTriggers 3 "earnings >= $requiredThreshold"
-    Add-Line $productivityTriggers 2 '}'
-}
-Add-Line $productivityTriggers 1 '}'
-Add-Line $productivityTriggers 0 '}'
 $economicRollbackTransitionCount = @($activeTransitions | Where-Object { $_.RollbackEnabled -and $_.CheckProductivity }).Count
 $emergencyRollbackTransitionCount = @($activeTransitions | Where-Object {
-    $_.RollbackEnabled -and ($_.Inputs.Count -gt 0 -or $oldPrices[$_.VarKey].Emergency.Count -gt 0)
+    $_.RollbackEnabled -and $_.Inputs.Count -gt 0
 }).Count
 $automationNoRollbackTransitionCount = @($activeTransitions | Where-Object Automation).Count
-$trialText = $trials.ToString()
-$triggerText = $productivityTriggers.ToString()
 $counterRepairCount = [regex]::Matches($trialText, 'FFPA_PM\|COUNTER_REPAIR\|').Count
 $successCounterZeroCount = [regex]::Matches($trialText, 'set_variable = \{ name = ffpa_ap_[A-Za-z0-9_]+_success_checks value = 0 \}').Count
 $failureCounterZeroCount = [regex]::Matches($trialText, 'set_variable = \{ name = ffpa_ap_[A-Za-z0-9_]+_failure_checks value = 0 \}').Count
@@ -1313,7 +449,6 @@ if ($failureCounterOneCount -ne $economicRollbackTransitionCount) { throw "Expec
 if ($regularRollbackCount -ne $economicRollbackTransitionCount) { throw "Expected $economicRollbackTransitionCount ordinary-production rollback branches, got $regularRollbackCount" }
 if ($emergencyRollbackCount -ne $emergencyRollbackTransitionCount) { throw "Expected $emergencyRollbackTransitionCount ordinary-production emergency rollback branches, got $emergencyRollbackCount" }
 if ($noRollbackKeepCount -ne $automationNoRollbackTransitionCount) { throw "Expected $automationNoRollbackTransitionCount automation no-rollback keep branches, got $noRollbackKeepCount" }
-$selectorText = $effects.ToString()
 foreach ($transition in $retiredAutomationDownTransitions) {
     if ($selectorText.Contains("DOWN_CANDIDATE|$($transition.VarKey)|")) {
         throw "Retired automation downward candidate remains generated: $($transition.VarKey)"
@@ -1341,7 +476,6 @@ $uncoveredAutomationPmgs = @($activeAutomationPmgs | Where-Object { $_ -notin $c
 [void]$coverage.AppendLine("- Generation profile: $profileName")
 [void]$coverage.AppendLine("- Permanent registry: $($registry.Rows.Count) transitions, $($registry.Buildings.Count) buildings, $(@($registry.Rows.GroupId | Sort-Object -Unique).Count) groups")
 [void]$coverage.AppendLine("- Selected profile slots: $($transitions.Count) (other slots remain reserved)")
-[void]$coverage.AppendLine("- Legacy in-flight price rules: $($oldPrices.Count)")
 [void]$coverage.AppendLine("- Cleanup-only slots in this profile: $($registry.Rows.Count - $activeTransitions.Count)")
 [void]$coverage.AppendLine("- Upward transitions: $(@($activeTransitions | Where-Object Direction -eq 'up').Count)")
 [void]$coverage.AppendLine("- Downward transitions: $(@($activeTransitions | Where-Object Direction -eq 'down').Count) (ordinary production only)")
@@ -1383,10 +517,10 @@ $coveragePath = Join-Path $OutputRoot 'TECHRES_AUTO_PM_COVERAGE.md'
 foreach ($path in $effectsPath, $trialsPath, $triggersPath) {
     [void][IO.Directory]::CreateDirectory((Split-Path -Parent $path))
 }
-[IO.File]::WriteAllText($effectsPath, $selectorText, [Text.UTF8Encoding]::new($true))
-[IO.File]::WriteAllText($trialsPath, $trialText, [Text.UTF8Encoding]::new($true))
-[IO.File]::WriteAllText($triggersPath, $triggerText, [Text.UTF8Encoding]::new($true))
-[System.IO.File]::WriteAllText($coveragePath, $coverage.ToString(), [System.Text.UTF8Encoding]::new($false))
+[IO.File]::WriteAllText($effectsPath, $selectorText.Replace("`r`n", "`n"), [Text.UTF8Encoding]::new($true))
+[IO.File]::WriteAllText($trialsPath, $trialText.Replace("`r`n", "`n"), [Text.UTF8Encoding]::new($true))
+[IO.File]::WriteAllText($triggersPath, $triggerText.Replace("`r`n", "`n"), [Text.UTF8Encoding]::new($true))
+[System.IO.File]::WriteAllText($coveragePath, $coverage.ToString().Replace("`r`n", "`n"), [System.Text.UTF8Encoding]::new($false))
 
 Write-Output "Generated $($activeTransitions.Count) active transitions ($($transitions.Count) profile slots)"
 Write-Output "Production buildings: $($productionBuildings.Count)"

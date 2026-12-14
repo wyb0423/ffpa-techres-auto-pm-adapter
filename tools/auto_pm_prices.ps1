@@ -1,30 +1,76 @@
-# Snapshot only the old prices that differ in the two reviewed profiles.
-# Absence of pricing_v2 means the task began under the previous rules.
-function Import-AutoPmPrices {
-    param($Profile)
-    $records = @{}
-    foreach ($row in (Import-Csv -LiteralPath (Join-Path $PSScriptRoot 'auto_pm_legacy_prices.csv'))) {
-        if ($row.$Profile -ne '1') { continue }
-        if ($records.ContainsKey($row.Transition)) { throw "Duplicate legacy price rule: $($row.Transition)" }
-        foreach ($field in 'Inputs','Outputs','PressureInputs','ReducedOutputs','Emergency') {
-            $row.$field = @($row.$field -split '\+' | Where-Object { $_ })
-        }
-        $records[$row.Transition] = $row
+function Get-Goods {
+    param([string]$Body, [string]$Direction)
+    @([regex]::Matches($Body, "\bgoods_${Direction}_([A-Za-z0-9_]+)_add\s*=") | ForEach-Object { $_.Groups[1].Value } | Select-Object -Unique)
+}
+
+function Get-GoodsAmounts {
+    param([string]$Body, [string]$Direction)
+
+    $amounts = [ordered]@{}
+    $pattern = "\bgoods_${Direction}_([A-Za-z0-9_]+)_add\s*=\s*(-?[0-9]+(?:\.[0-9]+)?)"
+    foreach ($match in [regex]::Matches($Body, $pattern)) {
+        $good = $match.Groups[1].Value
+        $amount = [decimal]::Parse($match.Groups[2].Value, [Globalization.CultureInfo]::InvariantCulture)
+        if (-not $amounts.Contains($good)) { $amounts[$good] = [decimal]0 }
+        $amounts[$good] += $amount
     }
-    $records
+    $amounts
+}
+
+function Get-IncreasedGoods {
+    param(
+        [System.Collections.IDictionary]$Source,
+        [System.Collections.IDictionary]$Target
+    )
+
+    $goods = [System.Collections.Generic.List[string]]::new()
+    foreach ($good in @($Source.Keys + $Target.Keys | Select-Object -Unique)) {
+        $sourceAmount = if ($Source.Contains($good)) { [decimal]$Source[$good] } else { [decimal]0 }
+        $targetAmount = if ($Target.Contains($good)) { [decimal]$Target[$good] } else { [decimal]0 }
+        if ($targetAmount -gt $sourceAmount) { $goods.Add($good) }
+    }
+    @($goods)
+}
+
+function Get-PriceLines {
+    param(
+        [string[]]$Inputs,
+        [string[]]$Outputs,
+        [int]$Indent,
+        [bool]$CheckOutput = $true,
+        [string]$InputThreshold = 'ffpa_auto_pm_upgrade_input_price'
+    )
+    $lines = [System.Collections.Generic.List[string]]::new()
+    foreach ($good in $Inputs) {
+        $lines.Add(("`t" * $Indent) + "sg:${good} = { state_goods_pricier < $InputThreshold }")
+    }
+    if ($CheckOutput -and $Outputs.Count -eq 1) {
+        $lines.Add(("`t" * $Indent) + "sg:$($Outputs[0]) = { state_goods_pricier > ffpa_auto_pm_output_price_floor }")
+    }
+    elseif ($CheckOutput -and $Outputs.Count -gt 1) {
+        $lines.Add(("`t" * $Indent) + 'OR = {')
+        foreach ($good in $Outputs) {
+            $lines.Add(("`t" * ($Indent + 1)) + "sg:${good} = { state_goods_pricier > ffpa_auto_pm_output_price_floor }")
+        }
+        $lines.Add(("`t" * $Indent) + '}')
+    }
+    $lines
 }
 
 function Add-AutoPmOwnerCheck {
-    param($Builder, $Depth, $Prices)
+    param($Builder, $Depth, $Edge, [switch]$Selecting)
     Add-Line $Builder $Depth 'owner = {'
-    foreach ($gate in ($Prices.Gate -split '\+')) {
+    foreach ($gate in ($Edge.Gate -split '\+')) {
         Add-Line $Builder ($Depth + 1) "has_variable = $gate"
+    }
+    if ($Selecting -and $Edge.ExclusionGate) {
+        Add-Line $Builder ($Depth + 1) "NOT = { has_variable = $($Edge.ExclusionGate) }"
     }
     Add-Line $Builder $Depth '}'
 }
 
-function Add-AutoPmPendingTerms {
-    param($Builder, $Depth, $Edge, $Prices)
+function Add-AutoPmPriceConditions {
+    param($Builder, $Depth, $Edge, [string]$InputThreshold = 'ffpa_auto_pm_upgrade_input_price')
     if ($Edge.Direction -eq 'up') {
         if ($Edge.Automation -and -not $Edge.Transport) {
             Add-Line $Builder $Depth 'state = { zw_trigger_aaap_state_workforce_low = yes }'
@@ -32,7 +78,7 @@ function Add-AutoPmPendingTerms {
         if ($Edge.CheckProductivity) {
             Add-Line $Builder $Depth 'cash_reserves_ratio > ffpa_auto_pm_low_cash_reserves'
         }
-        $lines = Get-PriceLines -Inputs $Prices.Inputs -Outputs $Prices.Outputs -Indent ($Depth + 1) -CheckOutput $Edge.CheckProductivity -InputThreshold 'ffpa_auto_pm_hold_input_price'
+        $lines = Get-PriceLines -Inputs $Edge.Inputs -Outputs $Edge.Outputs -Indent ($Depth + 1) -CheckOutput $Edge.CheckProductivity -InputThreshold $InputThreshold
         if ($lines) {
             Add-Line $Builder $Depth 'state = {'
             foreach ($line in $lines) { [void]$Builder.Append($line + "`r`n") }
@@ -42,52 +88,21 @@ function Add-AutoPmPendingTerms {
         Add-Line $Builder $Depth 'OR = {'
         Add-Line $Builder ($Depth + 1) 'AND = { weekly_profit <= 0 is_subsidized = no }'
         Add-Line $Builder ($Depth + 1) 'cash_reserves_ratio <= ffpa_auto_pm_low_cash_reserves'
-        foreach ($good in $Prices.PressureInputs) {
+        foreach ($good in $Edge.PressureInputs) {
             Add-Line $Builder ($Depth + 1) "state = { sg:${good} = { state_goods_pricier > ffpa_auto_pm_downgrade_input_price } }"
         }
         Add-Line $Builder $Depth '}'
-        foreach ($good in $Prices.ReducedOutputs) {
+        foreach ($good in $Edge.ReducedOutputs) {
             Add-Line $Builder $Depth "state = { sg:${good} = { state_goods_pricier < ffpa_auto_pm_downgrade_output_ceiling } }"
         }
     }
 }
 
-function Add-AutoPmPendingChecks {
-    param($Builder, $Edge, $Old)
-    $flag = "ffpa_ap_$($Edge.WorkflowKey)_pricing_v2"
-    if ($Old) {
-        Add-Line $Builder 7 'OR = {'
-        Add-Line $Builder 8 "AND = { state = { NOT = { has_variable = $flag } }"
-        Add-AutoPmOwnerCheck $Builder 9 $Old
-        Add-AutoPmPendingTerms $Builder 9 $Edge $Old
-        Add-Line $Builder 8 '}'
-        Add-Line $Builder 8 "AND = { state = { has_variable = $flag }"
-        Add-AutoPmOwnerCheck $Builder 9 $Edge
-        Add-AutoPmPendingTerms $Builder 9 $Edge $Edge
-        Add-Line $Builder 8 '}'
-        Add-Line $Builder 7 '}'
-    } else {
-        Add-AutoPmPendingTerms $Builder 7 $Edge $Edge
-    }
-}
-
 function Add-AutoPmEmergencyChecks {
-    param($Builder, $Edge, $Old)
-    $flag = "ffpa_ap_$($Edge.WorkflowKey)_pricing_v2"
+    param($Builder, $Edge)
     Add-Line $Builder 7 'state = { OR = {'
-    if ($Old -and $Old.Emergency.Count) {
-        Add-Line $Builder 8 "AND = { NOT = { has_variable = $flag } OR = {"
-        foreach ($good in $Old.Emergency) {
-            Add-Line $Builder 9 "sg:${good} = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }"
-        }
-        Add-Line $Builder 8 '} }'
-    }
-    if ($Edge.Inputs.Count) {
-        if ($Old) { Add-Line $Builder 8 "AND = { has_variable = $flag OR = {" }
-        foreach ($good in $Edge.Inputs) {
-            Add-Line $Builder 8 "sg:${good} = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }"
-        }
-        if ($Old) { Add-Line $Builder 8 '} }' }
+    foreach ($good in $Edge.Inputs) {
+        Add-Line $Builder 8 "sg:${good} = { state_goods_pricier > ffpa_auto_pm_emergency_input_price }"
     }
     Add-Line $Builder 7 '} }'
 }

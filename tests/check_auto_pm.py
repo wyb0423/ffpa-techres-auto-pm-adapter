@@ -166,10 +166,7 @@ def verify(root):
     profile = re.search(r"Generation profile: (\w+)", report)[1]
     assert profile in ("standalone", "playset")
     registry = {r["Transition"]: r for r in csv.DictReader(text(TOOLS / "auto_pm_ids.csv").splitlines())}
-    legacy = text(TOOLS / "auto_pm_legacy_prices.csv")
-    assert hashlib.sha256(legacy.encode()).hexdigest() == "028122dbc62c7aaef7ed08c3dd9cf25859684197c3142e998a99ab5b34cad880"
-    prices = {r["Transition"]: r for r in csv.DictReader(legacy.splitlines()) if r[profile.title()] == "1"}
-    assert len(prices) == (22 if profile == "playset" else 107)
+    assert all("_pricing_v2" not in script for script in (effects, trials, triggers))
     assert effects.count("\nREPLACE:") == 40
     active, edges = set(), set()
     previous = 0
@@ -187,7 +184,6 @@ def verify(root):
         assert f"set_variable = {key}_pending" in selector
         assert f"set_variable = ffpa_pending_{slot}" in selector
         assert f"{key}_{row['GroupId']}_cooldown" in selector
-        assert (f"set_variable = {key}_pricing_v2" in selector) == (slot in prices)
         assert f"has_active_production_method = {source}" in selector
         assert f"production_method = {target}" in selector
         active.add(slot)
@@ -197,7 +193,6 @@ def verify(root):
     assert all(("UP", b, g, y, x) in edges for d, b, g, x, y in edges if d == "DOWN")
     assert sum(registry[t]["Building"] == "building_explosives_factory" and
                registry[t]["Kind"] == "production" for t in active) == 6
-    assert set(prices) <= active
     for phase in ("pending", "trial"):
         matches = re.findall(r"limit = \{ state = \{ has_variable = ffpa_" + phase + r"_(t\d+) \} \}", trials)
         assert len(matches) == len(active) and set(matches) == active
@@ -229,22 +224,27 @@ def verify(root):
     assert "ffpa_auto_pm_productivity_improved" in triggers
     assert "COUNTER_REPAIR" in monthly and "EXTERNAL_CANCEL" in monthly
 
-    # The marker belongs to a specific live workflow and is removed on every exit.
+    # Fingerprints from the previous generator using only its new-campaign rules.
+    # Cover every owner gate, PM pair, price condition and emergency input in order.
+    expected = {
+        "playset": (
+            "e2e9bc7d3190c67563185be4ab288c3b7cbd912c1d66a6a4d7f916ff7138f278",
+            "30a418720370a819c045b9f2c973ed0ca17a6bbc1665a5793b5cf4368114d668",
+        ),
+        "standalone": (
+            "8ab150c6f92bfd52e261c2162ee6bdb237b24256e188b8aade04347edaad33f8",
+            "5f9c8d6f2ac41794730202549bf1e249c3d619962eecd5a8622168889e760251",
+        ),
+    }
+    clauses, emergency = [], []
     pending = re.split(r"limit = \{ state = \{ has_variable = ffpa_pending_(t\d+) \} \}", monthly)[1:]
     for t, block in zip(pending[::2], pending[1::2]):
         clause = block.split("change_variable", 1)[0]
-        key = "ffpa_ap_" + registry[t]["Workflow"]
-        assert (key + "_pricing_v2" in clause) == (t in prices)
-        if t in prices:
-            mode = "has_variable = " + key + "_pricing_v2"
-            assert f"NOT = {{ {mode} }}" in clause and clause.count(mode) == 2
-            assert "remove_variable = " + key + "_pricing_v2" in repair
-            old = clause.split(mode)[1]
-            assert set(re.findall(r"sg:([\w-]+)", old)) == {
-                good for field in ("Inputs", "Outputs", "PressureInputs", "ReducedOutputs")
-                for good in prices[t][field].split("+") if good
-            }, t
-            assert all("has_variable = " + gate in old for gate in prices[t]["Gate"].split("+"))
+        row = registry[t]
+        assert "owner = {" in clause and "has_variable = " in clause, t
+        assert "has_active_production_method = " + row["Previous"] in clause, t
+        assert "production_method = " + row["Candidate"] in clause, t
+        clauses.append(" ".join([t, *clause.split()]))
     live_trials = re.split(r"limit = \{ state = \{ has_variable = ffpa_trial_(t\d+) \} \}", monthly)[1:]
     for t, block in zip(live_trials[::2], live_trials[1::2]):
         row = registry[t]
@@ -257,18 +257,15 @@ def verify(root):
             assert f"FFPA_PM|KEEP_NO_ROLLBACK|{t}|" in block
             assert f"FFPA_PM|ROLLBACK|{t}|" not in block
             assert f"FFPA_PM|EMERGENCY_ROLLBACK|{t}|" not in block
-        if t in prices:
-            # Only the unversioned branch may apply the released emergency basket.
-            legacy = prices[t]["Emergency"]
-            marker = "NOT = { has_variable = ffpa_ap_" + key + "_pricing_v2 } OR = {"
-            assert (marker in block) == bool(legacy), t
-            if legacy:
-                old = block.split(marker, 1)[1].split("} }", 1)[0]
-                assert re.findall(r"sg:([\w-]+)", old) == legacy.split("+"), t
+        goods = re.findall(r"sg:([\w-]+) = \{ state_goods_pricier > ffpa_auto_pm_emergency_input_price", block)
+        assert bool(goods) == (f"FFPA_PM|EMERGENCY_ROLLBACK|{t}|" in block), t
+        emergency.append(t + "|" + "+".join(goods))
+    for lines, digest in zip((clauses, emergency), expected[profile]):
+        assert hashlib.sha256("\n".join(lines).encode()).hexdigest() == digest, "Unreviewed PM price policy"
     tree = parse_repair(trials)
     replay(tree, registry, active)
     negative_controls(tree, registry, active)
-    print(profile, len(active), "active transitions,", len(prices), "legacy price policies OK")
+    print(profile, len(active), "active transitions, current price policies OK")
 
 
 if __name__ == "__main__":

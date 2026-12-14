@@ -4,7 +4,6 @@
 - Generation profile: playset
 - Permanent registry: 2231 transitions, 86 buildings, 311 groups
 - Selected profile slots: 2013 (other slots remain reserved)
-- Legacy in-flight price rules: 22
 - Cleanup-only slots in this profile: 772
 - Upward transitions: 1033
 - Downward transitions: 426 (ordinary production only)

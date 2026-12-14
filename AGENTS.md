@@ -37,7 +37,7 @@
 
 生成接口：
 
-- 生成入口为 `tools/generate_ffpa_auto_pm_compat.ps1`。`auto_pm_sources.ps1` 解析输入，`auto_pm_ids.ps1` 管理编号，`auto_pm_recovery.ps1` 负责州内恢复，`auto_pm_prices.ps1` 处理在途价格条件。
+- 入口为 `tools/generate_ffpa_auto_pm_compat.ps1`。`auto_pm_sources.ps1` 合并数据库，`auto_pm_ids.ps1` 管理编号。`auto_pm_selectors.ps1` 让候选和资格触发器共用条件，`auto_pm_prices.ps1` 处理商品和门槛，`auto_pm_trials.ps1` 处理月度试用，`auto_pm_recovery.ps1` 负责州内恢复。
 - 生成：`common/scripted_effects/ffpa_generated_auto_pm_effects.txt`
 - 生成：`common/scripted_effects/ffpa_generated_auto_pm_trials.txt`
 - 生成：`common/scripted_triggers/ffpa_generated_auto_pm_triggers.txt`
@@ -64,7 +64,7 @@
 - pending、trial、收益基线、连续验收计数器、cooldown、manual lock 和 oscillation lock；
 - 生成 transition ID、debug 标记和上游 replacement key。
 
-新游戏初始化、旧存档补发和月度状态推进必须分别验证。ensure effect 必须幂等，不得重置玩家设置或运行中的 trial。
+新游戏初始化、同版读回与补发和月度状态推进必须分别验证。ensure effect 必须幂等，不得重置玩家设置或运行中的 trial。
 
 ## 6. 生成器约束
 
@@ -80,7 +80,7 @@
 
 - `tools/auto_pm_ids.csv` 是两个组合共用的编号表。最初 2,006 行来自历史版 `fd3b7ee`，其中 554 条自动化或运输降级已于 `e25043c` 退役。前 2,231 行有固定摘要。后续只允许追加。每次发布前复核历史前缀，再将新增行纳入保护。禁止按排序重编号，禁止让新含义占用旧号。
 - 转换身份由方向、建筑、组、起点和目标共同确定。独立检查分类、是否允许回滚以及候选优先级。新增建筑和组使用未用过的编号。移除项保留原行，只允许清理，不能指向新方式。
-- `tools/auto_pm_legacy_prices.csv` 保存上一版在途条件。比较新旧候选、保持门槛和紧急回滚品种。新任务的 `pricing_v2` 标记与该建筑任务同时清理。未来再次变更时需给下一代任务单独标识并保留旧分支，不能只替换规则摘要。
+- `auto_pm_prices.ps1` 核对两套组合的转换规则摘要。`tests/check_auto_pm.py` 独立核对生成的候选保持条件与紧急回滚商品顺序。变更摘要前审阅具体差异。仅维护当前版本的新局与同版读回，禁止将旧价格标记写入新任务。
 - 恢复按州和建筑执行。先剥离退役标记，再检查总标记与唯一现役转换是否一致。不能把合法零基线当作缺失，不能清理其他建筑的计数、玩家开关或组历史。首次读入、切换组合和每年一月检查无总标记的残留，常规月只对有总标记的建筑深入核查。
 - 按 README 运行 `tests/check_auto_pm.py` 和 `tests/check_auto_pm_stack.py`。前者核对实际生成的恢复分支和历史样本，后者独立验证合并后的挂载、方式顺序、商品及上游管理器。新增回归样本只保留最小字段。
 
@@ -89,7 +89,7 @@
 - 更新 Tech & Res、Firefall 或任一 Auto-Apply 后，逐级复核最终建筑、实际挂载的 PMG、成员 PM、分类与上游入口。对照覆盖报告中的孤立组 `pmg_data_optimization_heavy_industry_software` 和 `pmg_train_automation_building_hydroponic`。只有重新确认有效挂载及管理权后才调整排除项。
 - 用同一建筑类型下已覆盖和未覆盖的两个实例检查委托。每个实例只能有一个管理器实际切换方式。检查同名 `REPLACE` 是否被后置包覆盖，也检查上游参数和作用域是否改变。
 - 从新旧 `ffpa_generated_auto_pm_effects.txt` 的 `FFPA_PM|UP_CANDIDATE` 和 `FFPA_PM|DOWN_CANDIDATE` 提取 `tNNNN → (方向, 建筑, PMG, 原 PM, 目标 PM)`。按编号查含义变化，再按转换查重新编号。另查退役槽位和相应的清理分支，候选日志不包含已退役的转换。若编号被复用或旧转换被重新编号，暂停覆盖产物，先确定保号或迁移方案。
-- 复测旧档缺变量、已有试运行、玩家外部切换与月度重复调度。缺失基线和合法零值分开处理。保留自动化及运输的退役降级槽位，不能给旧槽位分配新语义。日志按同一实例和转换 ID 串联到最终方式。
+- 复测同版读档缺变量、已有试运行、玩家外部切换与月度重复调度。缺失基线和合法零值分开处理。保留自动化及运输的退役降级槽位，不能给旧槽位分配新语义。日志按同一实例和转换 ID 串联到最终方式。
 
 ## 7. 本地化与格式
 
@@ -116,8 +116,8 @@
 3. 检查普通生产的降级边都有对应升级边，自动化与运输只有升级边，设置 gate 正确，未覆盖实例仍归上游；
 4. 游戏内从 `FFPA_PM|` 区分调度、候选、试运行、验收、保留、回滚和外部取消。
 
-无法运行 PowerShell或游戏时，必须分别列出静态确认、生成器断言、日志证据和仍待验证项目，不得把定义存在描述成运行时生效。
+无法运行 PowerShell 或游戏时，必须分别列出静态确认、生成器断言、日志证据和仍待验证项目，不得把定义存在描述成运行时生效。
 
 ## 9. Git 与交付
 
-未经明确要求，不执行 add、commit、reset、checkout、clean、rebase 或 force push。交付时报告修改文件、上游覆盖、存档接口、静态/生成器/运行时验证和工作树状态。
+完成经批准的代码修改后，连同必要的生成物一起提交。仅在用户明确要求时推送，禁止强推。交付时报告修改文件、上游覆盖、存档接口、静态检查、生成与运行验证及工作树状态。

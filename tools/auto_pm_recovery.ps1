@@ -15,7 +15,7 @@ function Add-AutoPmFlags {
 
 function Add-AutoPmWorkflowRemoval {
     param($Builder, $Depth, $Key)
-    foreach ($field in 'pending','pending_months','trial','trial_months','baseline','success_checks','failure_checks','pricing_v2') {
+    foreach ($field in 'pending','pending_months','trial','trial_months','baseline','success_checks','failure_checks') {
         $flag = "ffpa_ap_${Key}_$field"
         Add-Line $Builder $Depth "if = { limit = { has_variable = $flag } remove_variable = $flag }"
     }
@@ -49,7 +49,7 @@ function Add-AutoPmReconciliation {
         Add-Line $Builder 3 'AND = {'
         Add-Line $Builder 4 "OR = { NOT = { has_variable = $checked } month = 0 }"
         Add-Line $Builder 4 'OR = {'
-        foreach ($field in 'pending_months','trial_months','baseline','success_checks','failure_checks','pricing_v2') {
+        foreach ($field in 'pending_months','trial_months','baseline','success_checks','failure_checks') {
             Add-Line $Builder 5 "has_variable = ${prefix}_$field"
         }
         Add-AutoPmFlags $Builder 5 $allIds
